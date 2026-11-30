@@ -8,7 +8,7 @@
     "schemes": "themes/vice-sunset/color.ini",
     "include": ["https://cdn.jsdelivr.net/gh/SrPictus/Pic-studio@main/themes/vice-sunset/theme.js"],
     "authors": [{ "name": "SrPictus", "url": "https://github.com/SrPictus" }],
-    "tags": ["sunset", "pastel", "neon", "synthwave", "80s", "miami", "animated"]
+    "tags": ["gta vi inspired", "sunset", "pastel", "neon", "synthwave", "80s", "miami", "animated"]
   },
   {
     "name": "Starry Night",
