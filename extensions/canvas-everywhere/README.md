@@ -19,7 +19,11 @@ With the Vitral theme:
 - **Home:** a band at the top of the page, only while a Canvas is playing
 - **Album or playlist the song belongs to:** on the right of the page header
 
-The song's name and artist appear over the video, in your theme's own title font. It works with any theme, and with [Vitral](https://github.com/SrPictus/Pic-studio/tree/main/themes/vitral) it takes the place of the theme's large photo. Vitral doesn't need this extension either.
+The song's name and artist appear over the video, in your theme's own title font. It works with any theme, and with [Vitral](https://github.com/SrPictus/Pic-studio/tree/main/themes/vitral) and [Starry Night](https://github.com/SrPictus/Pic-studio/tree/main/themes/starry-night) it takes the place of the theme's own cover. Neither theme needs this extension.
+
+It never gets in a theme's way: if your theme builds its own home or playlist header, Canvas Everywhere doesn't add anything on top of it and the Canvas stays in the right panel as usual.
+
+**For theme authors:** add the attribute `data-ce-home` to an element of your home page, or `data-ce-page` to one in album and playlist headers, and the Canvas will fill it exactly (no fades, no text). While it plays, that element gets the class `ce-playing` so you can hide what was under it.
 
 ## Requirements
 

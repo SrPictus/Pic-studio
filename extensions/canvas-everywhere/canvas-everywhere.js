@@ -121,8 +121,9 @@
     .ce-banner .ce-video {
       -webkit-mask-image: linear-gradient(180deg, transparent, #000 34%, #000 62%, transparent), linear-gradient(90deg, transparent, #000 45%);
     }
-    #main-view:has(.ce-banner) :is(.jTuahgNncRCCfJfiJwQi, .main-home-filterChipsContainer),
-    #main-view:has(.ce-banner) :is(.jTuahgNncRCCfJfiJwQi, .main-home-filterChipsContainer) > * {
+    /* (sin ":has()": con él cada movimiento del ratón obligaba a revisar la página y todo iba a tirones) */
+    html.ce-banner-on #main-view :is(.jTuahgNncRCCfJfiJwQi, .main-home-filterChipsContainer),
+    html.ce-banner-on #main-view :is(.jTuahgNncRCCfJfiJwQi, .main-home-filterChipsContainer) > * {
       background: none !important;
     }
     .ce-banner .ce-caption { bottom: 14%; }
@@ -144,12 +145,13 @@
     .vt-home-cover,
     .vt-hero-img,
     .vt-hero-ghost { transition: opacity 0.8s ease; }
-    .vt-home-hero:has(> .ce-stage.is-on) > .vt-home-cover,
-    .vt-hero:has(> .ce-stage.is-on) > .vt-hero-img,
-    .vt-hero:has(> .ce-stage.is-on) > .vt-hero-ghost { opacity: 0 !important; }
+    .vt-home-hero.ce-playing > .vt-home-cover,
+    .vt-hero.ce-playing > .vt-hero-img,
+    .vt-hero.ce-playing > .vt-hero-ghost { opacity: 0 !important; }
     .vt-hero > .ce-stage { z-index: 0; }
     /* Mientras suena el video, el título ocupa su mitad y la página queda dividida en dos. El tamaño lo pone fitTitle */
-    .vt-has-hero #main-view:has(.vt-hero > .ce-stage.is-on) .main-entityHeader-title h1 {
+    html.ce-page-playing .vt-has-hero #main-view .main-entityHeader-title h1,
+    html.ce-page-playing.vt-has-hero #main-view .main-entityHeader-title h1 {
       max-width: 43% !important;
       overflow-wrap: break-word;
     }
@@ -250,10 +252,19 @@
     return !!document.querySelector(`#main-view [data-testid="tracklist-row"] a[href*="/track/${trackId}"]`);
   }
 
+  // ¿Lo ha puesto un tema? Spotify usa clases propias (main-, view-, encore-…) o de 20 letras al azar; las que no
+  // son así (nv-hero, vt-home-hero…) son de un tema que ha montado su propia cabecera. Con esas, la extensión no
+  // mete nada encima ni empuja nada: se aparta, salvo que el tema le haya reservado un sitio
+  const SPOTIFY_CLASS = /^(main-|view-|e-\d|encore-|os-|x-|playlist-|search-|contentSpacing|Root|react-|ce-)|^[A-Za-z0-9_-]{20}$/;
+  const isThemeNode = (el) => el.classList.length > 0 && [...el.classList].some((c) => !SPOTIFY_CLASS.test(c));
+  const themeTookOver = (parent) => !!parent && [...parent.children].some((el) => el !== banner && !el.classList.contains("ce-stage") && isThemeNode(el));
+
   function homeHost(path, stream) {
     const onHome = HOME_ROUTE.test(path);
     const vitral = onHome ? document.querySelector(".vt-home-hero") || document.querySelector("#main-view [data-ce-home]") : null;
-    const homePage = onHome && !vitral && stream && !document.hidden ? document.querySelector('#main-view [data-testid="home-page"]') : null;
+    let homePage = onHome && !vitral && stream && !document.hidden ? document.querySelector('#main-view [data-testid="home-page"]') : null;
+    if (themeTookOver(homePage)) homePage = null;
+    document.documentElement.classList.toggle("ce-banner-on", !!homePage);
     if (!homePage) {
       banner.remove();
       return vitral;
@@ -267,8 +278,10 @@
     const header = document.querySelector('#main-view [data-testid="entity-header"], #main-view .main-entityHeader-container');
     const vitral = document.querySelector("#vitral-backdrop");
     const themed = document.querySelector("#main-view [data-ce-page]");
-    header?.classList.toggle("ce-host", !!pageId && !vitral && !themed);
-    if (!pageId || !isPlayingFrom(pageId)) return null;
+    // un tema que ha montado su propia cabecera y no ha reservado sitio: no se toca
+    const untouchable = !vitral && !themed && themeTookOver(header);
+    header?.classList.toggle("ce-host", !!pageId && !vitral && !themed && !untouchable);
+    if (!pageId || untouchable || !isPlayingFrom(pageId)) return null;
     return vitral ? document.querySelector("#main-view .vt-hero:not(.vt-hero-wide)") : themed || header;
   }
 
@@ -323,12 +336,20 @@
     h1.style.setProperty("font-size", `${Math.floor(low)}px`, "important");
   }
 
+  // Un fallo de la extensión nunca debe romper la página: si algo sale mal, se quita el video y ya
   function sync() {
-    const path = Spicetify.Platform.History.location.pathname;
-    const stream = findCanvasStream();
-    show(home, homeHost(path, stream), stream);
-    show(page, pageHost(path), stream);
-    fitTitle();
+    try {
+      const path = Spicetify.Platform.History.location.pathname;
+      const stream = findCanvasStream();
+      show(home, homeHost(path, stream), stream);
+      show(page, pageHost(path), stream);
+      document.documentElement.classList.toggle("ce-page-playing", page.stage.classList.contains("is-on"));
+      fitTitle();
+    } catch (err) {
+      for (const view of [home, page]) { view.stage.parentElement?.classList.remove("ce-playing"); view.stage.remove(); view.video.srcObject = null; }
+      banner.remove();
+      console.warn("[Canvas Everywhere]", err);
+    }
   }
 
   Spicetify.Platform.History.listen(sync);
