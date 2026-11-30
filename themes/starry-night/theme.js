@@ -756,7 +756,7 @@ void main(){
     hero = document.createElement("div");
     hero.className = "nv-hero";
     hero.innerHTML = `<div class="nv-hero-text"><div class="nv-hero-date"></div><h1 class="nv-hero-greet"></h1><div class="nv-hero-now"></div></div>
-<div class="nv-frame"><img alt="" crossorigin="anonymous"></div>${village()}`;
+<div class="nv-frame" data-ce-home><img alt="" crossorigin="anonymous"></div>${village()}`;
     home.prepend(hero);
     renderHero();
   }
@@ -803,6 +803,9 @@ void main(){
     const root = document.documentElement;
     root.classList.toggle("nv-cover-fondo", !!url && coverMode === "fondo");
     root.classList.toggle("nv-cover-lado", !!url && coverMode === "lado");
+    // con Canvas Everywhere, el video de la canción ocupa el sitio de la portada grande (modo fondo)
+    const coverBox = header?.querySelector(".main-entityHeader-imageContainer");
+    if (coverBox) coverBox.toggleAttribute("data-ce-page", !!url && coverMode === "fondo");
     // modo fondo: la portada difuminada detrás de la cabecera
     let banner = header?.querySelector(":scope > .nv-banner");
     if (!url || coverMode !== "fondo") banner?.remove();

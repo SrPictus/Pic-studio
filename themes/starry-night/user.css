@@ -623,6 +623,26 @@ body {
   -webkit-mask: radial-gradient(closest-side, #000 40%, transparent);
   mask: radial-gradient(closest-side, #000 40%, transparent);
 }
+/* ---------- Con Canvas Everywhere ---------- */
+/* El video de la canción ocupa el sitio de la portada (la del saludo del inicio y la grande de las listas), con
+   sus mismas esquinas y sombra; la portada se aparta mientras suena (Canvas Everywhere pone .ce-playing) */
+.nv-frame,
+.main-entityHeader-imageContainer[data-ce-page] {
+  position: relative;
+  overflow: hidden;
+  border-radius: 10px;
+}
+
+.nv-frame img,
+.main-entityHeader-imageContainer[data-ce-page] img {
+  transition: opacity 0.8s ease;
+}
+
+.nv-frame.ce-playing img,
+.main-entityHeader-imageContainer[data-ce-page].ce-playing img {
+  opacity: 0;
+}
+
 /* ---------- Artistas ---------- */
 /* La foto grande de la cabecera (va en .before-scroll-node, detrás de todo) se funde con el panel por abajo, sin
    corte */

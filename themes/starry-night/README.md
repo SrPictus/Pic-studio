@@ -2,7 +2,7 @@
 
 Spotify inside Van Gogh's *The Starry Night*. The real painting sits behind the whole app and its swirls keep moving, faster when the music gets loud.
 
-![Starry Night on an album page](https://raw.githubusercontent.com/SrPictus/Pic-studio/main/themes/starry-night/preview.png)
+![The Starry Night home page](https://raw.githubusercontent.com/SrPictus/Pic-studio/main/themes/starry-night/home.png)
 
 ## What it does
 

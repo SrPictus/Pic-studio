@@ -127,6 +127,16 @@
     }
     .ce-banner .ce-caption { bottom: 14%; }
 
+    /* Temas que reservan un sitio para el video (atributo data-ce-home en el inicio, data-ce-page en álbumes y
+       playlists): lo llena entero, sin fundidos ni texto, y el tema decide cómo se ve. Mientras suena, el sitio
+       lleva la clase ce-playing para que el tema aparte lo que hubiera debajo */
+    [data-ce-home] > .ce-stage,
+    [data-ce-page] > .ce-stage { inset: 0; width: 100%; height: 100%; z-index: 1; border-radius: inherit; overflow: hidden; }
+    [data-ce-home] .ce-video,
+    [data-ce-page] .ce-video { -webkit-mask-image: none; mask-image: none; border-radius: inherit; }
+    [data-ce-home] .ce-caption,
+    [data-ce-page] .ce-caption { display: none; }
+
     /* Vitral: ocupa el sitio de su foto, que se aparta mientras suena el video */
     .vt-home-hero > .ce-stage { height: 470px; }
     .vt-home-hero .ce-title,
@@ -153,7 +163,7 @@
     const video = document.createElement("video");
     video.className = "ce-video";
     video.muted = video.playsInline = true;
-    video.addEventListener("playing", () => stage.classList.add("is-on"));
+    video.addEventListener("playing", () => { stage.classList.add("is-on"); stage.parentElement?.classList.add("ce-playing"); });
     const caption = document.createElement("div");
     caption.className = "ce-caption";
     const eq = document.createElement("div");
@@ -212,18 +222,21 @@
   function show(view, host, stream) {
     const { stage, video } = view;
     if (!host || !stream || document.hidden) {
+      stage.parentElement?.classList.remove("ce-playing");
       stage.classList.remove("is-on");
       video.srcObject = null;
       stage.remove();
       return;
     }
-    if (stage.parentElement !== host) host.append(stage);
+    if (stage.parentElement !== host) { stage.parentElement?.classList.remove("ce-playing"); host.append(stage); }
     setCaption(view);
     if (video.srcObject !== stream) {
       stage.classList.remove("is-on");
+      host.classList.remove("ce-playing");
       video.srcObject = stream;
     }
     if (video.paused) video.play().catch(() => {});
+    host.classList.toggle("ce-playing", stage.classList.contains("is-on"));
   }
 
   const idOf = (uri) => uri?.split(":").pop();
@@ -239,7 +252,7 @@
 
   function homeHost(path, stream) {
     const onHome = HOME_ROUTE.test(path);
-    const vitral = onHome ? document.querySelector(".vt-home-hero") : null;
+    const vitral = onHome ? document.querySelector(".vt-home-hero") || document.querySelector("#main-view [data-ce-home]") : null;
     const homePage = onHome && !vitral && stream && !document.hidden ? document.querySelector('#main-view [data-testid="home-page"]') : null;
     if (!homePage) {
       banner.remove();
@@ -253,9 +266,10 @@
     const pageId = path.match(PAGE_ROUTE)?.[2];
     const header = document.querySelector('#main-view [data-testid="entity-header"], #main-view .main-entityHeader-container');
     const vitral = document.querySelector("#vitral-backdrop");
-    header?.classList.toggle("ce-host", !!pageId && !vitral);
+    const themed = document.querySelector("#main-view [data-ce-page]");
+    header?.classList.toggle("ce-host", !!pageId && !vitral && !themed);
     if (!pageId || !isPlayingFrom(pageId)) return null;
-    return vitral ? document.querySelector("#main-view .vt-hero:not(.vt-hero-wide)") : header;
+    return vitral ? document.querySelector("#main-view .vt-hero:not(.vt-hero-wide)") : themed || header;
   }
 
   // Con Vitral el título crece hasta llenar su mitad, pero nunca pasa de dos líneas: los títulos largos
