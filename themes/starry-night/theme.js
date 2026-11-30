@@ -8,7 +8,7 @@
   // ---------- Modo del fondo ----------
   // "pintado": el cielo hecho con código (pinceladas que fluyen). "cuadro": el cuadro original, con las pinceladas
   // moviéndose un poco. Se cambia desde el menú del perfil
-  const PAINTING = "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg/1920px-Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg";
+  const PAINTING = "https://cdn.jsdelivr.net/gh/SrPictus/Pic-studio@main/themes/starry-night/assets/starry-night.jpg";
   const read = (k, d) => { try { return localStorage.getItem(k) ?? d; } catch { return d; } };
   const write = (k, v) => { try { localStorage.setItem(k, v); } catch {} };
   let mode = read("remolino:mode", "cuadro");

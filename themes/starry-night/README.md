@@ -23,4 +23,4 @@ Search for **Starry Night** in the Spicetify Marketplace and install it.
 
 ## Credits
 
-*The Starry Night* (1889) by Vincent van Gogh is in the public domain. The background image is loaded from Wikimedia Commons.
+*The Starry Night* (1889) by Vincent van Gogh is in the public domain. The image comes from Wikimedia Commons (Google Art Project) and is stored in this repository.

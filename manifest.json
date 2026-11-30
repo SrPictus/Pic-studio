@@ -2,7 +2,7 @@
   {
     "name": "Starry Night",
     "description": "Spotify inside Van Gogh's Starry Night: the real painting moves behind your app and its swirls turn with the music, with fireflies, shooting stars, a paintbrush cursor and lettering painted by hand.",
-    "preview": "themes/starry-night/preview.png",
+    "preview": "themes/starry-night/cover.png",
     "readme": "themes/starry-night/README.md",
     "usercss": "themes/starry-night/user.css",
     "schemes": "themes/starry-night/color.ini",
