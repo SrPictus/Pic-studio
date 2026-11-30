@@ -1,0 +1,694 @@
+/* Vice Sunset: Spotify al atardecer en una costa de neón. El atardecer (lo dibuja theme.js) va detrás de todo y los
+   paneles son morado noche translúcido, lisos y sin bordes. Los títulos son rótulos de neón escritos a mano.
+   Reglas de la casa (ver ERRORES-DE-DISEÑO.md): sin :has(), sin selectores [style*=]/[class*=], sin filtros en vivo,
+   sin backdrop-filter, sin cortes rectos */
+@import url("https://fonts.googleapis.com/css2?family=Yellowtail&display=swap");
+
+:root {
+  --vs-pink: var(--spice-vs-pink, #ff4fa0);
+  --vs-pink-rgb: var(--spice-rgb-vs-pink, 255, 79, 160);
+  --vs-cyan: var(--spice-vs-cyan, #5ce1ff);
+  --vs-cyan-rgb: var(--spice-rgb-vs-cyan, 92, 225, 255);
+  --vs-orange: var(--spice-vs-orange, #ff9a4d);
+  --vs-deep: var(--spice-vs-deep, #1e1d45);
+  --vs-main-rgb: var(--spice-rgb-main, 43, 42, 92);
+  /* rótulo de neón escrito a mano: solo tiene un grosor, así que sin negritas ni cursivas falsas */
+  --vs-neon: "Yellowtail", "Segoe Script", cursive;
+  /* brillo de neón: un núcleo blanco rosado y un halo rosa (text-shadow, no filtros) */
+  --vs-glow: 0 0 2px #fff, 0 0 8px rgba(var(--vs-pink-rgb), 0.9), 0 0 22px rgba(var(--vs-pink-rgb), 0.55);
+  --vs-glow-cyan: 0 0 2px #fff, 0 0 8px rgba(var(--vs-cyan-rgb), 0.85), 0 0 20px rgba(var(--vs-cyan-rgb), 0.45);
+}
+
+html {
+  font-synthesis: none;
+}
+
+/* ---------- El atardecer ---------- */
+html,
+body {
+  background: var(--vs-deep) !important;
+}
+
+.vs-sky {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.Root {
+  position: relative;
+  z-index: 1;
+}
+
+.Root__top-container,
+.Root__top-container .encore-dark-theme,
+.Root__top-container .encore-base-set,
+.Root__top-container .encore-app-frame-set {
+  --background-base: transparent !important;
+}
+
+.Root__top-container,
+#global-nav-bar,
+:is(.XvuTwlgQRqJ5NnVLN9ZH, .Root__now-playing-bar) {
+  background: transparent !important;
+}
+
+#main-view,
+#main-view * {
+  --background-base: transparent !important;
+}
+
+#main-view :is(.main-topBar-background, .main-entityHeader-backgroundColor, .playlist-playlist-actionBarBackground-background, .main-actionBarBackground-background) {
+  background: none !important;
+}
+
+#main-view .main-topBar-background,
+#main-view :is(.main-entityHeader-backgroundColor, .main-entityHeader-overlay, .main-actionBarBackground-background),
+#main-view .main-home-homeHeader {
+  display: none !important;
+}
+
+/* ---------- Paneles ---------- */
+/* Morado noche liso y translúcido: más claro arriba para que asome el atardecer, más denso abajo para leer */
+#Desktop_LeftSidebar_Id,
+#main-view,
+:is(.s8fIIxwITjOk1aFOxhPv, .Root__right-sidebar) {
+  background: linear-gradient(180deg, rgba(var(--vs-main-rgb), 0.1) 0, rgba(var(--vs-main-rgb), 0.3) 320px, rgba(var(--vs-main-rgb), 0.78) 520px) !important;
+  border-radius: 16px !important;
+  box-shadow: 0 20px 50px -20px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.06) !important;
+  overflow: hidden;
+  position: relative;
+}
+
+#Desktop_LeftSidebar_Id,
+:is(.s8fIIxwITjOk1aFOxhPv, .Root__right-sidebar) {
+  background: rgba(var(--vs-main-rgb), 0.8) !important;
+}
+
+[data-testid="now-playing-bar"] {
+  position: relative;
+}
+
+#Desktop_LeftSidebar_Id nav > div,
+.YourLibraryX {
+  background: transparent !important;
+}
+
+#context-menu [role="menu"],
+[data-tippy-root] [role="menu"],
+.main-contextMenu-menu {
+  background-color: var(--spice-main-elevated) !important;
+  border-radius: 10px;
+  box-shadow: inset 0 0 0 1px rgba(var(--vs-pink-rgb), 0.25), 0 18px 44px -12px rgba(0, 0, 0, 0.85);
+}
+
+/* ---------- Texto ---------- */
+/* Títulos grandes: rótulo de neón rosa */
+#main-view h1,
+.main-entityHeader-title h1,
+[data-testid="entityTitle"] h1 {
+  font-family: var(--vs-neon) !important;
+  font-weight: 400 !important;
+  letter-spacing: 0;
+  line-height: 1.15 !important;
+  color: #fff0f8 !important;
+  text-shadow: var(--vs-glow);
+  padding: 0 0.12em 0.08em 0;
+}
+
+/* (la letra de neón sobresale por los lados y por abajo: se le da aire para que no se corte) */
+#main-view h2 {
+  font-family: var(--vs-neon) !important;
+  font-weight: 400 !important;
+  font-size: 30px !important;
+  line-height: 1.3 !important;
+  padding: 0 0.25em 0.1em 0.05em;
+  overflow: visible !important;
+  color: #fff0f8 !important;
+  text-shadow: var(--vs-glow-cyan);
+}
+
+#main-view h2 *,
+.Root__right-sidebar .main-nowPlayingView-sectionHeader *,
+#Desktop_LeftSidebar_Id .main-yourLibraryX-header h1 {
+  overflow: visible !important;
+  text-overflow: clip !important;
+}
+
+/* ---------- Tarjetas y filas ---------- */
+[data-encore-id="card"] {
+  border-radius: 14px !important;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, background-color 0.2s ease;
+}
+
+[data-encore-id="card"]:hover {
+  transform: translateY(-4px);
+  background: rgba(var(--vs-pink-rgb), 0.1) !important;
+  box-shadow: 0 16px 34px -14px rgba(var(--vs-pink-rgb), 0.5), inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+[data-encore-id="card"] .main-cardImage-imageWrapper,
+[data-encore-id="card"] .main-cardImage-imageWrapper > div,
+[data-encore-id="card"] img {
+  border-radius: 8px !important;
+}
+
+[data-encore-id="card"] .main-cardImage-imageWrapper.main-cardImage-circular,
+[data-encore-id="card"] .main-cardImage-imageWrapper.main-cardImage-circular > div,
+[data-encore-id="card"] img.main-image-image.main-cardImage-circular {
+  border-radius: 50% !important;
+}
+
+[data-encore-id="card"] [data-encore-id="cardTitle"] {
+  color: #fff0f8 !important;
+}
+
+.main-view-container [role="row"]:not([aria-rowindex="1"]) > div {
+  border-radius: 8px !important;
+}
+
+.main-view-container [role="row"]:not([aria-rowindex="1"]) > div:hover {
+  background: rgba(var(--vs-pink-rgb), 0.1) !important;
+}
+
+.main-view-container [role="row"] [aria-selected="true"] {
+  background: rgba(var(--vs-pink-rgb), 0.18) !important;
+}
+
+/* ---------- Botones ---------- */
+/* Play: un círculo de atardecer (del amarillo al rosa) con halo de neón */
+#main-view [data-encore-id="buttonPrimary"] > span,
+[data-testid="play-button"] > span,
+[data-testid="control-button-playpause"] {
+  background: linear-gradient(180deg, #ffe08a, #ff9a4d 45%, #ff4f8b) !important;
+  color: var(--vs-deep) !important;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.25) inset, 0 0 18px rgba(var(--vs-pink-rgb), 0.55) !important;
+}
+
+[data-testid="control-button-playpause"] > span {
+  background: transparent !important;
+  color: var(--vs-deep) !important;
+}
+
+#main-view [data-encore-id="buttonSecondary"] {
+  border: 0 !important;
+  border-radius: 99px !important;
+  background: rgba(var(--vs-pink-rgb), 0.16) !important;
+  box-shadow: inset 0 0 0 1px rgba(var(--vs-pink-rgb), 0.55) !important;
+  color: #fff0f8 !important;
+}
+
+#main-view [data-encore-id="buttonSecondary"]:hover {
+  background: rgba(var(--vs-pink-rgb), 0.28) !important;
+}
+
+[data-encore-id="chip"] > span {
+  background-color: rgba(var(--vs-pink-rgb), 0.16) !important;
+  border-radius: 99px !important;
+}
+
+[data-encore-id="chip"][aria-checked="true"] > span {
+  background-color: var(--vs-pink) !important;
+  color: var(--vs-deep) !important;
+}
+
+#global-nav-bar input {
+  background: rgba(var(--vs-main-rgb), 0.85) !important;
+  box-shadow: inset 0 0 0 1px rgba(var(--vs-pink-rgb), 0.35) !important;
+}
+
+#global-nav-bar input:focus {
+  box-shadow: inset 0 0 0 1px var(--vs-pink), 0 0 16px rgba(var(--vs-pink-rgb), 0.4) !important;
+}
+
+/* Barras de progreso y volumen: tubo de neón del cian al rosa */
+.playback-progressbar .progress-bar {
+  --progress-bar-height: 5px !important;
+}
+
+.x-progressBar-progressBarBg {
+  background: rgba(255, 255, 255, 0.16) !important;
+  border-radius: 99px !important;
+}
+
+.x-progressBar-fillColor {
+  background: linear-gradient(90deg, var(--vs-cyan), var(--vs-pink)) !important;
+  border-radius: 99px !important;
+  box-shadow: 0 0 10px rgba(var(--vs-pink-rgb), 0.6);
+}
+
+.progress-bar__slider {
+  background: #fff !important;
+  box-shadow: 0 0 10px rgba(var(--vs-pink-rgb), 0.9) !important;
+}
+
+/* ---------- Reproductor ---------- */
+[data-testid="now-playing-bar"] {
+  background: linear-gradient(180deg, rgba(var(--vs-main-rgb), 0.74), rgba(var(--vs-main-rgb), 0.9)) !important;
+  border-radius: 16px !important;
+  box-shadow: 0 -10px 40px -20px rgba(0, 0, 0, 0.8) !important;
+}
+
+[data-testid="now-playing-widget-v2"] [data-testid="context-item-link"],
+[data-testid="now-playing-widget-v2"] [data-testid="context-item-link"] * {
+  font: 400 22px/1.2 var(--vs-neon) !important;
+  color: #fff0f8 !important;
+  text-shadow: var(--vs-glow);
+}
+
+[data-testid="now-playing-widget-v2-byline"],
+[data-testid="now-playing-widget-v2-byline"] * {
+  color: var(--vs-cyan) !important;
+}
+
+[data-testid="now-playing-bar"] button:not([data-testid="control-button-playpause"]) {
+  color: #f6e6f0 !important;
+}
+
+[data-testid="now-playing-bar"] button[aria-checked="true"]:not([data-testid="control-button-playpause"]) {
+  color: var(--vs-pink) !important;
+}
+
+.main-nowPlayingBar-left [data-testid="cover-art-container"],
+.main-nowPlayingBar-left img {
+  border-radius: 8px !important;
+}
+
+.main-nowPlayingBar-left [data-testid="cover-art-container"] {
+  box-shadow: 0 0 14px rgba(var(--vs-pink-rgb), 0.35), 0 6px 14px rgba(0, 0, 0, 0.6);
+}
+
+/* ---------- Letras ---------- */
+#main-view,
+#main-view *,
+[data-testid="lyrics-npv-section"],
+[data-testid="lyrics-npv-section"] * {
+  --lyrics-color-background: transparent !important;
+  --lyrics-color-active: #ff8cc6 !important;
+  --lyrics-color-inactive: rgba(var(--vs-cyan-rgb), 0.55) !important;
+  --lyrics-color-passed: rgba(255, 255, 255, 0.6) !important;
+  --lyrics-color-messaging: var(--vs-cyan) !important;
+}
+
+.lyrics-lyrics-background,
+.lyrics-lyrics-container {
+  background: transparent !important;
+}
+
+/* ---------- Inicio ---------- */
+#main-view :is(.jTuahgNncRCCfJfiJwQi, .main-home-filterChipsContainer, .main-home-filterChipsSection) {
+  display: none !important;
+}
+
+/* El saludo en neón sobre el atardecer y la portada de lo que suena (lo pone theme.js) */
+.vs-hero {
+  grid-column: 1 / -1;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  min-height: 330px;
+  padding: 50px 56px 40px 150px;
+  margin: 0 -16px 8px;
+}
+
+.vs-hero-text {
+  position: relative;
+  z-index: 2;
+  min-width: 0;
+}
+
+.vs-hero-date {
+  font: 600 clamp(14px, 1.2vw, 17px) var(--encore-body-font-stack, sans-serif);
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--vs-cyan);
+  text-shadow: 0 0 10px rgba(var(--vs-cyan-rgb), 0.6);
+}
+
+#main-view .vs-hero-greet {
+  margin: 6px 0 18px !important;
+  font: 400 clamp(62px, 7vw, 120px) / 1.05 var(--vs-neon) !important;
+  transform: rotate(-4deg);
+  transform-origin: left center;
+  animation: vs-hero-in 1.1s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* el neón se enciende como un rótulo al llegar */
+@keyframes vs-hero-in {
+  0% { opacity: 0; }
+  15% { opacity: 0.9; }
+  20% { opacity: 0.2; }
+  32% { opacity: 1; }
+  38% { opacity: 0.45; }
+  50%, 100% { opacity: 1; }
+}
+
+.vs-hero-now {
+  font-size: clamp(15px, 1.25vw, 19px);
+  color: #fff0f8;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.7);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 52vw;
+}
+
+.vs-hero-now span {
+  display: inline-block;
+  margin-right: 10px;
+  padding: 2px 11px;
+  border-radius: 99px;
+  font-size: 0.82em;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--vs-deep);
+  background: var(--vs-pink);
+  box-shadow: 0 0 14px rgba(var(--vs-pink-rgb), 0.7);
+}
+
+.vs-hero-now em {
+  font-style: normal;
+  color: var(--vs-cyan);
+  margin-left: 8px;
+}
+
+/* La portada a escala del saludo, con un halo de neón rosa y cian */
+.vs-cover {
+  position: relative;
+  z-index: 2;
+  flex: none;
+  width: clamp(190px, 17vw, 270px);
+  height: clamp(190px, 17vw, 270px);
+  border-radius: 12px;
+  overflow: hidden;
+  display: none;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.15), -10px 0 34px -6px rgba(var(--vs-cyan-rgb), 0.55), 10px 0 34px -6px rgba(var(--vs-pink-rgb), 0.65), 0 26px 40px -12px rgba(0, 0, 0, 0.7);
+}
+
+.vs-hero.has-cover .vs-cover {
+  display: block;
+}
+
+.vs-cover img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity 0.8s ease;
+}
+
+/* Con Canvas Everywhere: el vídeo ocupa el sitio de la portada y la portada se aparta */
+.vs-cover.ce-playing img,
+.main-entityHeader-imageContainer[data-ce-page].ce-playing img {
+  opacity: 0;
+}
+
+.main-entityHeader-imageContainer[data-ce-page] {
+  overflow: hidden;
+}
+
+.main-entityHeader-imageContainer[data-ce-page] img {
+  transition: opacity 0.8s ease;
+}
+
+/* ---------- Playlists y álbumes: portada grande y su versión difuminada detrás ---------- */
+.vs-cover-big #main-view [data-testid="entity-header"] {
+  position: relative;
+  overflow: hidden;
+  height: auto !important;
+  max-height: none !important;
+  border-radius: 16px 16px 0 0;
+}
+
+.vs-cover-big #main-view [data-testid="entity-header"] .main-entityHeader-contentWrapper {
+  position: relative;
+  z-index: 1;
+  height: auto !important;
+  max-height: none !important;
+  min-height: 420px;
+  align-items: flex-end;
+  padding-top: 70px;
+  padding-bottom: 28px;
+}
+
+.vs-cover-big #main-view .main-entityHeader-imageContainer {
+  width: 300px !important;
+  height: 300px !important;
+  min-width: 300px;
+  border-radius: 12px !important;
+  box-shadow: -12px 0 40px -8px rgba(var(--vs-cyan-rgb), 0.45), 12px 0 40px -8px rgba(var(--vs-pink-rgb), 0.55), 0 30px 60px -12px rgba(0, 0, 0, 0.75) !important;
+}
+
+.vs-cover-big #main-view .main-entityHeader-imageContainer img,
+.vs-cover-big #main-view .main-entityHeader-imageContainer [data-testid="playlist-image"],
+.vs-cover-big #main-view .main-entityHeader-image {
+  width: 100% !important;
+  height: 100% !important;
+  border-radius: 12px !important;
+}
+
+.vs-banner {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.7s ease;
+}
+
+.vs-banner.ready {
+  opacity: 0.8;
+}
+
+/* con el vídeo de Canvas Everywhere en la portada, el difuminado de la portada se aparta */
+html.vs-ce-cover .vs-banner {
+  opacity: 0 !important;
+}
+
+/* se desvanece sola hacia abajo, sin ningún borde recto */
+.vs-banner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  -webkit-mask: linear-gradient(180deg, #000 40%, transparent);
+  mask: linear-gradient(180deg, #000 40%, transparent);
+}
+
+.vs-cover-big #main-view .main-entityHeader-headerText {
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6);
+}
+
+/* ---------- Artistas ---------- */
+/* La foto grande se funde con el panel por abajo, sin corte */
+#main-view .before-scroll-node > div {
+  -webkit-mask: linear-gradient(180deg, #000 50%, transparent 96%);
+  mask: linear-gradient(180deg, #000 50%, transparent 96%);
+}
+
+#main-view [data-testid="adaptiveEntityTitle"] > * {
+  font-family: var(--vs-neon) !important;
+  font-weight: 400 !important;
+  font-size: clamp(70px, 8vw, 136px) !important;
+  letter-spacing: 0;
+  line-height: 1.1 !important;
+  color: #fff0f8 !important;
+  text-shadow: var(--vs-glow);
+  padding: 0 0.12em 0.08em 0;
+}
+
+#main-view [data-testid="artist-page"] .main-entityHeader-detailsText,
+#main-view [data-testid="artist-page"] .main-entityHeader-headerText button {
+  color: #fff0f8 !important;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.7);
+}
+
+/* ---------- Biblioteca ---------- */
+#Desktop_LeftSidebar_Id .main-yourLibraryX-header h1 {
+  font: 400 26px/1.2 var(--vs-neon) !important;
+  color: #fff0f8 !important;
+  text-shadow: var(--vs-glow);
+}
+
+#Desktop_LeftSidebar_Id .main-yourLibraryX-headerContent > div:last-child > button:first-child {
+  background: rgba(var(--vs-pink-rgb), 0.16) !important;
+  box-shadow: inset 0 0 0 1px rgba(var(--vs-pink-rgb), 0.5) !important;
+  border-radius: 99px !important;
+}
+
+#Desktop_LeftSidebar_Id [data-encore-id="listRow"] {
+  border-radius: 10px !important;
+}
+
+#Desktop_LeftSidebar_Id [data-encore-id="listRow"]:hover {
+  background: linear-gradient(90deg, rgba(var(--vs-pink-rgb), 0.16), transparent 85%) !important;
+}
+
+#Desktop_LeftSidebar_Id .e-101111-legacy-list-row__header-side .x-entityImage-imageContainer,
+#Desktop_LeftSidebar_Id .e-101111-legacy-list-row__header-side img {
+  border-radius: 8px !important;
+}
+
+#Desktop_LeftSidebar_Id [data-encore-id="listRowTitle"].encore-internal-color-text-bright-accent {
+  color: #ff8cc6 !important;
+  text-shadow: 0 0 10px rgba(var(--vs-pink-rgb), 0.6);
+}
+
+/* Biblioteca escondida (opción del menú; theme.js pone html.vs-hover-lib): la columna desaparece y la biblioteca
+   entra por encima al acercar el ratón al borde izquierdo */
+html.vs-hover-lib .Root__top-container {
+  --left-sidebar-width: 0 !important;
+}
+
+html.vs-hover-lib .LayoutResizer__inline-end,
+html.vs-hover-lib .Root__nav-bar .LayoutResizer__resize-bar {
+  display: none !important;
+}
+
+html.vs-hover-lib #Desktop_LeftSidebar_Id {
+  position: fixed !important;
+  top: 64px;
+  bottom: 92px;
+  left: 8px;
+  width: 340px !important;
+  --left-sidebar-width: 340 !important;
+  z-index: 50;
+  background: rgba(var(--vs-main-rgb), 0.97) !important;
+  box-shadow: 0 24px 60px -10px rgba(0, 0, 0, 0.85) !important;
+  transform: translateX(calc(-100% + 12px));
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.35s;
+  overflow: hidden !important;
+}
+
+/* el filo que asoma: una línea de neón rosa */
+html.vs-hover-lib #Desktop_LeftSidebar_Id::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  width: 12px;
+  z-index: 10;
+  pointer-events: none;
+  background: linear-gradient(90deg, rgba(var(--vs-main-rgb), 1), rgba(var(--vs-pink-rgb), 0.55));
+  transition: opacity 0.3s ease;
+}
+
+html.vs-lib-open #Desktop_LeftSidebar_Id,
+html.vs-hover-lib #Desktop_LeftSidebar_Id:focus-within {
+  transform: none;
+  transition-delay: 0s;
+}
+
+html.vs-lib-open #Desktop_LeftSidebar_Id::after,
+html.vs-hover-lib #Desktop_LeftSidebar_Id:focus-within::after {
+  opacity: 0;
+}
+
+/* los botones de contraer y ampliar la biblioteca la descolocarían en este modo */
+html.vs-hover-lib .main-yourLibraryX-collapseButton button > span:first-child,
+html.vs-hover-lib .main-yourLibraryX-headerContent > div:last-child > button:last-child:not(:first-child) {
+  display: none !important;
+}
+
+html.vs-hover-lib .main-yourLibraryX-collapseButton button {
+  pointer-events: none;
+}
+
+.vs-lib-edge {
+  display: none;
+  position: fixed;
+  top: 64px;
+  bottom: 92px;
+  left: 0;
+  width: 22px;
+  z-index: 49;
+}
+
+html.vs-hover-lib .vs-lib-edge {
+  display: block;
+}
+
+/* ---------- Paneles a pantalla completa (editor de transiciones de los mixes, cola ampliada…) ---------- */
+/* Spotify los pinta con el fondo base, que aquí es transparente: se les da fondo opaco */
+.Root__cinema-view {
+  --background-base: var(--spice-main, #1e0f33) !important;
+  background: linear-gradient(180deg, rgba(var(--vs-main-rgb), 0.97), rgba(20, 10, 36, 0.99)) !important;
+  border-radius: 16px;
+}
+
+.Root__cinema-view > *,
+.Root__cinema-view .D56jlo4eZiO_uR9CJ0hc {
+  --background-base: var(--spice-main, #1e0f33) !important;
+  background-color: transparent !important;
+}
+
+/* ---------- Panel derecho ---------- */
+.main-nowPlayingView-coverArtContainer .main-nowPlayingView-coverArtVisualEnhancement,
+.main-nowPlayingView-coverArtContainer img {
+  border-radius: 12px !important;
+}
+
+.main-nowPlayingView-headerContainerV2 [data-encore-id="text"],
+.main-nowPlayingView-headerContainerV2 a {
+  font: 400 24px/1.2 var(--vs-neon) !important;
+  color: #fff0f8 !important;
+  text-shadow: var(--vs-glow);
+}
+
+.main-nowPlayingView-contextItemInfo .main-trackInfo-name [data-encore-id="text"] {
+  color: #fff0f8 !important;
+}
+
+.main-nowPlayingView-contextItemInfo .main-trackInfo-artists [data-encore-id="text"] {
+  color: var(--vs-cyan) !important;
+}
+
+.Root__right-sidebar .main-nowPlayingView-section {
+  border-radius: 14px !important;
+}
+
+.Root__right-sidebar .main-nowPlayingView-section:not(.main-nowPlayingView-aboutArtist) {
+  background: rgba(var(--vs-main-rgb), 0.65) !important;
+}
+
+.Root__right-sidebar .main-nowPlayingView-sectionHeader h2,
+.Root__right-sidebar .main-nowPlayingView-sectionHeader h2 * {
+  font: 400 24px var(--vs-neon) !important;
+  color: #fff0f8 !important;
+  text-shadow: var(--vs-glow-cyan);
+}
+
+.Root__right-sidebar canvas.spicy-dynamic-bg {
+  opacity: 0.16 !important;
+}
+
+/* ---------- Página de Spicy Lyrics ---------- */
+html.vs-spicy #main-view {
+  background: radial-gradient(ellipse at 50% 45%, rgba(var(--vs-main-rgb), 0.35), rgba(var(--vs-main-rgb), 0.75)) !important;
+}
+
+#SpicyLyricsPage .spicy-dynamic-bg,
+#SpicyLyricsPage .CanvasAmbient {
+  opacity: 0.12 !important;
+}
+
+#SpicyLyricsPage .MediaImageContainer .ib_ImageBox {
+  border-radius: 12px !important;
+  box-shadow: -12px 0 40px -8px rgba(var(--vs-cyan-rgb), 0.45), 12px 0 40px -8px rgba(var(--vs-pink-rgb), 0.55), 0 30px 50px -12px rgba(0, 0, 0, 0.85);
+}
+
+#SpicyLyricsPage .NowBar .Header .Metadata .SongName {
+  font-family: var(--vs-neon) !important;
+  color: #fff0f8 !important;
+  text-shadow: var(--vs-glow);
+}
+
+#SpicyLyricsPage .NowBar .Header .Metadata .Artists {
+  color: var(--vs-cyan) !important;
+}

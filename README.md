@@ -7,6 +7,7 @@ Themes and extensions for [Spicetify](https://spicetify.app), all in one place. 
 | | |
 |---|---|
 | **[Starry Night](themes/starry-night)** | Spotify inside Van Gogh's *The Starry Night*: the real painting moves behind the app and turns with the music. |
+| **[Vice Sunset](themes/vice-sunset)** | Sunset on a pastel Florida coast with iridescent colors, palm trees and neon titles. |
 | **[Vitral](themes/vitral)** | Eight colors, a rebuilt home page and a floating pill player. |
 
 ## Extensions

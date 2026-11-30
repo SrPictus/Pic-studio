@@ -1,5 +1,16 @@
 [
   {
+    "name": "Vice Sunset",
+    "description": "Spotify at sunset on a pastel Florida coast, inspired by the GTA VI art style: an animated sky with iridescent colors, a skyline, the sea and palm trees that sway with the music, and handwritten neon titles. Fan-made, original artwork.",
+    "preview": "themes/vice-sunset/cover.png",
+    "readme": "themes/vice-sunset/README.md",
+    "usercss": "themes/vice-sunset/user.css",
+    "schemes": "themes/vice-sunset/color.ini",
+    "include": ["https://cdn.jsdelivr.net/gh/SrPictus/Pic-studio@main/themes/vice-sunset/theme.js"],
+    "authors": [{ "name": "SrPictus", "url": "https://github.com/SrPictus" }],
+    "tags": ["sunset", "pastel", "neon", "synthwave", "80s", "miami", "animated"]
+  },
+  {
     "name": "Starry Night",
     "description": "Spotify inside Van Gogh's Starry Night: the real painting moves behind your app and its swirls turn with the music, with fireflies, shooting stars, a paintbrush cursor and lettering painted by hand.",
     "preview": "themes/starry-night/cover.png",
