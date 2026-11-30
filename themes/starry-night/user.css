@@ -623,6 +623,21 @@ body {
   -webkit-mask: radial-gradient(closest-side, #000 40%, transparent);
   mask: radial-gradient(closest-side, #000 40%, transparent);
 }
+/* ---------- Paneles a pantalla completa (editor de transiciones de los mixes, cola ampliada…) ---------- */
+/* Spotify los pinta con el color de fondo base, que el tema deja transparente para que se vea el cuadro: aquí se
+   les devuelve un fondo azul noche opaco para que no se mezclen con lo que hay detrás */
+.Root__cinema-view {
+  --background-base: var(--spice-main, #0a1633) !important;
+  background: linear-gradient(180deg, rgba(var(--nv-main-rgb), 0.97), rgba(6, 16, 42, 0.99)) !important;
+  border-radius: 16px;
+}
+
+.Root__cinema-view > *,
+.Root__cinema-view .D56jlo4eZiO_uR9CJ0hc {
+  --background-base: var(--spice-main, #0a1633) !important;
+  background-color: transparent !important;
+}
+
 /* ---------- Con Canvas Everywhere ---------- */
 /* El video de la canción ocupa el sitio de la portada (la del saludo del inicio y la grande de las listas), con
    sus mismas esquinas y sombra; la portada se aparta mientras suena (Canvas Everywhere pone .ce-playing) */
