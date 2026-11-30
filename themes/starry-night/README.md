@@ -13,9 +13,10 @@ Spotify inside Van Gogh's *The Starry Night*. The real painting sits behind the 
 - **The village at home.** The home greeting sits over the real village and cypress from the painting, next to the cover of what's playing, painted in oil.
 - **Big covers.** Playlists and albums show a large cover with a soft, blurred version of it behind the whole header.
 - **Artist pages.** The artist photo melts into the panel and the name is painted in gold.
+- **Hidden library.** Your library slides away and the page takes its space; move the mouse to the left edge and it slides back in.
 - **Lyrics.** With Spicy Lyrics, sung words light up in star yellow and the rest stay pale blue.
 
-You can turn the fireflies, the paint trail and the cover style on or off from the profile menu (the items that start with "Starry Night").
+You can turn the fireflies, the paint trail, the hidden library and the cover style on or off from the profile menu (the items that start with "Starry Night").
 
 ## Install
 

@@ -834,10 +834,31 @@ void main(){
   ensureHero();
   requestAnimationFrame(frame);
   requestAnimationFrame(fxFrame);
+  // Biblioteca escondida que sale al pasar el ratón por el borde izquierdo (encendida por defecto)
+  let hoverLib = read("remolino:hoverlib", "1") !== "0";
+  document.documentElement.classList.toggle("nv-hover-lib", hoverLib);
+  // Se abre al entrar en una franja fija del borde (no en el panel, que se mueve y haría parpadear) y se cierra solo
+  // cuando el ratón lleva un momento fuera de la franja y del panel
+  const libEdge = document.createElement("div");
+  libEdge.className = "nv-lib-edge";
+  document.body.append(libEdge);
+  let libTimer = 0;
+  const libCancel = () => { clearTimeout(libTimer); libTimer = 0; };
+  const libOpen = () => { libCancel(); document.documentElement.classList.add("nv-lib-open"); };
+  // (si ya hay un cierre en marcha no se reinicia, así se cierra aunque el ratón siga moviéndose fuera)
+  const libClose = () => { if (!libTimer) libTimer = setTimeout(() => { libTimer = 0; document.documentElement.classList.remove("nv-lib-open"); }, 350); };
+  libEdge.addEventListener("mouseenter", libOpen);
+  document.addEventListener("mouseover", (e) => {
+    if (!document.documentElement.classList.contains("nv-lib-open")) return;
+    if (e.target.closest?.("#Desktop_LeftSidebar_Id, .nv-lib-edge, [data-tippy-root], #context-menu")) libCancel();
+    else libClose();
+  }, { passive: true });
+  document.documentElement.addEventListener("mouseleave", libClose);
   // Desde el menú del perfil se pueden apagar las luciérnagas y estrellas fugaces, o solo la estela del cursor
   try {
     new Spicetify.Menu.Item("Starry Night: luciérnagas y estrellas fugaces", fxOn, (it) => { fxOn = !fxOn; write("remolino:fx", fxOn ? "1" : "0"); it.setState(fxOn); }).register();
     new Spicetify.Menu.Item("Starry Night: estela del pincel", trailOn, (it) => { trailOn = !trailOn; write("remolino:trail", trailOn ? "1" : "0"); it.setState(trailOn); }).register();
+    new Spicetify.Menu.Item("Starry Night: biblioteca escondida (sale al pasar el ratón)", hoverLib, (it) => { hoverLib = !hoverLib; write("remolino:hoverlib", hoverLib ? "1" : "0"); document.documentElement.classList.toggle("nv-hover-lib", hoverLib); it.setState(hoverLib); }).register();
     new Spicetify.Menu.Item("Starry Night: portada de las listas (fondo / al lado)", false, () => setCoverMode(coverMode === "fondo" ? "lado" : "fondo")).register();
   } catch {}
   window.__remolino = { setMode, get mode() { return mode; }, meteor: () => launchMeteor(performance.now()), tintSpicy, setCoverMode };

@@ -623,6 +623,87 @@ body {
   -webkit-mask: radial-gradient(closest-side, #000 40%, transparent);
   mask: radial-gradient(closest-side, #000 40%, transparent);
 }
+/* ---------- Biblioteca escondida (opción del menú del perfil; theme.js pone html.nv-hover-lib) ---------- */
+/* La columna de la biblioteca desaparece y el panel central ocupa su sitio. La biblioteca queda flotando fuera de la
+   pantalla, con un filo de luz en el borde izquierdo; al acercar el ratón entra deslizándose por encima */
+html.nv-hover-lib .Root__top-container {
+  --left-sidebar-width: 0 !important;
+}
+
+html.nv-hover-lib .LayoutResizer__inline-end,
+html.nv-hover-lib .Root__nav-bar .LayoutResizer__resize-bar {
+  display: none !important;
+}
+
+html.nv-hover-lib #Desktop_LeftSidebar_Id {
+  position: fixed !important;
+  top: 64px;
+  bottom: 92px;
+  left: 8px;
+  width: 340px !important;
+  --left-sidebar-width: 340 !important;
+  z-index: 50;
+  background: rgba(var(--nv-main-rgb), 0.96) !important;
+  box-shadow: 0 24px 60px -10px rgba(0, 0, 0, 0.85) !important;
+  /* se queda asomando un filo de 12px: es lo que se toca con el ratón para que salga */
+  transform: translateX(calc(-100% + 12px));
+  /* al irse espera un momento, por si el ratón se sale sin querer */
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.35s;
+  overflow: hidden !important;
+}
+
+/* En este modo la biblioteca se esconde sola: fuera los botones de Spotify para contraerla y ampliarla, que cambian
+   su ancho a su manera y la descolocaban. El título sigue ahí, pero ya no hace nada al pulsarlo */
+html.nv-hover-lib .main-yourLibraryX-collapseButton button > span:first-child,
+html.nv-hover-lib .main-yourLibraryX-headerContent > div:last-child > button:last-child:not(:first-child) {
+  display: none !important;
+}
+
+html.nv-hover-lib .main-yourLibraryX-collapseButton button {
+  pointer-events: none;
+}
+
+/* zona fija del borde izquierdo (la pone theme.js): no se mueve con el panel, así no parpadea al abrirse */
+.nv-lib-edge {
+  display: none;
+  position: fixed;
+  top: 64px;
+  bottom: 92px;
+  left: 0;
+  width: 22px;
+  z-index: 49;
+}
+
+html.nv-hover-lib .nv-lib-edge {
+  display: block;
+}
+
+html.nv-lib-open #Desktop_LeftSidebar_Id,
+html.nv-hover-lib #Desktop_LeftSidebar_Id:focus-within {
+  transform: none;
+  transition-delay: 0s;
+}
+
+html.nv-lib-open #Desktop_LeftSidebar_Id::after,
+html.nv-hover-lib #Desktop_LeftSidebar_Id:focus-within::after {
+  opacity: 0;
+}
+
+/* el filo que asoma: una línea de luz amarilla que tapa el contenido mientras está escondida */
+html.nv-hover-lib #Desktop_LeftSidebar_Id::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  width: 12px;
+  z-index: 10;
+  pointer-events: none;
+  background: linear-gradient(90deg, rgba(var(--nv-main-rgb), 1), rgba(var(--nv-star-rgb), 0.45));
+  transition: opacity 0.3s ease;
+}
+
+
 /* ---------- Paneles a pantalla completa (editor de transiciones de los mixes, cola ampliada…) ---------- */
 /* Spotify los pinta con el color de fondo base, que el tema deja transparente para que se vea el cuadro: aquí se
    les devuelve un fondo azul noche opaco para que no se mezclen con lo que hay detrás */
