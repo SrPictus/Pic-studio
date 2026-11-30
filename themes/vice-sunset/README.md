@@ -2,7 +2,7 @@
 
 Spotify at sunset on a pastel Florida coast. Inspired by the GTA VI art style: a fan-made, unofficial theme with original artwork, not affiliated with Rockstar Games.
 
-![The Vice Sunset home page](https://raw.githubusercontent.com/SrPictus/Pic-studio/main/themes/vice-sunset/home.png)
+![The Vice Sunset home page](https://raw.githubusercontent.com/SrPictus/Pic-studio/main/themes/vice-sunset/home.webp)
 
 ## What it does
 
