@@ -1,0 +1,893 @@
+/* Remolino: Spotify dentro de La noche estrellada. El cielo (lo dibuja theme.js) va detrás de todo y los paneles son
+   cristal azul noche para que se vea entre ellos */
+@import url("https://fonts.googleapis.com/css2?family=Caveat+Brush&display=swap");
+
+:root {
+  --nv-star: var(--spice-nv-star, #f2c94c);
+  --nv-star-rgb: var(--spice-rgb-nv-star, 242, 201, 76);
+  --nv-swirl: var(--spice-nv-swirl, #9ec3e6);
+  --nv-swirl-rgb: var(--spice-rgb-nv-swirl, 158, 195, 230);
+  --nv-deep: var(--spice-nv-deep, #06102a);
+  --nv-main-rgb: var(--spice-rgb-main, 10, 22, 51);
+  /* letra hecha a pincel; solo tiene un grosor, así que se le quita la cursiva y la negrita falsas que el navegador
+     inventaría (font-synthesis) y queda tal cual se pintó */
+  --nv-serif: "Caveat Brush", "Segoe Print", cursive;
+}
+
+html {
+  font-synthesis: none;
+}
+
+/* ---------- El cielo ---------- */
+html,
+body {
+  background: var(--nv-deep) !important;
+}
+
+.nv-sky {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 0;
+  pointer-events: none;
+  image-rendering: auto;
+}
+
+/* Todo Spotify por encima del cielo */
+.Root {
+  position: relative;
+  z-index: 1;
+}
+
+.Root__top-container,
+.Root__top-container .encore-dark-theme,
+.Root__top-container .encore-base-set,
+.Root__top-container .encore-app-frame-set {
+  --background-base: transparent !important;
+}
+
+.Root__top-container,
+#global-nav-bar,
+:is(.XvuTwlgQRqJ5NnVLN9ZH, .Root__now-playing-bar) {
+  background: transparent !important;
+}
+
+/* (sin selectores que buscan texto dentro de style="...": Spotify cambia ese atributo en cada cuadro al recolocar los
+   globitos de ayuda y cada cambio obligaba a revisarlos) */
+#main-view,
+#main-view * {
+  --background-base: transparent !important;
+}
+
+#main-view :is(.main-topBar-background, .main-entityHeader-backgroundColor, .playlist-playlist-actionBarBackground-background, .main-actionBarBackground-background) {
+  background: none !important;
+}
+
+/* ---------- Paneles ---------- */
+/* Azul noche liso y translúcido, más claro arriba para que el cuadro se asome detrás de los títulos y más denso abajo
+   para leer bien. Sin bordes */
+#Desktop_LeftSidebar_Id,
+#main-view,
+:is(.s8fIIxwITjOk1aFOxhPv, .Root__right-sidebar) {
+  background: linear-gradient(180deg, rgba(var(--nv-main-rgb), 0.38) 0, rgba(var(--nv-main-rgb), 0.8) 340px) !important;
+  /* sin desenfoque de cristal: sobre el cielo animado obligaba a la tarjeta gráfica a rehacerlo en cada cambio y
+     pasar el ratón por el inicio iba a tirones */
+  border-radius: 16px !important;
+  box-shadow: 0 20px 50px -20px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.06) !important;
+  overflow: hidden;
+  position: relative;
+}
+
+#Desktop_LeftSidebar_Id,
+:is(.s8fIIxwITjOk1aFOxhPv, .Root__right-sidebar) {
+  background: rgba(var(--nv-main-rgb), 0.78) !important;
+}
+
+#main-view .main-topBar-background,
+#main-view :is(.main-entityHeader-backgroundColor, .main-entityHeader-overlay, .main-actionBarBackground-background),
+/* Spotify le cambia el color a esta franja con cada acceso que tocas el ratón; aquí no se ve, así que fuera del todo
+   para que esos cambios no cuesten nada */
+#main-view .main-home-homeHeader {
+  display: none !important;
+}
+
+#Desktop_LeftSidebar_Id nav > div,
+.YourLibraryX {
+  background: transparent !important;
+}
+
+#context-menu [role="menu"],
+[data-tippy-root] [role="menu"],
+.main-contextMenu-menu {
+  background-color: var(--spice-main-elevated) !important;
+  border-radius: 10px;
+  box-shadow: inset 0 0 0 1px rgba(var(--nv-star-rgb), 0.25), 0 18px 44px -12px rgba(0, 0, 0, 0.85);
+}
+
+/* ---------- Texto ---------- */
+#main-view h1,
+.main-entityHeader-title h1,
+[data-testid="entityTitle"] h1 {
+  font-family: var(--nv-serif) !important;
+  font-style: italic;
+  font-weight: 800 !important;
+  letter-spacing: -0.01em;
+  background: linear-gradient(180deg, #fff6cf 0%, var(--nv-star) 70%, #e09a2e 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent !important;
+  -webkit-text-fill-color: transparent;
+  /* (sin filtro de sombra: se repintaba en cada cambio de página y lo hacía ir a tirones) */
+  padding-right: 0.08em;
+}
+
+#main-view h2 {
+  font-family: var(--nv-serif) !important;
+  font-weight: 700 !important;
+  color: #f6f1dc !important;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
+}
+
+/* ---------- Tarjetas y filas ---------- */
+[data-encore-id="card"] {
+  border-radius: 14px !important;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, background-color 0.2s ease;
+}
+
+[data-encore-id="card"]:hover {
+  transform: translateY(-4px);
+  background: rgba(var(--nv-swirl-rgb), 0.1) !important;
+  box-shadow: 0 16px 34px -14px rgba(var(--nv-star-rgb), 0.45), inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+/* ---------- Todo pintado ---------- */
+/* Las portadas no llevan marco: tienen los bordes pintados (ver "Portadas con bordes pintados", al final).
+   (sin ":has()": con él, cada globito de ayuda que Spotify recoloca obligaba a revisar todas las imágenes) */
+[data-encore-id="card"] .main-cardImage-imageWrapper,
+[data-encore-id="card"] .main-cardImage-imageWrapper > div,
+[data-encore-id="card"] img {
+  border-radius: 6px !important;
+}
+
+/* Los artistas, redondos */
+[data-encore-id="card"] .main-cardImage-imageWrapper.main-cardImage-circular,
+[data-encore-id="card"] .main-cardImage-imageWrapper.main-cardImage-circular > div,
+[data-encore-id="card"] img.main-image-image.main-cardImage-circular {
+  border-radius: 50% !important;
+}
+
+/* El título de cada tarjeta en crema, con una pincelada amarilla debajo */
+[data-encore-id="card"] .e-101111-card__column,
+[data-encore-id="card"] [data-encore-id="cardTitle"] ~ * {
+  align-items: center;
+  text-align: center;
+}
+
+[data-encore-id="card"] [data-encore-id="cardTitle"] {
+  align-self: center;
+  width: fit-content;
+  max-width: 100%;
+  margin: 10px auto 4px !important;
+  padding: 0 8px 7px;
+  font: italic 700 17px/1.3 var(--nv-serif) !important;
+  text-align: center;
+  color: #f6f1dc !important;
+  background: var(--nv-brush-swash) center bottom / 100% 9px no-repeat;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
+}
+
+[data-encore-id="card"] [data-encore-id="cardTitle"] * {
+  color: inherit !important;
+}
+
+[data-encore-id="card"] [data-encore-id="cardSubtitle"] {
+  justify-content: center;
+}
+
+/* La portada grande de playlists y álbumes, con el mismo contorno de trazos pero más grueso */
+.main-entityHeader-imageContainer {
+  position: relative;
+  border-radius: 8px !important;
+  box-shadow: 0 24px 40px -6px rgba(0, 0, 0, 0.6) !important;
+  margin-left: 12px;
+}
+
+.main-entityHeader-imageContainer img,
+.main-entityHeader-imageContainer [data-testid="playlist-image"] {
+  border-radius: 8px !important;
+}
+
+
+.main-view-container [role="row"]:not([aria-rowindex="1"]) > div {
+  border-radius: 8px !important;
+}
+
+.main-view-container [role="row"]:not([aria-rowindex="1"]) > div:hover {
+  background: rgba(var(--nv-swirl-rgb), 0.1) !important;
+}
+
+.main-view-container [role="row"] [aria-selected="true"] {
+  background: rgba(var(--nv-star-rgb), 0.16) !important;
+}
+
+/* ---------- Pincel en todo ---------- */
+/* Botón de play: un toque de pintura amarilla con vetas, con halo de estrella */
+#main-view [data-encore-id="buttonPrimary"] > span,
+[data-testid="play-button"] > span,
+[data-testid="control-button-playpause"] {
+  background: var(--nv-brush-streaks) 0 0 / 60px 8px, radial-gradient(circle at 40% 35%, #fff3b0, var(--nv-star) 60%, #d99a2b) !important;
+  color: var(--nv-deep) !important;
+  -webkit-mask: var(--nv-brush-dab) center / 100% 100% no-repeat;
+  mask: var(--nv-brush-dab) center / 100% 100% no-repeat;
+}
+
+/* (el de la barra de abajo lleva dentro una capa clara que taparía la pintura) */
+[data-testid="control-button-playpause"] > span {
+  background: transparent !important;
+  color: var(--nv-deep) !important;
+}
+
+/* (antes era "*:has(...)": un selector así se recalcula con cada movimiento del ratón y trababa la app) */
+#main-view [data-encore-id="buttonPrimary"],
+[data-testid="play-button"] {
+  filter: drop-shadow(0 0 10px rgba(var(--nv-star-rgb), 0.55));
+}
+
+/* Botones como Seguir: contorno pintado a mano */
+#main-view [data-encore-id="buttonSecondary"] {
+  border: 0 !important;
+  box-shadow: none !important;
+  background: rgba(var(--nv-swirl-rgb), 0.18) !important;
+  border-radius: 99px !important;
+  font-family: var(--nv-serif);
+  font-style: italic;
+}
+
+#main-view [data-encore-id="buttonSecondary"]:hover {
+  background: rgba(var(--nv-swirl-rgb), 0.3) !important;
+  border-radius: 99px;
+}
+
+/* Filtros: pastillas de pintura */
+[data-encore-id="chip"] > span {
+  background-color: rgba(var(--nv-swirl-rgb), 0.28) !important;
+  -webkit-mask: var(--nv-brush-pill) center / 100% 100% no-repeat;
+  mask: var(--nv-brush-pill) center / 100% 100% no-repeat;
+}
+
+[data-encore-id="chip"][aria-checked="true"] > span {
+  background-color: var(--nv-star) !important;
+  color: var(--nv-deep) !important;
+}
+
+#global-nav-bar input {
+  background: rgba(var(--nv-main-rgb), 0.82) !important;
+  box-shadow: inset 0 0 0 1px rgba(var(--nv-swirl-rgb), 0.4) !important;
+}
+
+#global-nav-bar input:focus {
+  box-shadow: inset 0 0 0 1px var(--nv-star), 0 0 16px rgba(var(--nv-star-rgb), 0.4) !important;
+}
+
+/* Barras de progreso y volumen: un trazo de pincel grueso, del azul de los remolinos al amarillo de las estrellas, y
+   el tirador es un toque de pintura */
+.playback-progressbar .progress-bar {
+  --progress-bar-height: 9px !important;
+}
+
+.x-progressBar-progressBarBg {
+  background: transparent !important;
+}
+
+.x-progressBar-progressBarBg::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(var(--nv-swirl-rgb), 0.25);
+  -webkit-mask: var(--nv-brush-bar) center / 100% 100% no-repeat;
+  mask: var(--nv-brush-bar) center / 100% 100% no-repeat;
+}
+
+.x-progressBar-sliderArea {
+  -webkit-mask: var(--nv-brush-bar) center / 100% 100% no-repeat;
+  mask: var(--nv-brush-bar) center / 100% 100% no-repeat;
+  border-radius: 0 !important;
+}
+
+.x-progressBar-fillColor {
+  background: var(--nv-brush-streaks) 0 0 / 160px 100%, linear-gradient(90deg, var(--nv-swirl), var(--nv-star)) !important;
+  border-radius: 0 !important;
+}
+
+.progress-bar__slider {
+  background: radial-gradient(circle at 40% 35%, #fffbe0, var(--nv-star) 65%) !important;
+  -webkit-mask: var(--nv-brush-dab) center / 100% 100% no-repeat;
+  mask: var(--nv-brush-dab) center / 100% 100% no-repeat;
+  box-shadow: none !important;
+}
+
+/* ---------- Reproductor ---------- */
+/* Azul noche liso como los paneles, sin bordes. El título en crema con una pincelada amarilla debajo y los controles
+   en crema */
+[data-testid="now-playing-bar"] {
+  position: relative;
+  background: linear-gradient(180deg, rgba(var(--nv-main-rgb), 0.7), rgba(var(--nv-main-rgb), 0.86)) !important;
+  isolation: isolate;
+  border-radius: 16px !important;
+  box-shadow: 0 -10px 40px -20px rgba(0, 0, 0, 0.8) !important;
+}
+
+[data-testid="now-playing-widget-v2"] [data-testid="context-item-link"],
+[data-testid="now-playing-widget-v2"] [data-testid="context-item-link"] * {
+  font: italic 700 18px/1.3 var(--nv-serif) !important;
+  color: #f6f1dc !important;
+}
+
+[data-testid="now-playing-widget-v2"] [data-testid="context-item-link"] {
+  display: inline-block;
+  padding: 0 4px 6px;
+  background: var(--nv-brush-swash) center bottom / 100% 8px no-repeat;
+}
+
+[data-testid="now-playing-widget-v2-byline"],
+[data-testid="now-playing-widget-v2-byline"] * {
+  font-family: var(--nv-serif) !important;
+  font-style: italic;
+  color: var(--nv-swirl) !important;
+}
+
+[data-testid="now-playing-bar"] button:not([data-testid="control-button-playpause"]) {
+  color: #efe4c4 !important;
+}
+
+[data-testid="now-playing-bar"] button[aria-checked="true"]:not([data-testid="control-button-playpause"]) {
+  color: var(--nv-star) !important;
+}
+
+[data-testid="now-playing-bar"] .x-progressBar-progressBarBg::before {
+  background: rgba(var(--nv-swirl-rgb), 0.42);
+}
+
+[data-testid="playback-position"],
+[data-testid="playback-duration"] {
+  font-family: var(--nv-serif) !important;
+  font-style: italic;
+  font-weight: 700;
+  color: #e9dcb4 !important;
+}
+
+/* Ninguna imagen lleva el filtro del óleo en vivo: el navegador lo recalculaba en cada cuadro al mover el ratón y
+   toda la app iba a tirones. La portada de la cabecera del inicio se pinta al óleo una sola vez (theme.js) */
+
+/* La portada con su contorno de trazos */
+.main-nowPlayingBar-left [data-testid="cover-art-container"] {
+  position: relative;
+  border-radius: 6px;
+  margin-left: 6px;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.6);
+}
+
+.main-nowPlayingBar-left img,
+.main-nowPlayingBar-left [data-testid="cover-art-container"] * {
+  border-radius: 6px !important;
+}
+
+/* ---------- Letras ---------- */
+#main-view,
+#main-view *,
+[data-testid="lyrics-npv-section"],
+[data-testid="lyrics-npv-section"] * {
+  --lyrics-color-background: transparent !important;
+  --lyrics-color-active: var(--nv-star) !important;
+  --lyrics-color-inactive: rgba(var(--nv-swirl-rgb), 0.6) !important;
+  --lyrics-color-passed: rgba(255, 255, 255, 0.6) !important;
+  --lyrics-color-messaging: var(--nv-swirl) !important;
+}
+
+.lyrics-lyrics-background,
+.lyrics-lyrics-container {
+  background: transparent !important;
+}
+
+/* ---------- Inicio ---------- */
+#main-view :is(.jTuahgNncRCCfJfiJwQi, .main-home-filterChipsContainer, .main-home-filterChipsSection) {
+  display: none !important;
+}
+
+/* El saludo sobre el cielo, la portada en un cuadro con marco y el pueblo dormido abajo (lo pone theme.js) */
+.nv-hero {
+  grid-column: 1 / -1;
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  min-height: 330px;
+  padding: 40px 48px 110px 150px;
+  margin: 0 -16px 8px;
+  overflow: hidden;
+}
+
+.nv-hero-text {
+  position: relative;
+  z-index: 2;
+  min-width: 0;
+}
+
+.nv-hero-date {
+  font: italic 700 clamp(20px, 1.9vw, 28px) var(--nv-serif);
+  color: var(--nv-swirl);
+  text-transform: capitalize;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.7);
+}
+
+#main-view .nv-hero-greet {
+  margin: 2px 0 14px !important;
+  font: italic 800 clamp(54px, 6.2vw, 100px) / 1 var(--nv-serif) !important;
+  animation: nv-hero-in 1.1s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes nv-hero-in {
+  from { opacity: 0; transform: translateY(14px); filter: blur(6px); }
+  to { opacity: 1; transform: none; }
+}
+
+.nv-hero-now {
+  font: 400 clamp(17px, 1.5vw, 22px) var(--nv-serif);
+  color: #f6f1dc;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 52vw;
+}
+
+.nv-hero-now span {
+  display: inline-block;
+  margin-right: 10px;
+  padding: 2px 9px;
+  border-radius: 99px;
+  font: 400 clamp(16px, 1.4vw, 20px) var(--nv-serif);
+  color: var(--nv-deep);
+  background: var(--nv-star);
+  box-shadow: 0 0 14px rgba(var(--nv-star-rgb), 0.6);
+}
+
+.nv-hero-now em {
+  font-style: normal;
+  color: var(--nv-swirl);
+  margin-left: 8px;
+}
+
+/* La portada pintada al óleo, con su contorno grueso de trazos y algo torcida */
+.nv-frame {
+  position: relative;
+  z-index: 2;
+  flex: none;
+  /* a escala del saludo: crece y encoge con la ventana igual que la letra */
+  width: clamp(190px, 17vw, 270px);
+  height: clamp(190px, 17vw, 270px);
+  padding: 0;
+  margin-bottom: 0;
+  transform: rotate(-1.5deg);
+  display: none;
+}
+
+.nv-frame img {
+  border-radius: 8px;
+  box-shadow: 0 14px 22px -6px rgba(0, 0, 0, 0.6);
+}
+
+.nv-hero.has-cover .nv-frame {
+  display: block;
+}
+
+.nv-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.6);
+}
+
+.nv-village {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+  object-position: 50% 62%;
+  /* se funde con el cielo por arriba y con el panel por abajo, sin bordes rectos */
+  -webkit-mask: linear-gradient(180deg, transparent, #000 36%, #000 66%, transparent);
+  mask: linear-gradient(180deg, transparent, #000 36%, #000 66%, transparent);
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Con Spicy Lyrics: su fondo de colores del panel de la derecha, muy tenue, para que mande el azul de la noche */
+.Root__right-sidebar canvas.spicy-dynamic-bg {
+  opacity: 0.16 !important;
+}
+
+/* ---------- Playlists y álbumes: la portada como parte de la página ---------- */
+/* Modo "fondo" (html.nv-cover-fondo): la portada grande y nítida, y detrás de toda la cabecera la misma portada muy
+   difuminada (.nv-banner, la pinta theme.js) que se funde con el panel hacia abajo */
+.nv-cover-fondo #main-view [data-testid="entity-header"] {
+  position: relative;
+  overflow: hidden;
+  height: auto !important;
+  max-height: none !important;
+  border-radius: 16px 16px 0 0;
+}
+
+.nv-cover-fondo #main-view [data-testid="entity-header"] .main-entityHeader-contentWrapper {
+  position: relative;
+  z-index: 1;
+  height: auto !important;
+  max-height: none !important;
+  min-height: 420px;
+  align-items: flex-end;
+  padding-top: 70px;
+  padding-bottom: 28px;
+}
+
+.nv-cover-fondo #main-view .main-entityHeader-imageContainer {
+  width: 300px !important;
+  height: 300px !important;
+  min-width: 300px;
+  border-radius: 10px !important;
+  box-shadow: 0 30px 60px -12px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(255, 255, 255, 0.06) !important;
+  transform: rotate(-1.2deg);
+}
+
+.nv-cover-fondo #main-view .main-entityHeader-imageContainer img,
+.nv-cover-fondo #main-view .main-entityHeader-imageContainer [data-testid="playlist-image"],
+.nv-cover-fondo #main-view .main-entityHeader-image {
+  width: 100% !important;
+  height: 100% !important;
+  border-radius: 10px !important;
+}
+
+.nv-banner {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.7s ease;
+}
+
+.nv-banner.ready {
+  opacity: 0.9;
+}
+
+.nv-banner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  -webkit-mask: linear-gradient(180deg, #000 45%, transparent);
+  mask: linear-gradient(180deg, #000 45%, transparent);
+}
+
+/* (sin oscurecer la parte de abajo: dejaba una franja más oscura que cortaba en seco con la lista; el difuminado ya
+   se desvanece solo hasta desaparecer) */
+
+.nv-cover-fondo #main-view .main-entityHeader-headerText {
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6);
+}
+
+/* Modo "lado" (html.nv-cover-lado): la portada grande fija a la derecha del panel central (.nv-side-cover, la pone
+   theme.js fuera de la zona que se desplaza) con su resplandor difuminado; la lista deja sitio a la derecha */
+.nv-cover-lado #main-view .main-entityHeader-imageContainer {
+  display: none !important;
+}
+
+.nv-cover-lado #main-view .main-view-container__scroll-node-child {
+  padding-right: 360px;
+}
+
+.nv-side-cover {
+  display: none;
+  position: absolute;
+  top: 90px;
+  right: 34px;
+  width: 300px;
+  aspect-ratio: 1;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.nv-cover-lado .nv-side-cover {
+  display: block;
+}
+
+.nv-side-cover img {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 10px;
+  transform: rotate(1.2deg);
+  box-shadow: 0 30px 60px -12px rgba(0, 0, 0, 0.75);
+}
+
+.nv-side-glow {
+  position: absolute;
+  inset: -60px;
+  background: center / cover no-repeat;
+  opacity: 0.55;
+  -webkit-mask: radial-gradient(closest-side, #000 40%, transparent);
+  mask: radial-gradient(closest-side, #000 40%, transparent);
+}
+/* ---------- Artistas ---------- */
+/* La foto grande de la cabecera (va en .before-scroll-node, detrás de todo) se funde con el panel por abajo, sin
+   corte */
+#main-view .before-scroll-node > div {
+  -webkit-mask: linear-gradient(180deg, #000 50%, transparent 96%);
+  mask: linear-gradient(180deg, #000 50%, transparent 96%);
+}
+
+/* El nombre del artista, grande, en la letra de pincel con el degradado de las estrellas */
+#main-view [data-testid="adaptiveEntityTitle"] > * {
+  font-family: var(--nv-serif) !important;
+  font-weight: 400 !important;
+  font-size: clamp(64px, 7.5vw, 128px) !important;
+  letter-spacing: 0;
+  line-height: 1.05 !important;
+  background: linear-gradient(180deg, #fff6cf 0%, var(--nv-star) 70%, #e09a2e 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent !important;
+  -webkit-text-fill-color: transparent;
+  padding: 0 0.1em 0.06em 0;
+}
+
+#main-view [data-testid="artist-page"] .main-entityHeader-detailsText,
+#main-view [data-testid="artist-page"] .main-entityHeader-headerText button {
+  font-family: var(--nv-serif) !important;
+  font-size: 19px !important;
+  color: #f6f1dc !important;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.7);
+}
+
+/* ---------- Cursor: un pincel ---------- */
+/* Mango de madera, virola de metal y la punta cargada de amarillo estrella; pinta desde la punta (2, 30). Sobre lo
+   que se puede pulsar, la punta va en celeste. En los campos de texto se queda la barrita de escribir */
+:root {
+  --nv-cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'><path d='M30 2 13 19' stroke='%232a1a06' stroke-width='5.5' stroke-linecap='round'/><path d='M30 2 13 19' stroke='%23b5652a' stroke-width='3.2' stroke-linecap='round'/><path d='M27 5 16 16' stroke='%23e08a4a' stroke-width='1' stroke-linecap='round' opacity='.7'/><path d='M14.6 17.4 11 21' stroke='%232a1a06' stroke-width='7' stroke-linecap='round'/><path d='M14.6 17.4 11 21' stroke='%23cfd6e0' stroke-width='4.8' stroke-linecap='round'/><path d='M10.6 19.4C7 21.5 4 25 2 30c4.8-1.6 8.6-4.6 10.6-8.6z' fill='%23f2c94c' stroke='%232a1a06' stroke-width='1.1' stroke-linejoin='round'/><path d='M8.6 22.4 4.4 27.6' stroke='%23fff3b0' stroke-width='1' stroke-linecap='round'/></svg>") 2 30, auto;
+  --nv-cursor-hand: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'><path d='M30 2 13 19' stroke='%232a1a06' stroke-width='5.5' stroke-linecap='round'/><path d='M30 2 13 19' stroke='%23b5652a' stroke-width='3.2' stroke-linecap='round'/><path d='M27 5 16 16' stroke='%23e08a4a' stroke-width='1' stroke-linecap='round' opacity='.7'/><path d='M14.6 17.4 11 21' stroke='%232a1a06' stroke-width='7' stroke-linecap='round'/><path d='M14.6 17.4 11 21' stroke='%23cfd6e0' stroke-width='4.8' stroke-linecap='round'/><path d='M10.6 19.4C7 21.5 4 25 2 30c4.8-1.6 8.6-4.6 10.6-8.6z' fill='%239ec3e6' stroke='%232a1a06' stroke-width='1.1' stroke-linejoin='round'/><path d='M8.6 22.4 4.4 27.6' stroke='%23e8f2ff' stroke-width='1' stroke-linecap='round'/></svg>") 2 30, pointer;
+}
+
+html,
+body,
+body * {
+  cursor: var(--nv-cursor) !important;
+}
+
+body :is(a, button, [role="button"], [role="link"], [role="option"], [role="row"], [role="slider"], [role="menuitem"], [role="tab"], label, summary, [data-encore-id="card"], [data-encore-id="listRow"]),
+body :is(a, button, [role="button"], [role="link"], [role="slider"], [role="menuitem"]) * {
+  cursor: var(--nv-cursor-hand) !important;
+}
+
+body :is(input:not([type="range"]):not([type="checkbox"]):not([type="radio"]), textarea, [contenteditable="true"]) {
+  cursor: text !important;
+}
+
+/* ---------- Cielo vivo ---------- */
+/* Luciérnagas, estrellas fugaces y la estela del pincel (las dibuja theme.js), encima de todo pero sin tapar clics */
+.nv-fx {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 2147483000;
+  pointer-events: none;
+}
+
+/* ---------- Biblioteca ---------- */
+/* El título en amarillo estrella con una pincelada debajo */
+#Desktop_LeftSidebar_Id .main-yourLibraryX-header h1 {
+  padding: 0 4px 7px;
+  font: italic 700 20px/1.3 var(--nv-serif) !important;
+  color: var(--nv-star) !important;
+  background: var(--nv-brush-swash) center bottom / 100% 8px no-repeat;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+}
+
+#Desktop_LeftSidebar_Id .main-yourLibraryX-headerContent > div:last-child > button:first-child {
+  background: rgba(var(--nv-swirl-rgb), 0.18) !important;
+  border-radius: 99px !important;
+  font-family: var(--nv-serif);
+  font-style: italic;
+}
+
+/* Cada lista: su portada con el contorno de trazos y el nombre en letra de museo; al pasar el ratón se aclara como
+   una pincelada de celeste */
+#Desktop_LeftSidebar_Id [data-encore-id="listRow"] {
+  position: relative;
+  border-radius: 10px !important;
+}
+
+#Desktop_LeftSidebar_Id [data-encore-id="listRow"]:hover {
+  background: linear-gradient(90deg, rgba(var(--nv-swirl-rgb), 0.16), transparent 85%) !important;
+}
+
+#Desktop_LeftSidebar_Id .e-101111-legacy-list-row__header-side .x-entityImage-imageContainer,
+#Desktop_LeftSidebar_Id .e-101111-legacy-list-row__header-side img {
+  border-radius: 6px !important;
+}
+
+#Desktop_LeftSidebar_Id .e-101111-legacy-list-row__header-side .x-entityImage-imageContainer {
+  position: relative;
+  overflow: visible !important;
+  color: var(--nv-star) !important;
+}
+
+#Desktop_LeftSidebar_Id [data-encore-id="listRowTitle"] {
+  font: italic 700 18px/1.35 var(--nv-serif) !important;
+  color: #f3ead0 !important;
+}
+
+#Desktop_LeftSidebar_Id [data-encore-id="listRowSubtitle"] {
+  color: rgba(var(--nv-swirl-rgb), 0.85) !important;
+}
+
+/* La que suena se enciende en amarillo estrella */
+#Desktop_LeftSidebar_Id [data-encore-id="listRowTitle"].encore-internal-color-text-bright-accent {
+  color: var(--nv-star) !important;
+  text-shadow: 0 0 12px rgba(var(--nv-star-rgb), 0.55);
+}
+
+/* ---------- Pantalla de reproducción y letras ---------- */
+/* Panel derecho: la portada (o el vídeo Canvas) con un contorno grueso de trazos, como las cosas que Van Gogh perfila */
+.main-nowPlayingView-coverArtContainer {
+  position: relative;
+  padding: 12px;
+  margin: 6px 4px 16px;
+  border-radius: 10px;
+}
+
+.main-nowPlayingView-coverArtContainer .main-nowPlayingView-coverArtVisualEnhancement,
+.main-nowPlayingView-coverArtContainer img {
+  border-radius: 8px !important;
+  box-shadow: 0 14px 30px -10px rgba(0, 0, 0, 0.7);
+}
+
+/* El nombre de la lista, arriba: letra de museo amarilla subrayada con una pincelada */
+.main-nowPlayingView-headerContainerV2 [data-encore-id="text"],
+.main-nowPlayingView-headerContainerV2 a {
+  font: italic 700 20px/1.2 var(--nv-serif) !important;
+  color: var(--nv-star) !important;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.7);
+}
+
+.main-nowPlayingView-headerTextWrapperWrapper {
+  position: relative;
+  padding-bottom: 6px;
+}
+
+.main-nowPlayingView-headerTextWrapperWrapper::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: min(70%, 180px);
+  height: 6px;
+  background: linear-gradient(90deg, var(--nv-star), rgba(var(--nv-swirl-rgb), 0.6));
+  -webkit-mask: var(--nv-brush-bar) center / 100% 100% no-repeat;
+  mask: var(--nv-brush-bar) center / 100% 100% no-repeat;
+}
+
+/* El vídeo Canvas se queda como lo pone Spotify: ocupando todo el panel por detrás, con sus sombras para leer el título */
+
+/* Título y artista, ahora debajo del cuadro: título crema en letra de museo, artista en el azul de los remolinos */
+.main-nowPlayingView-contextItemInfo a,
+.main-nowPlayingView-contextItemInfo [data-encore-id="text"]:first-child {
+  font-family: var(--nv-serif) !important;
+  font-style: italic;
+}
+
+.main-nowPlayingView-contextItemInfo .main-trackInfo-name [data-encore-id="text"] {
+  color: #f6f1dc !important;
+}
+
+.main-nowPlayingView-contextItemInfo .main-trackInfo-artists [data-encore-id="text"] {
+  color: var(--nv-swirl) !important;
+}
+
+/* Las secciones (letras, vídeos, artista...) como lienzos con el borde pintado */
+.Root__right-sidebar .main-nowPlayingView-section {
+  position: relative;
+  border-radius: 14px !important;
+}
+
+.Root__right-sidebar .main-nowPlayingView-section:not(.main-nowPlayingView-aboutArtist) {
+  background: rgba(var(--nv-main-rgb), 0.62) !important;
+}
+
+.Root__right-sidebar .main-nowPlayingView-sectionHeader h2,
+.Root__right-sidebar .main-nowPlayingView-sectionHeader h2 * {
+  font: italic 700 19px var(--nv-serif) !important;
+  color: var(--nv-star) !important;
+}
+
+/* La vista previa de letras: renglones en letra de museo, crema */
+[data-testid="lyrics-npv-section"] {
+  background: rgba(var(--nv-main-rgb), 0.72) !important;
+}
+
+[data-testid="lyrics-npv-section"] .lyrics-lyricsContent-text {
+  font-family: var(--nv-serif) !important;
+  font-weight: 700;
+  font-size: 20px !important;
+  color: #f3ead0 !important;
+  opacity: 0.92;
+}
+
+[data-testid="lyrics-npv-section"] .e-101111-legacy-button-primary > span {
+  background: rgba(var(--nv-swirl-rgb), 0.2) !important;
+  color: var(--nv-star) !important;
+  font-family: var(--nv-serif);
+  font-style: italic;
+}
+
+/* Página de Spicy Lyrics: el cuadro se ve detrás, la portada cuelga con su marco y su placa, y las palabras se
+   encienden en amarillo estrella (los colores los cambia theme.js) */
+/* (html.nv-spicy lo pone theme.js cuando la página de Spicy Lyrics está abierta; sin ":has()", que es lento) */
+html.nv-spicy #main-view {
+  background: radial-gradient(ellipse at 50% 45%, rgba(var(--nv-main-rgb), 0.35), rgba(var(--nv-main-rgb), 0.72)) !important;
+  backdrop-filter: none;
+}
+
+#SpicyLyricsPage .spicy-dynamic-bg,
+#SpicyLyricsPage .CanvasAmbient {
+  opacity: 0.12 !important;
+}
+
+#SpicyLyricsPage .MediaImageContainer {
+  position: relative;
+  padding: 12px;
+  border-radius: 10px !important;
+  transform: rotate(-1deg);
+  box-sizing: content-box;
+}
+
+#SpicyLyricsPage .MediaImageContainer .ib_ImageBox {
+  border-radius: 8px !important;
+  box-shadow: 0 30px 50px -12px rgba(0, 0, 0, 0.85);
+}
+
+#SpicyLyricsPage .NowBar .Header .Metadata {
+  margin-top: 18px;
+}
+
+#SpicyLyricsPage .NowBar .Header .Metadata .SongName {
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 0 8px 9px;
+  font-family: var(--nv-serif) !important;
+  font-style: italic;
+  color: #f6f1dc !important;
+  background: var(--nv-brush-swash) center bottom / 100% 10px no-repeat;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+}
+
+#SpicyLyricsPage .NowBar .Header .Metadata .SongName * {
+  color: inherit !important;
+}
+
+#SpicyLyricsPage .NowBar .Header .Metadata .Artists {
+  font-family: var(--nv-serif) !important;
+  font-style: italic;
+  color: var(--nv-swirl) !important;
+}
+
+#SpicyLyricsPage .LyricsContainer {
+  font-family: var(--nv-serif);
+}
+

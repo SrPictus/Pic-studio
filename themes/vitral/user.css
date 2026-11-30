@@ -1,0 +1,1155 @@
+/* Vitral: la identidad de SrPictus sobre Spotify */
+:root {
+  /* Los colores salen de la paleta elegida en color.ini; sin ella, el azul original */
+  --vt-bg: var(--spice-vt-bg, #070b16);
+  --vt-bg-rgb: var(--spice-rgb-vt-bg, 7, 11, 22);
+  --vt-ink: var(--vt-bg);
+  --vt-main: var(--spice-vt-main, #0b1020);
+  --vt-main-rgb: var(--spice-rgb-vt-main, 11, 16, 32);
+  --vt-raised: var(--spice-vt-raised, #0f1629);
+  --vt-surface: var(--spice-vt-surface, #1e2a4a);
+  --vt-primary: var(--spice-vt-primary, #3b6fd4);
+  --vt-primary-rgb: var(--spice-rgb-vt-primary, 59, 111, 212);
+  --vt-accent: var(--spice-vt-accent, #93c5fd);
+  --vt-accent-rgb: var(--spice-rgb-vt-accent, 147, 197, 253);
+  --vt-lit: var(--spice-vt-lit, #e6f0ff);
+  --vt-glass: rgba(var(--vt-main-rgb), 0.62);
+  --vt-glass-raised: rgba(var(--vt-accent-rgb), 0.07);
+  --vt-glass-hover: rgba(var(--vt-accent-rgb), 0.14);
+  --vt-edge: inset 0 0 0 1px rgba(var(--vt-accent-rgb), 0.1);
+  --vt-glow: 0 0 22px rgba(var(--vt-accent-rgb), 0.85), 0 0 56px rgba(var(--vt-primary-rgb), 0.6);
+  --vt-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --vt-panel-radius: 18px;
+  --vt-tile-radius: 10px;
+  --vt-rail: 70px;
+  --vt-rail-open: 340px;
+}
+
+/* Solo donde Spotify define estas variables: una regla universal haría más lenta toda la app */
+html,
+body,
+.spotify-mix-non-latin,
+.q86gRnVvybVR7LyHSISE,
+.A00ytIkfiVLT_B75PUH2 {
+  --encore-body-font-stack: "Onest", "SpotifyMixUI", system-ui, sans-serif !important;
+  --encore-title-font-stack: "Anton", "SpotifyMixUITitle", system-ui, sans-serif !important;
+}
+
+html {
+  background: var(--vt-bg) !important;
+  /* Anton solo tiene un grosor: sin esto Spotify le pinta una negrita falsa y borrosa */
+  font-synthesis-weight: none;
+}
+
+/* La luz. Todo se anima con transform y opacity, que los mueve la tarjeta gráfica */
+#vitral-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  contain: strict;
+}
+
+/* Se pinta a la mitad de tamaño y se amplía: al ser un degradado difuso se ve igual y ocupa un cuarto */
+.vt-aurora {
+  position: absolute;
+  width: 35vmax;
+  height: 35vmax;
+  border-radius: 50%;
+  will-change: transform;
+  /* 30 pasos por segundo: se ve igual y la tarjeta gráfica no redibuja la ventana a 165 Hz */
+  animation: vt-drift 26s steps(780) infinite alternate paused;
+}
+
+.vt-aurora-a {
+  top: -20.5vmax;
+  left: 2.5vmax;
+  background: radial-gradient(closest-side, rgba(var(--vt-primary-rgb), 0.22), transparent);
+}
+
+/* La luz solo fluye mientras suena la música */
+.vt-playing:not(.vt-away) .vt-aurora {
+  animation-play-state: running;
+}
+
+@keyframes vt-drift {
+  from { transform: translate3d(-6vmax, -3vmax, 0) scale(2); }
+  to { transform: translate3d(14vmax, 9vmax, 0) scale(2.36); }
+}
+
+.vt-scanlines {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(180deg, rgba(255, 255, 255, 0.025) 0 1px, transparent 1px 3px);
+}
+
+/* Todo lo que tapaba la luz se vuelve transparente */
+/* Menús flotantes siempre con fondo sólido */
+#context-menu [role="menu"],
+[data-tippy-root] [role="menu"],
+.main-contextMenu-menu {
+  background-color: var(--vt-raised) !important;
+  border-radius: 12px;
+  box-shadow: inset 0 0 0 1px rgba(var(--vt-accent-rgb), 0.14), 0 18px 44px -12px rgba(0, 0, 0, 0.85);
+}
+
+/* Solo dentro de la ventana: menús y ventanas emergentes viven fuera y necesitan su fondo */
+.Root__top-container,
+.Root__top-container .encore-dark-theme,
+.Root__top-container .encore-base-set,
+.Root__top-container .encore-app-frame-set {
+  --background-base: transparent !important;
+}
+
+body,
+.Root__top-container,
+#global-nav-bar,
+#Desktop_LeftSidebar_Id,
+#Desktop_LeftSidebar_Id nav > div,
+.YourLibraryX,
+:is(.s8fIIxwITjOk1aFOxhPv, .Root__right-sidebar),
+.xyTYq7imng71iO6y2eGQ,
+:is(.XvuTwlgQRqJ5NnVLN9ZH, .Root__now-playing-bar) {
+  background: transparent !important;
+}
+
+/* Las pastillas de tonalidad de las listas mezcladas escriben con el color de fondo de Spotify, que aquí es
+   transparente: sin esto, "4A" y compañía desaparecen. Van sobre colores claros, así que el texto es oscuro */
+[data-encore-id="tag"][style*="background-color"] {
+  color: #121212 !important;
+}
+
+/* Spotify tiñe artistas y álbumes con un color por página, puesto en línea sobre estas capas */
+#main-view [style*="--background-base"] {
+  --background-base: transparent !important;
+  background: none !important;
+}
+
+/* En Canciones que te gustan y otras colecciones el tinte va en capas vacías con el color en línea.
+   Sin quitarlas, el color se corta en seco a la altura de la primera canción */
+#main-view [style*="background-color"]:empty,
+#main-view [style*="background-color"]:empty ~ :empty {
+  background: none !important;
+}
+
+[class*="mixingBackground"],
+[class*="actionBarBackground"],
+.kMaYBahSBLOnErF7DLR2,
+.vt-clear {
+  background: none !important;
+}
+
+/* Paneles */
+#main-view,
+#Desktop_PanelContainer_Id {
+  background: var(--vt-glass) !important;
+  border-radius: var(--vt-panel-radius) !important;
+  box-shadow: var(--vt-edge);
+  overflow: hidden;
+}
+
+.main-view-container {
+  border-radius: var(--vt-panel-radius) !important;
+}
+
+/* Lista lateral: un riel de carátulas que se despliega encima, sin mover el contenido */
+#Desktop_LeftSidebar_Id {
+  position: relative;
+  width: var(--vt-rail) !important;
+  min-width: var(--vt-rail) !important;
+  overflow: visible !important;
+  border-radius: 0 !important;
+  z-index: 30 !important;
+}
+
+#Desktop_LeftSidebar_Id > nav {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--vt-rail);
+  overflow: hidden;
+  border-radius: var(--vt-panel-radius);
+  /* Sólido del todo: al abrirse se monta sobre el inicio, y con un poco de transparencia se veía el saludo detrás */
+  background: var(--vt-main);
+  box-shadow: var(--vt-edge);
+  contain: layout paint;
+  /* Espera un instante para no abrirse al cruzarla sin querer */
+  transition: width 0.18s var(--vt-ease) 0.09s;
+}
+
+/* El contenido mantiene su ancho: abrir solo destapa, no vuelve a acomodar la lista */
+#Desktop_LeftSidebar_Id > nav > div {
+  flex: none;
+  width: var(--vt-rail-open) !important;
+}
+
+#Desktop_LeftSidebar_Id > nav:hover,
+html:not(.no-focus-outline) #Desktop_LeftSidebar_Id > nav:focus-within {
+  width: var(--vt-rail-open);
+}
+
+/* Icono del riel cerrado */
+#Desktop_LeftSidebar_Id::before {
+  content: "";
+  position: absolute;
+  top: 26px;
+  left: 23px;
+  width: 24px;
+  height: 24px;
+  z-index: 1;
+  background: var(--vt-accent);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 3h2v18H4zM10 3h2v18h-2zM15.5 3.6l1.9-.6 5 17.4-1.9.6z'/%3E%3C/svg%3E") center / contain no-repeat;
+  pointer-events: none;
+  transition: opacity 0.15s ease;
+}
+
+#Desktop_LeftSidebar_Id:hover::before {
+  opacity: 0;
+}
+
+.YourLibraryX > div:first-child,
+.YourLibraryX :is(.By4wE_aVhuYtLizakqDZ, .main-yourLibraryX-filterArea),
+.YourLibraryX .main-yourLibraryX-rootListHeader {
+  opacity: 0;
+  transition: opacity 0.18s ease;
+}
+
+#Desktop_LeftSidebar_Id > nav:hover .YourLibraryX > div:first-child,
+#Desktop_LeftSidebar_Id > nav:hover .YourLibraryX :is(.By4wE_aVhuYtLizakqDZ, .main-yourLibraryX-filterArea),
+html:not(.no-focus-outline) #Desktop_LeftSidebar_Id > nav:focus-within .YourLibraryX > div:first-child,
+html:not(.no-focus-outline) #Desktop_LeftSidebar_Id > nav:focus-within .YourLibraryX :is(.By4wE_aVhuYtLizakqDZ, .main-yourLibraryX-filterArea),
+#Desktop_LeftSidebar_Id > nav:hover .YourLibraryX .main-yourLibraryX-rootListHeader,
+html:not(.no-focus-outline) #Desktop_LeftSidebar_Id > nav:focus-within .YourLibraryX .main-yourLibraryX-rootListHeader {
+  opacity: 1;
+}
+
+/* Centra las carátulas dentro del riel y deja el texto fuera hasta desplegarlo */
+.main-yourLibraryX-libraryRootlist {
+  margin-left: -5px;
+  padding-bottom: 150px;
+}
+
+/* Con el riel cerrado, las carátulas suben al hueco de la cabecera invisible; al abrir bajan */
+#Desktop_LeftSidebar_Id :is(.xyKGFDsvgoKiCZaisfQ1, .main-yourLibraryX-libraryItemContainer) {
+  margin-bottom: -85px;
+  transform: translateY(-85px);
+  transition: transform 0.18s var(--vt-ease) 0.09s;
+}
+
+#Desktop_LeftSidebar_Id > nav:hover :is(.xyKGFDsvgoKiCZaisfQ1, .main-yourLibraryX-libraryItemContainer),
+html:not(.no-focus-outline) #Desktop_LeftSidebar_Id > nav:focus-within :is(.xyKGFDsvgoKiCZaisfQ1, .main-yourLibraryX-libraryItemContainer) {
+  transform: none;
+}
+
+/* El ancho lo controla el riel: sin arrastrar, contraer ni ampliar */
+/* (solo el botón de ampliar: dentro de una carpeta, la flecha de volver, el nombre de la carpeta y su menú
+   también son de este tipo y tienen que verse) */
+#Desktop_LeftSidebar_Id .LayoutResizer__resize-bar,
+#Desktop_LeftSidebar_Id .main-yourLibraryX-headerContent > :not(.main-yourLibraryX-collapseButton) > [data-encore-id="buttonTertiary"] {
+  display: none !important;
+}
+
+#Desktop_LeftSidebar_Id .main-yourLibraryX-header .Jz_5isqgR18LplKQrOr8 {
+  pointer-events: none;
+}
+
+.main-yourLibraryX-libraryRootlist [role="row"] {
+  border-radius: var(--vt-tile-radius) !important;
+}
+
+.main-yourLibraryX-libraryRootlist img {
+  border-radius: var(--vt-tile-radius) !important;
+}
+
+/* Buscador: una cápsula con borde de luz que crece al usarla */
+:is(.UmbvWivEpyn9EExmm6oQ, .main-globalNav-searchInputSection) {
+  transform-origin: 0 0;
+  width: 490px;
+  transition: width 0.28s var(--vt-ease);
+}
+
+/* Se reserva su hueco en la barra: si no, Spotify cree que no cabe y lo encoge a un icono */
+:is(.oxFroaXCJTMXfoZDaaf1, .main-globalNav-searchContainer) {
+  width: auto !important;
+  min-width: 546px !important;
+}
+
+.searchInputCollapsed:not(.forceExpandSearchInput) :is(.UmbvWivEpyn9EExmm6oQ, .main-globalNav-searchInputSection) > :is(.omD8s8p6eZSUsYOOzg1S, form) {
+  width: 100% !important;
+}
+
+.searchInputCollapsed:not(.forceExpandSearchInput) :is(.UmbvWivEpyn9EExmm6oQ, .main-globalNav-searchInputSection) > :is(.omD8s8p6eZSUsYOOzg1S, form) > :last-child {
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+
+:is(.oxFroaXCJTMXfoZDaaf1, .main-globalNav-searchContainer):focus-within :is(.UmbvWivEpyn9EExmm6oQ, .main-globalNav-searchInputSection) {
+  width: 700px;
+}
+
+#global-nav-bar input {
+  border-radius: 999px !important;
+  background: rgba(var(--vt-main-rgb), 0.55) !important;
+  box-shadow: inset 0 0 0 1px rgba(var(--vt-accent-rgb), 0.28) !important;
+  color: var(--vt-lit) !important;
+  transition: box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+#global-nav-bar input::placeholder {
+  color: var(--vt-accent);
+  opacity: 0.8;
+}
+
+#global-nav-bar input:hover {
+  box-shadow: inset 0 0 0 1px rgba(var(--vt-accent-rgb), 0.55) !important;
+}
+
+#global-nav-bar input:focus {
+  background: rgba(var(--vt-main-rgb), 0.92) !important;
+  box-shadow: inset 0 0 0 1px var(--vt-lit), 0 0 22px rgba(var(--vt-accent-rgb), 0.45), 0 0 56px rgba(var(--vt-primary-rgb), 0.4) !important;
+}
+
+#global-nav-bar form[role="search"]::after {
+  content: var(--vt-search-key, "Ctrl K");
+  position: absolute;
+  top: 50%;
+  right: 66px;
+  transform: translateY(-50%);
+  font-size: 12px;
+  color: rgba(var(--vt-accent-rgb), 0.65);
+  pointer-events: none;
+}
+
+#global-nav-bar form[role="search"]:focus-within::after {
+  opacity: 0;
+}
+
+#search-dropdown,
+#search-dropdown > * {
+  background: var(--vt-main) !important;
+  border-radius: var(--vt-panel-radius) !important;
+}
+
+#search-dropdown {
+  box-shadow: var(--vt-edge), 0 24px 60px -16px rgba(0, 0, 0, 0.9) !important;
+}
+
+/* El espacio de los botones de ventana no hace falta con No Controls */
+.jZZUhUAqjBxjeJnb4GIK {
+  width: 16px !important;
+  min-width: 0 !important;
+}
+
+/* Títulos */
+h1 {
+  font-family: "Anton", "SpotifyMixUITitle", sans-serif !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.01em !important;
+  line-height: 1.04 !important;
+  text-transform: uppercase;
+  color: var(--vt-lit);
+}
+
+h2 {
+  font-family: "Anton", "SpotifyMixUITitle", sans-serif !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--vt-lit);
+}
+
+/* Estas capas traen además un degradado opaco que sube con la página y tapa la foto */
+#main-view [style*="--background-base"]::before,
+#main-view [style*="--background-base"]::after,
+#main-view [class*="mixingBackground"]::before,
+#main-view [class*="mixingBackground"]::after {
+  background: none !important;
+}
+
+/* Lo que queda fijo arriba al hacer scroll sí necesita fondo: si no, las filas se ven a través */
+#main-view .main-topBar-background.main-topBar-background {
+  background: rgba(var(--vt-main-rgb), 0.97) !important;
+  /* Sin borde duro sobre la foto mientras aparece */
+  -webkit-mask-image: linear-gradient(180deg, #000 72%, transparent 100%);
+}
+
+.vt-list-stuck #main-view .main-topBar-background.main-topBar-background {
+  -webkit-mask-image: none;
+}
+
+#main-view .vt-stuck.vt-stuck {
+  background: rgba(var(--vt-main-rgb), 0.97) !important;
+}
+
+#main-view [data-testid="overscroll-background"] {
+  background: none !important;
+}
+
+/* Nombre del artista */
+#main-view [data-testid="adaptiveEntityTitle"] {
+  overflow: visible !important;
+}
+
+#main-view [data-testid="adaptiveEntityTitle"] span {
+  font-family: "Anton", "SpotifyMixUITitle", sans-serif !important;
+  font-size: clamp(34px, 5cqw, 130px) !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.01em !important;
+  line-height: 1.04 !important;
+  text-transform: uppercase;
+  color: var(--vt-lit);
+  text-shadow: var(--vt-glow);
+}
+
+/* Cabecera de artista: la foto ancha ocupa todo el panel y se funde hacia abajo */
+.vt-has-hero #main-view [data-testid="background-image"] {
+  display: none !important;
+}
+
+.vt-hero-wide .vt-hero-ghost {
+  display: none;
+}
+
+/* Las portadas muy claras no compiten con el título */
+.vt-hero-img {
+  opacity: 0.82;
+}
+
+.vt-has-hero #main-view .main-entityHeader-title h1,
+#main-view [data-testid="adaptiveEntityTitle"] span {
+  text-shadow: 0 2px 14px rgba(var(--vt-bg-rgb), 0.75), var(--vt-glow) !important;
+}
+
+/* La altura la marca la foto: así el desvanecido termina entero y no queda ningún corte */
+.vt-hero.vt-hero-wide {
+  height: auto;
+  overflow: visible;
+}
+
+.vt-hero-wide .vt-hero-img {
+  position: static;
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: auto;
+}
+
+.vt-has-hero #main-view .main-view-container__scroll-node-child {
+  position: relative;
+  isolation: isolate;
+}
+
+/* Foto gigante */
+.vt-hero {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: min(600px, 80vh);
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* Delante, la foto nítida a su tamaño real, sin estirarla: se desvanece como el avatar del portafolio */
+.vt-hero-img {
+  position: absolute;
+  top: 0;
+  right: 3%;
+  height: 100%;
+  aspect-ratio: 1;
+}
+
+.vt-hero-ghost {
+  position: absolute;
+  top: 12px;
+  left: 0;
+  white-space: nowrap;
+  font: 400 clamp(160px, 22vw, 340px) / 1 "Anton", "SpotifyMixUITitle", sans-serif;
+  text-transform: uppercase;
+  color: rgba(var(--vt-accent-rgb), 0.06);
+}
+
+/* Destellos en cruz del portafolio */
+.vt-hero i {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  background:
+    linear-gradient(var(--vt-lit), var(--vt-lit)) center / 100% 2px no-repeat,
+    linear-gradient(var(--vt-lit), var(--vt-lit)) center / 2px 100% no-repeat;
+  opacity: 0.35;
+  animation: vt-twinkle 3.6s ease-in-out 3;
+}
+
+.vt-hero i:nth-of-type(1) { top: 16%; right: 12%; }
+.vt-hero i:nth-of-type(2) { top: 34%; right: 28%; width: 9px; height: 9px; animation-delay: 1.1s; }
+.vt-hero i:nth-of-type(3) { top: 12%; right: 44%; width: 10px; height: 10px; animation-delay: 2.2s; }
+.vt-hero i:nth-of-type(4) { top: 52%; right: 8%; width: 18px; height: 18px; animation-delay: 0.6s; }
+
+@keyframes vt-twinkle {
+  0%, 100% { opacity: 0.15; transform: scale(0.8); }
+  50% { opacity: 1; transform: scale(1); }
+}
+
+.vt-has-hero #main-view .main-entityHeader-imageContainer {
+  display: none !important;
+}
+
+.vt-has-hero #main-view [data-testid="entity-header"] {
+  min-height: min(430px, 56vh);
+  align-items: flex-end;
+}
+
+.vt-has-hero #main-view .main-entityHeader-contentWrapper {
+  align-items: flex-end;
+}
+
+.vt-has-hero #main-view .main-entityHeader-title {
+  overflow: visible !important;
+  height: auto !important;
+}
+
+/* El título se queda en la mitad izquierda para no tapar la portada */
+.vt-has-hero #main-view .main-entityHeader-title h1 {
+  max-width: 50% !important;
+  font-size: clamp(34px, 5cqw, 130px) !important;
+  white-space: normal !important;
+  color: var(--vt-lit);
+  text-shadow: var(--vt-glow);
+}
+
+/* Inicio: fuera la portada de novedades y las tarjetas de descubrimiento */
+.vt-home #main-view .main-gridContainer-fixedShelf,
+.vt-home #main-view [data-testid="home-page"] section.Shelf {
+  display: none !important;
+}
+
+.vt-home #main-view .main-gridContainer-homeRegularDensityCarouselShelf {
+  width: 100% !important;
+  flex: 0 0 100% !important;
+  max-width: 100% !important;
+}
+
+.vt-home-hero {
+  position: relative;
+  height: 300px;
+  /* Spotify recorta los hijos de esta sección: sin esto la carátula acaba en línea recta */
+  overflow: visible !important;
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* Primero lo tuyo: recientes y listas bajo el buscador, sin el bloque de accesos */
+.vt-home:not(.vt-no-recents) #main-view .view-homeShortcutsGrid-shortcuts {
+  display: none !important;
+}
+
+.vt-home #main-view section.vt-shelf-recents {
+  order: -2 !important;
+}
+
+.vt-home #main-view section.vt-shelf-lists {
+  order: -1 !important;
+}
+
+/* Recientes y Tus listas dejan de ser carruseles: sin flechas ni scroll lateral */
+.vt-home #main-view section.vt-shelf-recents :is(.tPfod6L1Bt5VzxPtQjsx, .search-searchCategory-contentArea),
+.vt-home #main-view section.vt-shelf-lists :is(.tPfod6L1Bt5VzxPtQjsx, .search-searchCategory-contentArea),
+.vt-home #main-view section.vt-shelf-recents :is(.hsgbsNIodlFFDEyxiL7d, .search-searchCategory-categoryGrid),
+.vt-home #main-view section.vt-shelf-lists :is(.hsgbsNIodlFFDEyxiL7d, .search-searchCategory-categoryGrid) {
+  overflow: visible !important;
+}
+
+.vt-home #main-view section.vt-shelf-recents .SICHKGLSsZr2mcAG_WXT,
+.vt-home #main-view section.vt-shelf-lists .SICHKGLSsZr2mcAG_WXT {
+  width: 100% !important;
+}
+
+.vt-home #main-view section.vt-shelf-recents :is(.X9dD8JF0R0KnCCmxoH9x, .search-searchCategory-carousel),
+.vt-home #main-view section.vt-shelf-lists :is(.X9dD8JF0R0KnCCmxoH9x, .search-searchCategory-carousel) {
+  display: none !important;
+}
+
+.vt-home #main-view section.vt-shelf-recents [role="grid"],
+.vt-home #main-view section.vt-shelf-lists [role="grid"] {
+  display: grid !important;
+  width: 100% !important;
+  height: auto !important;
+  content-visibility: visible !important;
+  contain: none !important;
+  grid-auto-rows: auto !important;
+  grid-auto-columns: auto !important;
+  grid-auto-flow: row dense !important;
+  padding-inline: 28px;
+}
+
+.vt-home #main-view section.vt-shelf-recents [role="row"],
+.vt-home #main-view section.vt-shelf-lists [role="row"] {
+  width: auto !important;
+  height: auto !important;
+  min-width: 0;
+}
+
+.vt-home #main-view section.vt-shelf-recents [data-carousel-item],
+.vt-home #main-view section.vt-shelf-lists [data-carousel-item] {
+  width: 100% !important;
+  height: 100%;
+}
+
+/* Recientes: mosaico con la última escuchada en grande */
+.vt-home #main-view section.vt-shelf-recents [role="grid"] {
+  grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
+}
+
+.vt-home #main-view section.vt-shelf-recents [role="row"]:first-child {
+  grid-column: span 2;
+  grid-row: span 2;
+}
+
+.vt-home #main-view section.vt-shelf-recents [role="row"]:nth-child(n + 10) {
+  display: none !important;
+}
+
+/* Tus listas: columnas con portada pequeña y título al lado */
+.vt-home #main-view section.vt-shelf-lists [role="grid"] {
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 6px 12px;
+}
+
+.vt-home #main-view section.vt-shelf-lists [data-encore-id="card"] {
+  flex-direction: row !important;
+  align-items: center;
+  gap: 14px;
+}
+
+.vt-home #main-view section.vt-shelf-lists .zKtMPg2D6dKZ9yAn7rBi {
+  flex: none;
+  width: 72px !important;
+  margin: 0 !important;
+}
+
+.vt-home #main-view section.vt-shelf-lists .gFwQKjIgLpQmNF0YUpUm {
+  display: none !important;
+}
+
+.vt-home #main-view section.vt-shelf-lists [data-encore-id="card"] > .e-10860-card__main {
+  flex: 1;
+  min-width: 0;
+}
+
+.vt-home-cover {
+  position: absolute;
+  top: 0;
+  right: 2%;
+  width: 440px;
+  height: 440px;
+  opacity: 0.85;
+  z-index: -1;
+}
+
+.vt-home-greeting {
+  position: absolute;
+  /* Su base no se mueve al crecer: así nunca se monta sobre el buscador */
+  top: calc(150px - 1.04em);
+  left: 40px;
+  right: 40px;
+  white-space: nowrap;
+  font: 400 clamp(34px, 5cqw, 130px) / 1.04 "Anton", "SpotifyMixUITitle", sans-serif;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  color: var(--vt-lit);
+  text-shadow: 0 2px 14px rgba(var(--vt-bg-rgb), 0.75), var(--vt-glow);
+}
+
+.vt-home-hero i {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  background:
+    linear-gradient(var(--vt-lit), var(--vt-lit)) center / 100% 2px no-repeat,
+    linear-gradient(var(--vt-lit), var(--vt-lit)) center / 2px 100% no-repeat;
+  opacity: 0.35;
+  animation: vt-twinkle 3.6s ease-in-out 3;
+}
+
+.vt-home-hero i:nth-of-type(1) { top: 16%; right: 8%; }
+.vt-home-hero i:nth-of-type(2) { top: 62%; right: 34%; width: 9px; height: 9px; animation-delay: 1.1s; }
+.vt-home-hero i:nth-of-type(3) { top: 12%; right: 40%; width: 10px; height: 10px; animation-delay: 2.2s; }
+.vt-home-hero i:nth-of-type(4) { top: 74%; right: 5%; width: 18px; height: 18px; animation-delay: 0.6s; }
+
+/* El buscador nace bajo el saludo y viaja a la barra superior al ritmo exacto del scroll.
+   Lo mueve la tarjeta gráfica con una línea de tiempo de scroll, sin código en cada cuadro */
+.Root__top-container {
+  timeline-scope: --vt-home-scroll;
+}
+
+#main-view [data-overlayscrollbars-viewport] {
+  scroll-timeline: --vt-home-scroll block;
+}
+
+.vt-home-search :is(.UmbvWivEpyn9EExmm6oQ, .main-globalNav-searchInputSection) {
+  position: fixed !important;
+  left: var(--vt-search-x);
+  top: var(--vt-search-y);
+  width: var(--vt-search-w) !important;
+  padding-inline: 0 !important;
+  z-index: 25;
+  transform-origin: 0 0;
+  animation: vt-search-dock linear both;
+  animation-timeline: --vt-home-scroll;
+  animation-range: 0 230px;
+}
+
+@keyframes vt-search-dock {
+  from { transform: none; }
+  to { transform: translate(var(--vt-dock-x), var(--vt-dock-y)) scale(var(--vt-dock-scale)); }
+}
+
+/* En el inicio ya estás en casa: la casita aparece cuando el buscador llega a su lado */
+.vt-home-search :is(.oxFroaXCJTMXfoZDaaf1, .main-globalNav-searchContainer) > button {
+  animation: vt-home-reveal linear both;
+  animation-timeline: --vt-home-scroll;
+  animation-range: 130px 230px;
+}
+
+@keyframes vt-home-reveal {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.vt-home-search #global-nav-bar input {
+  height: 60px !important;
+  font-size: 18px !important;
+  padding-inline-start: 56px;
+  background: rgba(var(--vt-main-rgb), 0.78) !important;
+  box-shadow: inset 0 0 0 1px rgba(var(--vt-accent-rgb), 0.45), 0 0 34px rgba(var(--vt-primary-rgb), 0.35) !important;
+}
+
+.vt-home-search #global-nav-bar input:focus {
+  background: rgba(var(--vt-main-rgb), 0.96) !important;
+  box-shadow: inset 0 0 0 1px var(--vt-lit), 0 0 26px rgba(var(--vt-accent-rgb), 0.55), 0 0 64px rgba(var(--vt-primary-rgb), 0.5) !important;
+}
+
+.vt-home-search #global-nav-bar form[role="search"]::after {
+  right: 74px;
+}
+
+/* Inicio más limpio: sin filtros y con aire entre secciones */
+.vt-home #main-view :is(.jTuahgNncRCCfJfiJwQi, .main-home-filterChipsContainer) {
+  display: none !important;
+}
+
+[data-testid="home-page"] .view-homeShortcutsGrid-shortcuts {
+  margin-top: 0;
+}
+
+[data-testid="home-page"] [data-testid="component-shelf"] {
+  margin-top: 26px;
+}
+
+[data-testid="home-page"] h2 {
+  font-size: 30px !important;
+}
+
+.view-homeShortcutsGrid-shortcut {
+  background: transparent !important;
+  border-radius: var(--vt-tile-radius) !important;
+  overflow: hidden;
+  transition: background-color 0.15s ease;
+}
+
+.view-homeShortcutsGrid-shortcut:hover {
+  background: var(--vt-glass-hover) !important;
+}
+
+/* Carátulas y tarjetas */
+[data-encore-id="card"] {
+  --card-image-radius: var(--vt-tile-radius);
+  border-radius: 14px !important;
+}
+
+[data-encore-id="card"]:hover {
+  background: var(--vt-glass-raised) !important;
+}
+
+[data-encore-id="card"] img {
+  transition: transform 0.25s var(--vt-ease);
+}
+
+[data-encore-id="card"]:hover img {
+  transform: scale(1.035);
+}
+
+/* Filas */
+.main-view-container [role="row"]:not([aria-rowindex="1"]) > div {
+  border-radius: var(--vt-tile-radius) !important;
+  font-variant-numeric: tabular-nums;
+}
+
+.main-view-container [role="row"]:not([aria-rowindex="1"]) > div:hover {
+  background: var(--vt-glass-raised) !important;
+}
+
+/* Filtros */
+[data-encore-id="chip"] > span {
+  background-color: transparent;
+  box-shadow: inset 0 0 0 1px rgba(var(--vt-accent-rgb), 0.28);
+  color: var(--vt-accent);
+}
+
+[data-encore-id="chip"]:hover > span {
+  background-color: var(--vt-glass-raised);
+}
+
+[data-encore-id="chip"][aria-checked="true"] > span {
+  background-color: var(--vt-lit) !important;
+  box-shadow: none;
+  color: var(--vt-ink) !important;
+}
+
+/* Botones principales: la cápsula clara de "See projects". El id gana a los estados de Spotify */
+#main-view [data-encore-id="buttonPrimary"] > span,
+#Desktop_LeftSidebar_Id [data-encore-id="buttonPrimary"] > span {
+  background-color: var(--vt-lit) !important;
+  color: var(--vt-ink) !important;
+  box-shadow: 0 0 18px rgba(var(--vt-accent-rgb), 0.35);
+  transition: box-shadow 0.15s ease;
+}
+
+#main-view [data-encore-id="buttonPrimary"]:hover > span,
+#Desktop_LeftSidebar_Id [data-encore-id="buttonPrimary"]:hover > span {
+  box-shadow: 0 0 26px rgba(var(--vt-accent-rgb), 0.7);
+}
+
+/* Reproductor flotante */
+[data-testid="now-playing-bar"] {
+  /* Sólida: flota sobre el contenido y no debe transparentar los títulos de detrás */
+  background: var(--vt-main) !important;
+  border: 0 !important;
+  border-radius: 22px !important;
+  box-shadow: inset 0 0 0 1px rgba(var(--vt-accent-rgb), 0.18), 0 14px 44px -8px rgba(0, 0, 0, 0.85);
+}
+
+/* Píldora centrada: su ancho lo marca lo que lleva dentro, así que cada botón nuevo la agranda */
+:is(.XvuTwlgQRqJ5NnVLN9ZH, .Root__now-playing-bar) {
+  display: flex !important;
+  justify-content: center;
+}
+
+[data-testid="now-playing-bar"] {
+  width: fit-content !important;
+  max-width: calc(100% - 16px);
+  border-radius: 999px !important;
+}
+
+.main-nowPlayingBar-nowPlayingBar {
+  display: flex !important;
+  align-items: center;
+  width: auto !important;
+  height: 64px !important;
+  gap: 20px;
+  padding-inline: 10px 20px;
+}
+
+.main-nowPlayingBar-left {
+  flex: 0 1 230px !important;
+  width: 230px !important;
+  min-width: 120px !important;
+}
+
+/* Carátula redonda de verdad: sus cajas de fondo también, para que no asomen esquinas */
+.main-nowPlayingBar-left [data-testid="cover-art-container"],
+.main-nowPlayingBar-left [data-testid="cover-art-button"],
+.main-nowPlayingBar-left [data-testid="cover-art-button"] > div,
+.main-nowPlayingBar-left [data-testid="cover-art-button"] > div > div {
+  border-radius: 50% !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.main-nowPlayingBar-left img {
+  border-radius: 50% !important;
+  background: transparent !important;
+}
+
+/* Los paneles bajan hasta el fondo de la ventana y la píldora flota encima de todo */
+#main-view,
+#Desktop_LeftSidebar_Id,
+:is(.s8fIIxwITjOk1aFOxhPv, .Root__right-sidebar) {
+  margin-bottom: -72px;
+}
+
+.main-view-container__scroll-node-child {
+  padding-bottom: 88px;
+}
+
+:is(.XvuTwlgQRqJ5NnVLN9ZH, .Root__now-playing-bar) {
+  position: relative;
+  z-index: 40;
+  pointer-events: none;
+}
+
+:is(.XvuTwlgQRqJ5NnVLN9ZH, .Root__now-playing-bar) > * {
+  pointer-events: auto;
+}
+
+.main-nowPlayingBar-center {
+  flex: 0 0 390px !important;
+  width: 390px !important;
+}
+
+.main-nowPlayingBar-right {
+  flex: 0 0 auto !important;
+  width: auto !important;
+  min-width: 0 !important;
+}
+
+.main-nowPlayingBar-extraControls {
+  flex: 0 0 auto !important;
+  width: auto !important;
+}
+
+/* Volumen: solo el icono; al pasar el cursor la barrita se despliega y la píldora crece */
+.main-nowPlayingBar-volumeBar {
+  flex: 0 0 auto !important;
+  width: auto !important;
+}
+
+.main-nowPlayingBar-volumeBar > :not(button) {
+  flex: none !important;
+  width: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: width 0.2s var(--vt-ease), opacity 0.15s ease;
+}
+
+.main-nowPlayingBar-volumeBar .playback-progressbar {
+  width: 110px !important;
+}
+
+.main-nowPlayingBar-volumeBar:hover > :not(button),
+.main-nowPlayingBar-volumeBar:focus-within > :not(button) {
+  width: 118px;
+  padding-inline-end: 8px;
+  opacity: 1;
+}
+
+[data-testid="control-button-playpause"] {
+  position: relative;
+  width: 42px !important;
+  height: 42px !important;
+  min-width: 42px !important;
+  border-radius: 50% !important;
+  background-color: var(--vt-lit) !important;
+  color: var(--vt-ink) !important;
+}
+
+[data-testid="control-button-playpause"] > span {
+  background-color: transparent !important;
+}
+
+[data-testid="control-button-playpause"] svg {
+  fill: var(--vt-ink) !important;
+}
+
+/* La cara: las barras de pausa son dos ojos. En pausa vuelve el triángulo de siempre */
+.vt-face {
+  position: absolute;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  pointer-events: none;
+  /* Sin transición: el movimiento suave lo calcula el tema cuadro a cuadro */
+  will-change: transform;
+}
+
+.vt-has-face.vt-playing [data-testid="control-button-playpause"] .vt-face {
+  display: flex;
+}
+
+/* El icono de pausa solo se oculta si los ojos ya están delante: nunca un botón en blanco */
+.vt-has-face.vt-playing [data-testid="control-button-playpause"] .vt-face ~ * svg {
+  opacity: 0;
+}
+
+.vt-face > span {
+  display: block;
+  width: 6px;
+  height: 15px;
+  will-change: transform;
+}
+
+.vt-face b {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 3px;
+  background: var(--vt-ink);
+}
+
+/* Brillo del ojo */
+.vt-face b::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 1.5px;
+  width: 2px;
+  height: 3px;
+  border-radius: 1px;
+  background: var(--vt-lit);
+  opacity: 0.85;
+}
+
+/* Progreso como un cometa: la punta siempre es la parte más brillante */
+[data-testid="playback-progressbar"] {
+  --progress-bar-height: 5px;
+  --progress-bar-radius: 5px;
+}
+
+.x-progressBar-progressBarBg {
+  background-color: rgba(var(--vt-accent-rgb), 0.16) !important;
+  border-radius: 5px;
+}
+
+.main-nowPlayingBar-volumeBar .x-progressBar-fillColor {
+  background: var(--vt-lit) !important;
+}
+
+[data-testid="playback-progressbar"] .x-progressBar-fillColor {
+  background: linear-gradient(90deg, var(--vt-primary) 0%, var(--vt-accent) 90%, var(--vt-lit) 100%) !important;
+}
+
+[data-testid="playback-position"],
+[data-testid="playback-duration"] {
+  font-variant-numeric: tabular-nums;
+  font-size: 12px !important;
+}
+
+/* Barras de desplazamiento */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(var(--vt-accent-rgb), 0.25);
+  border-radius: 8px;
+}
+
+::selection {
+  background: var(--vt-accent);
+  color: var(--vt-ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vt-aurora,
+  .vt-hero i {
+    animation: none;
+  }
+
+  #Desktop_LeftSidebar_Id :is(.xyKGFDsvgoKiCZaisfQ1, .main-yourLibraryX-libraryItemContainer),
+  .vt-face,
+  .vt-face > span,
+  :is(.UmbvWivEpyn9EExmm6oQ, .main-globalNav-searchInputSection),
+  #Desktop_LeftSidebar_Id > nav,
+  [data-encore-id="card"] img {
+    transition: none;
+  }
+}
+
+/* Editor de transiciones: panel sólido, por encima de la lista lateral y debajo de la píldora */
+.WDGCR4wjBcw7jSoDr1ei:has(> #expanded-panel-portal > *) {
+  z-index: 35 !important;
+}
+
+#expanded-panel-portal > * {
+  --background-base: var(--vt-main) !important;
+  background: var(--vt-main) !important;
+  border-radius: var(--vt-panel-radius);
+  box-shadow: var(--vt-edge);
+}
+
+/* Spicy Lyrics y Mix Lyrics con la letra del tema, también si la persona activó la fuente de Spicy Lyrics.
+   Anton solo tiene latín: los demás alfabetos siguen con sus fuentes */
+body #SpicyLyricsPage.SpicyRenderer .LyricsContainer .LyricsContent .line,
+body #SpicyLyricsPage.SpicyRenderer .LyricsContainer .LyricsContent .line .word,
+body #SpicyLyricsPage.SpicyRenderer .LyricsContainer .LyricsContent .line .letter {
+  font-family: "Anton", "Onest", "SpicyLyrics", "Noto Sans Georgian", "VazirmatnRegular", sans-serif !important;
+  font-weight: 400 !important;
+}
+
+/* El brillo del karaoke pasa a azul. Sin un halo fijo en toda la línea: al repintarse en cada cuadro baja a 37 fps */
+body #SpicyLyricsPage.SpicyRenderer .LyricsContainer .LyricsContent .line.Active .word,
+body #SpicyLyricsPage.SpicyRenderer .LyricsContainer .LyricsContent .line.Active .letter {
+  text-shadow: 0 0 var(--text-shadow-blur-radius) rgba(var(--vt-accent-rgb), var(--text-shadow-opacity)) !important;
+}
+
+/* Spicy Lyrics pinta la letra en blanco fijo: con el color de texto de la paleta también se lee en la clara */
+body #SpicyLyricsPage.SpicyRenderer .LyricsContainer .LyricsContent .line .word,
+body #SpicyLyricsPage.SpicyRenderer .LyricsContainer .LyricsContent .line .letter {
+  background-image: linear-gradient(90deg, rgba(var(--spice-rgb-text, 255, 255, 255), 0.85) var(--gradient-position), rgba(var(--spice-rgb-text, 255, 255, 255), 0.5) calc(var(--gradient-position) + 20%)) !important;
+}
+
+body #SpicyLyricsPage.SpicyRenderer .LyricsContainer .LyricsContent .line.NotSung .word,
+body #SpicyLyricsPage.SpicyRenderer .LyricsContainer .LyricsContent .line.Sung .word {
+  text-shadow: 0 0 var(--BlurAmount, 0) rgba(var(--spice-rgb-text, 255, 255, 255), 0.35) !important;
+}
+
+/* Los textos sobre fotos y videos son blancos fijos en Spotify: siguen a la paleta */
+body .encore-over-media-set {
+  --text-base: var(--spice-text) !important;
+  --text-subdued: var(--spice-subtext) !important;
+}
+
+/* Textos con color fijo de Spotify y Spicy Lyrics: siguen a la paleta */
+.AzyibAhHsGbHLZZ7F51C .encore-internal-color-text-subdued,
+.G4Bdhdhr1iwtto7VqSYS {
+  color: var(--spice-subtext) !important;
+}
+
+.CardTitle {
+  color: rgba(var(--spice-rgb-text, 255, 255, 255), 0.92) !important;
+}
+
+/* El botón Mix activo tiene un fondo oscuro en todas las paletas: su texto siempre es claro */
+.mcHtqVaH2QNUgU8BnAaK button,
+.mcHtqVaH2QNUgU8BnAaK button * {
+  color: #fff !important;
+  fill: #fff !important;
+}
+
+/* Paletas claras: sin sombras que ensucien el fondo, las fotos ni los títulos */
+:root.vt-light {
+  --vt-glow: 0 0 18px rgba(var(--vt-primary-rgb), 0.28);
+}
+
+.vt-light .main-entityHeader-headerText .encore-internal-color-text-subdued,
+.vt-light aside .encore-internal-color-text-subdued {
+  color: var(--spice-subtext) !important;
+}
+
+/* Las sílabas enfatizadas llevan su propia sombra blanca, que las borra sobre fondo claro */
+.vt-light #SpicyLyricsPage.SpicyRenderer .LyricsContainer .LyricsContent .line.NotSung,
+.vt-light #SpicyLyricsPage.SpicyRenderer .LyricsContainer .LyricsContent .line.Sung,
+.vt-light #SpicyLyricsPage.SpicyRenderer .LyricsContainer .LyricsContent .line.NotSung .letterGroup,
+.vt-light #SpicyLyricsPage.SpicyRenderer .LyricsContainer .LyricsContent .line.Sung .letterGroup,
+.vt-light #SpicyLyricsPage.SpicyRenderer .LyricsContainer .LyricsContent .line.NotSung .letter,
+.vt-light #SpicyLyricsPage.SpicyRenderer .LyricsContainer .LyricsContent .line.Sung .letter {
+  text-shadow: 0 0 var(--BlurAmount, 0) rgba(var(--spice-rgb-text), 0.35) !important;
+}
+
+/* Las letras van sobre el fondo del tema, no sobre los colores de Spicy Lyrics y Mix Lyrics */
+#SpicyLyricsPage .CanvasAmbient,
+.spicy-dynamic-bg,
+.ml-backdrop {
+  display: none !important;
+}
+
+/* Spotify 1.3.9 escribe el punto dentro del separador de la cabecera y Spicetify le añade otro delante:
+   si el separador ya trae su punto, sobra el añadido */
+.main-entityHeader-divider:not(:empty)::before {
+  content: none !important;
+}

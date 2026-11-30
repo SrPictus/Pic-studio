@@ -1,0 +1,60 @@
+[
+  {
+    "name": "Starry Night",
+    "description": "Spotify inside Van Gogh's Starry Night: the real painting moves behind your app and its swirls turn with the music, with fireflies, shooting stars, a paintbrush cursor and lettering painted by hand.",
+    "preview": "themes/starry-night/preview.png",
+    "readme": "themes/starry-night/README.md",
+    "usercss": "themes/starry-night/user.css",
+    "schemes": "themes/starry-night/color.ini",
+    "include": ["https://cdn.jsdelivr.net/gh/SrPictus/Pic-studio@main/themes/starry-night/theme.js"],
+    "authors": [{ "name": "SrPictus", "url": "https://github.com/SrPictus" }],
+    "tags": ["van gogh", "starry night", "painting", "art", "animated"]
+  },
+  {
+    "name": "Vitral",
+    "description": "Theme in eight colors (Dark Blue, Pink, Purple, Red, Cyan, Lime, Black, White) with a rebuilt home page and a floating pill player. Works on its own, with optional integrations for Spicy Lyrics, Mix Lyrics and No Controls.",
+    "preview": "themes/vitral/preview.png",
+    "readme": "themes/vitral/README.md",
+    "usercss": "themes/vitral/user.css",
+    "schemes": "themes/vitral/color.ini",
+    "include": ["https://cdn.jsdelivr.net/gh/SrPictus/Pic-studio@main/themes/vitral/theme.js"],
+    "authors": [{ "name": "SrPictus", "url": "https://github.com/SrPictus" }],
+    "tags": ["blue", "pink", "purple", "red", "cyan", "lime", "black", "white", "glass", "animated"]
+  },
+  {
+    "name": "Mix Lyrics",
+    "description": "Keeps both songs' synced lyrics on screen, side by side, during Spotify's mixed playlist transitions. Requires Spicy Lyrics.",
+    "preview": "extensions/mix-lyrics/preview.png",
+    "main": "extensions/mix-lyrics/mix-lyrics.js",
+    "readme": "extensions/mix-lyrics/README.md",
+    "authors": [{ "name": "SrPictus", "url": "https://github.com/SrPictus" }],
+    "tags": ["lyrics", "mix", "spicy lyrics"]
+  },
+  {
+    "name": "Canvas Everywhere",
+    "description": "Shows the Canvas of the song you're playing on your home page and at the top of its album or playlist. Works with any theme and fits in fully with Vitral.",
+    "preview": "extensions/canvas-everywhere/preview.png",
+    "main": "extensions/canvas-everywhere/canvas-everywhere.js",
+    "readme": "extensions/canvas-everywhere/README.md",
+    "authors": [{ "name": "SrPictus", "url": "https://github.com/SrPictus" }],
+    "tags": ["canvas", "video", "home", "vitral"]
+  },
+  {
+    "name": "Output Switcher",
+    "description": "Switch Spotify between your speakers, headphones and monitor from a button in the player bar, without opening Settings.",
+    "preview": "extensions/output-switcher/preview.png",
+    "main": "extensions/output-switcher/output-switcher.js",
+    "readme": "extensions/output-switcher/README.md",
+    "authors": [{ "name": "SrPictus", "url": "https://github.com/SrPictus" }],
+    "tags": ["audio", "output", "device", "headphones", "playbar"]
+  },
+  {
+    "name": "Mix Clips",
+    "description": "Record vertical 2K clips (1440×2560) of your songs and of the mixes in your playlists, with synced lyrics, the colours of each cover and the real beat. Four styles, recorded by OBS with Spotify's sound. Ready for TikTok, Reels and Shorts.",
+    "preview": "extensions/mix-clips/preview.webp",
+    "main": "extensions/mix-clips/mix-clips.js",
+    "readme": "extensions/mix-clips/README.md",
+    "authors": [{ "name": "SrPictus", "url": "https://github.com/SrPictus" }],
+    "tags": ["clips", "video", "tiktok", "lyrics", "mix", "obs", "vitral"]
+  }
+]
