@@ -38,6 +38,20 @@ body {
   pointer-events: none;
 }
 
+/* las palmeras, cada una en su capa (las pone theme.js), encima del atardecer y detrás de Spotify */
+.vs-palms {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.vs-palm {
+  position: absolute;
+  will-change: transform;
+}
+
 .Root {
   position: relative;
   z-index: 1;

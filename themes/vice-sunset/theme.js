@@ -192,16 +192,33 @@
     twice((col) => { x.fillStyle = col; for (const [ox, oy] of [[-1, 0.6], [1.2, 0.8], [0, 1.4]]) { x.beginPath(); x.arc(tx + ox * th * 0.012, ty + oy * th * 0.012, th * 0.011, 0, Math.PI * 2); x.fill(); } });
     return { c, pw, ph, bx, by };
   }
-  let palmSprites = [];
-  function paintPalms() { palmSprites = PALMS.map(paintPalm); }
+  // Las palmeras van en capas propias encima del atardecer y se mecen con una animación de la tarjeta gráfica (solo
+  // gira la capa, no se repinta nada): así van suaves a cualquier frecuencia de pantalla, no a los 30 cuadros del
+  // atardecer. Con la música fuerte la animación va más deprisa (playbackRate)
+  const palmLayer = document.createElement("div");
+  palmLayer.className = "vs-palms";
+  document.body.prepend(palmLayer);
+  sky.after(palmLayer);
+  let palmAnims = [];
+  function paintPalms() {
+    palmLayer.textContent = ""; palmAnims.forEach((a) => a.cancel()); palmAnims = [];
+    PALMS.forEach((p, i) => {
+      const s = paintPalm(p), k = 1 / SCALE; // de píxeles del lienzo a píxeles de pantalla
+      const el = s.c; el.className = "vs-palm";
+      el.style.cssText = `width:${s.pw * k}px;height:${s.ph * k}px;left:${p.x * innerWidth - s.bx * k}px;top:${innerHeight + 2 - s.by * k}px;transform-origin:${s.bx * k}px ${s.by * k}px`;
+      palmLayer.append(el);
+      if (calm) return;
+      const a = 0.9 + (i % 2) * 0.35;
+      palmAnims.push(el.animate([{ transform: `rotate(${-a}deg)` }, { transform: `rotate(${a}deg)` }], { duration: 4200 + i * 700, direction: "alternate", iterations: Infinity, easing: "ease-in-out", delay: -i * 1300 }));
+    });
+  }
   var PALMS_READY = true;
   resize(); paintPalms();
-  function drawPalm(i, t, sway) {
-    const p = PALMS[i], s = palmSprites[i]; if (!s) return;
-    const ang = (Math.sin(t * 0.55 + p.ph) * 0.012 + Math.sin(t * 1.3 + p.ph * 2) * 0.004) * sway;
-    cx.save(); cx.translate(p.x * W, H + 2); cx.rotate(ang);
-    cx.drawImage(s.c, -s.bx, -s.by, s.pw, s.ph);
-    cx.restore();
+  let palmRate = 1;
+  function swayPalms(sway) {
+    const rate = Math.round(sway * 10) / 10;
+    if (rate === palmRate) return;
+    palmRate = rate; for (const a of palmAnims) a.playbackRate = rate;
   }
 
   // Manchas del velo tornasolado: [x, y, radio, color, velocidad]
@@ -299,8 +316,8 @@
         cx.beginPath(); cx.moveTo(b.x - 4, b.y - fl); cx.quadraticCurveTo(b.x - 2, b.y - 1, b.x, b.y); cx.quadraticCurveTo(b.x + 2, b.y - 1, b.x + 4, b.y - fl); cx.stroke();
       }
       // palmeras, que se mecen más con la música
-      const sway = 1 + energy * 1.4 + beat * 0.6;
-      for (let i = 0; i < PALMS.length; i++) drawPalm(i, t, sway);
+      const sway = 1 + energy * 1.2;
+      swayPalms(sway);
       // neblina rosa en el horizonte, que funde la ciudad y la base de las palmeras con el cielo
       const haze = cx.createLinearGradient(0, HZ - H * 0.12, 0, HZ + H * 0.18);
       haze.addColorStop(0, "rgba(255,200,215,0)"); haze.addColorStop(0.5, "rgba(255,205,215,.28)"); haze.addColorStop(1, "rgba(200,170,230,0)");
