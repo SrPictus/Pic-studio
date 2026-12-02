@@ -273,7 +273,7 @@ body {
 /* Barras de progreso y volumen: un trazo de pincel grueso, del azul de los remolinos al amarillo de las estrellas, y
    el tirador es un toque de pintura */
 .playback-progressbar .progress-bar {
-  --progress-bar-height: 9px !important;
+  --progress-bar-height: 9px;
 }
 
 .x-progressBar-progressBarBg {
@@ -347,6 +347,11 @@ body {
 
 [data-testid="now-playing-bar"] .x-progressBar-progressBarBg::before {
   background: rgba(var(--nv-swirl-rgb), 0.42);
+}
+
+/* Compatibilidad con Waveform Playback Bar */
+:root:has(#progress_bar_waveform_mask) .playback-bar .x-progressBar-progressBarBg::before {
+  display: none;
 }
 
 [data-testid="playback-position"],
