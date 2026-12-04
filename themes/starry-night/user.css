@@ -678,14 +678,13 @@ html.nv-hover-lib .nv-lib-edge {
   display: block;
 }
 
-html.nv-lib-open #Desktop_LeftSidebar_Id,
-html.nv-hover-lib #Desktop_LeftSidebar_Id:focus-within {
+/* (solo con la clase que pone theme.js: con :focus-within se quedaba abierta tras hacer clic en un álbum) */
+html.nv-lib-open #Desktop_LeftSidebar_Id {
   transform: none;
   transition-delay: 0s;
 }
 
-html.nv-lib-open #Desktop_LeftSidebar_Id::after,
-html.nv-hover-lib #Desktop_LeftSidebar_Id:focus-within::after {
+html.nv-lib-open #Desktop_LeftSidebar_Id::after {
   opacity: 0;
 }
 
