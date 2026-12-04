@@ -846,8 +846,20 @@ void main(){
   const libCancel = () => { clearTimeout(libTimer); libTimer = 0; };
   const libOpen = () => { libCancel(); document.documentElement.classList.add("nv-lib-open"); };
   // (si ya hay un cierre en marcha no se reinicia, así se cierra aunque el ratón siga moviéndose fuera)
-  const libClose = () => { if (!libTimer) libTimer = setTimeout(() => { libTimer = 0; document.documentElement.classList.remove("nv-lib-open"); }, 350); };
+  // Al cerrarse suelta el foco que hubiera dentro (un álbum pulsado), para que no quede nada "atrapado" en el panel
+  const libClose = () => { if (!libTimer) libTimer = setTimeout(() => {
+    libTimer = 0; document.documentElement.classList.remove("nv-lib-open");
+    const a = document.activeElement; if (a && a.closest?.("#Desktop_LeftSidebar_Id")) a.blur();
+  }, 350); };
   libEdge.addEventListener("mouseenter", libOpen);
+  // Con el teclado (Tab) también se abre, y se cierra al salir del panel con el foco
+  let libKeys = false;
+  addEventListener("keydown", () => { libKeys = true; }, { capture: true, passive: true });
+  addEventListener("pointerdown", () => { libKeys = false; }, { capture: true, passive: true });
+  document.addEventListener("focusin", (e) => {
+    if (!libKeys || !document.documentElement.classList.contains("nv-hover-lib")) return;
+    if (e.target.closest?.("#Desktop_LeftSidebar_Id")) libOpen(); else if (document.documentElement.classList.contains("nv-lib-open")) libClose();
+  });
   document.addEventListener("mouseover", (e) => {
     if (!document.documentElement.classList.contains("nv-lib-open")) return;
     if (e.target.closest?.("#Desktop_LeftSidebar_Id, .nv-lib-edge, [data-tippy-root], #context-menu")) libCancel();
