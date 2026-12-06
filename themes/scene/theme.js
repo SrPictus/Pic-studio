@@ -493,6 +493,16 @@
   addEventListener("resize", () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(() => { if (ready) { paintBase(); buildBack(); } }, 300); });
   // si se cambia de esquema de colores en Marketplace, se repinta todo con los colores nuevos
   setInterval(() => { const s = readColors(); if (s !== colorSig) { colorSig = s; if (ready) rebuildAll(); } }, 3000);
+  // Lo bajado en la página (hasta 600px) para que el oscurecido del panel suba con la lista. Pasado eso no cambia
+  // nada, así que no se repinta al seguir bajando
+  let scrollY = -1;
+  const setScroll = (y) => { y = Math.min(600, Math.max(0, Math.round(y))); if (y === scrollY) return; scrollY = y; document.getElementById("main-view")?.style.setProperty("--sc-scroll", y + "px"); };
+  document.addEventListener("scroll", (e) => {
+    const t = e.target; if (t instanceof Element && t.closest("#main-view")) setScroll(t.scrollTop);
+  }, { capture: true, passive: true });
+  Spicetify.Platform?.History?.listen?.(() => setTimeout(() => {
+    const s = document.querySelector("#main-view .main-view-container__scroll-node-child")?.parentElement; setScroll(s ? s.scrollTop : 0);
+  }, 300));
   window.__scene = { tick, rebuild: rebuildAll, stickers: () => stickers.length, loaded: () => loaded.size, assets: ASSETS };
   })();
 })();
