@@ -535,8 +535,8 @@ html.sc-ce-cover .sc-banner {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  -webkit-mask: linear-gradient(180deg, #000 40%, transparent);
-  mask: linear-gradient(180deg, #000 40%, transparent);
+  -webkit-mask: linear-gradient(180deg, transparent 0, #000 120px, #000 40%, transparent); /* también se desvanece arriba: sin corte recto en el borde del panel */
+  mask: linear-gradient(180deg, transparent 0, #000 120px, #000 40%, transparent); /* también se desvanece arriba: sin corte recto en el borde del panel */
 }
 
 .sc-cover-big #main-view .main-entityHeader-headerText {
