@@ -605,12 +605,15 @@ html.vs-hover-lib #Desktop_LeftSidebar_Id:focus-within::after {
 }
 
 /* los botones de contraer y ampliar la biblioteca la descolocarían en este modo */
-html.vs-hover-lib .main-yourLibraryX-collapseButton button > span:first-child,
+/* (solo el primer botón: justo al lado está la flecha para salir de una carpeta, y esa tiene que seguir funcionando) */
+html.vs-hover-lib .main-yourLibraryX-collapseButton > button:first-child > span:first-child,
+html.vs-hover-lib .main-yourLibraryX-collapseButton > :first-child:not(button) button > span:first-child,
 html.vs-hover-lib .main-yourLibraryX-headerContent > div:last-child > button:last-child:not(:first-child) {
   display: none !important;
 }
 
-html.vs-hover-lib .main-yourLibraryX-collapseButton button {
+html.vs-hover-lib .main-yourLibraryX-collapseButton > button:first-child,
+html.vs-hover-lib .main-yourLibraryX-collapseButton > :first-child:not(button) button {
   pointer-events: none;
 }
 
