@@ -508,7 +508,11 @@
   let libTimer = 0;
   const libCancel = () => { clearTimeout(libTimer); libTimer = 0; };
   const libOpen = () => { libCancel(); root.classList.add("vs-lib-open"); };
-  const libClose = () => { if (!libTimer) libTimer = setTimeout(() => { libTimer = 0; root.classList.remove("vs-lib-open"); }, 350); };
+  // (al cerrarse suelta el foco que hubiera dentro, un álbum pulsado, para que no quede nada "atrapado" en el panel)
+  const libClose = () => { if (!libTimer) libTimer = setTimeout(() => {
+    libTimer = 0; root.classList.remove("vs-lib-open");
+    const a = document.activeElement; if (a && a.closest?.("#Desktop_LeftSidebar_Id")) a.blur();
+  }, 350); };
   libEdge.addEventListener("mouseenter", libOpen);
   document.addEventListener("mouseover", (e) => {
     if (!root.classList.contains("vs-lib-open")) return;
