@@ -1,0 +1,21 @@
+# Scene
+
+Spotify covered in stickers, like a 2008 MySpace page: leopard, zebra and real glitter patches, piles of die-cut stickers of OG memes, bands, old gadgets and candy, all twitching to the beat of your music. Deliberately too much.
+
+![The Scene home page](https://raw.githubusercontent.com/SrPictus/Pic-studio/main/themes/scene/home.webp)
+
+## What it does
+
+- **A real sticker collage.** Behind the whole app: torn patches of leopard, zebra, checkerboard and real glitter, buried under layers of stickers. Trollface, Nyan Cat, Gir, Hello Kitty, Domo, rage faces, lolcats, Game Boys, iPods, Converse, cassettes, skulls and crossbones, band logos and glitter text like "RAWR XD" and "i drink glitter glue :)".
+- **Crazy, but calm.** The stickers wobble left and right on their own axis in choppy, stop-motion steps. While a song plays they move more on the beats; when you pause, they almost stop.
+- **Drippy titles.** Headings drip in neon pink with a green offset shadow, and the home greeting pops in frame by frame.
+- **Three color schemes.** Pink Green, Pink Blue and Purple Yellow. The glitter, leopard and zebra take the colors of the scheme.
+- **Big covers.** Playlists and albums show the cover as a taped sticker with a blurred version behind the header.
+- **Hidden library.** Your library slides away and the page takes its space; move the mouse to the left edge and it slides back in. You can turn this off from the profile menu, and the moving stickers too.
+- **Lyrics.** With Spicy Lyrics, the lyrics take the colors of the scheme.
+
+Fan-made. The logos, memes and characters belong to their owners.
+
+## Install
+
+Search for **Scene** in the Spicetify Marketplace and install it.

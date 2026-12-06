@@ -1,0 +1,746 @@
+/* Scene: Spotify como un collage scene de los 2000. El collage y las pegatinas (los pone theme.js) van detrás de todo;
+   los paneles son oscuros y translúcidos para que se vea el collage, lisos y sin bordes. Títulos de pintura chorreada.
+   Reglas de la casa (ver ERRORES-DE-DISEÑO.md): sin :has(), sin selectores [style*=]/[class*=], sin filtros en vivo,
+   sin backdrop-filter, sin cortes rectos */
+@import url("https://fonts.googleapis.com/css2?family=Rubik+Wet+Paint&family=Bungee&display=swap");
+
+:root {
+  --sc-a: var(--spice-sc-a, #ff2fa8);
+  --sc-a-rgb: var(--spice-rgb-sc-a, 255, 47, 168);
+  --sc-b: var(--spice-sc-b, #8cff2f);
+  --sc-b-rgb: var(--spice-rgb-sc-b, 140, 255, 47);
+  --sc-deep: var(--spice-sc-deep, #1a0620);
+  --sc-deep-rgb: var(--spice-rgb-sc-deep, 26, 6, 32);
+  --sc-light: var(--spice-sc-light, #ffd3ef);
+  /* las dos fuentes solo tienen un grosor: sin negritas ni cursivas falsas */
+  --sc-drip: "Rubik Wet Paint", "Bungee", cursive;
+  --sc-block: "Bungee", "Arial Black", sans-serif;
+}
+
+html {
+  font-synthesis: none;
+}
+
+/* ---------- El collage ---------- */
+html,
+body {
+  background: var(--sc-deep) !important;
+}
+
+.sc-base {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* las pegatinas, cada una en su capa: solo giran (transform), así la tarjeta gráfica las mueve sin repintar */
+.sc-stickers {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.sc-sticker {
+  position: absolute;
+  will-change: transform;
+  pointer-events: none;
+}
+
+.Root {
+  position: relative;
+  z-index: 1;
+}
+
+.Root__top-container,
+.Root__top-container .encore-dark-theme,
+.Root__top-container .encore-base-set,
+.Root__top-container .encore-app-frame-set {
+  --background-base: transparent !important;
+}
+
+.Root__top-container,
+#global-nav-bar,
+:is(.XvuTwlgQRqJ5NnVLN9ZH, .Root__now-playing-bar) {
+  background: transparent !important;
+}
+
+#main-view,
+#main-view * {
+  --background-base: transparent !important;
+}
+
+#main-view :is(.main-topBar-background, .main-entityHeader-backgroundColor, .playlist-playlist-actionBarBackground-background, .main-actionBarBackground-background) {
+  background: none !important;
+}
+
+#main-view .main-topBar-background,
+#main-view :is(.main-entityHeader-backgroundColor, .main-entityHeader-overlay, .main-actionBarBackground-background),
+#main-view .main-home-homeHeader {
+  display: none !important;
+}
+
+/* ---------- Paneles ---------- */
+/* Oscuros y translúcidos: casi transparentes arriba para que se vea el collage, más densos abajo para leer */
+#Desktop_LeftSidebar_Id,
+#main-view,
+:is(.s8fIIxwITjOk1aFOxhPv, .Root__right-sidebar) {
+  background: linear-gradient(180deg, rgba(var(--sc-deep-rgb), 0.05) 0, rgba(var(--sc-deep-rgb), 0.35) 330px, rgba(var(--sc-deep-rgb), 0.86) 540px) !important;
+  border-radius: 16px !important;
+  box-shadow: 0 20px 50px -20px rgba(0, 0, 0, 0.85) !important;
+  overflow: hidden;
+  position: relative;
+}
+
+#Desktop_LeftSidebar_Id,
+:is(.s8fIIxwITjOk1aFOxhPv, .Root__right-sidebar) {
+  background: rgba(var(--sc-deep-rgb), 0.86) !important;
+}
+
+[data-testid="now-playing-bar"] {
+  position: relative;
+}
+
+#Desktop_LeftSidebar_Id nav > div,
+.YourLibraryX {
+  background: transparent !important;
+}
+
+#context-menu [role="menu"],
+[data-tippy-root] [role="menu"],
+.main-contextMenu-menu {
+  background-color: var(--spice-main-elevated) !important;
+  border-radius: 10px;
+  box-shadow: inset 0 0 0 1px rgba(var(--sc-a-rgb), 0.35), 0 18px 44px -12px rgba(0, 0, 0, 0.85);
+}
+
+/* ---------- Texto ---------- */
+/* Títulos grandes: pintura chorreada rosa con una sombra verde desplazada, como una pegatina */
+#main-view h1,
+.main-entityHeader-title h1,
+[data-testid="entityTitle"] h1 {
+  font-family: var(--sc-drip) !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.01em;
+  line-height: 1.15 !important;
+  color: var(--sc-a) !important;
+  text-shadow: 3px 3px 0 var(--sc-b), 0 0 18px rgba(var(--sc-a-rgb), 0.45);
+  padding: 0 0.12em 0.12em 0;
+}
+
+#main-view h2 {
+  font-family: var(--sc-block) !important;
+  font-weight: 400 !important;
+  font-size: 24px !important;
+  line-height: 1.3 !important;
+  padding: 0 0.2em 0.1em 0;
+  overflow: visible !important;
+  color: var(--sc-light) !important;
+  text-shadow: 2px 2px 0 rgba(var(--sc-a-rgb), 0.9);
+}
+
+#main-view h2 *,
+.Root__right-sidebar .main-nowPlayingView-sectionHeader *,
+#Desktop_LeftSidebar_Id .main-yourLibraryX-header h1 {
+  overflow: visible !important;
+  text-overflow: clip !important;
+}
+
+/* Accesos directos del inicio: fondo casi sólido, para que las pegatinas de detrás no se crucen con el texto */
+.view-homeShortcutsGrid-shortcut {
+  background: rgba(var(--sc-deep-rgb), 0.82) !important;
+  border-radius: 8px !important;
+}
+
+.view-homeShortcutsGrid-shortcut:hover {
+  background: rgba(var(--sc-deep-rgb), 0.92) !important;
+  box-shadow: inset 0 0 0 1px rgba(var(--sc-a-rgb), 0.6);
+}
+
+/* ---------- Tarjetas y filas ---------- */
+[data-encore-id="card"] {
+  border-radius: 12px !important;
+  transition: transform 0.15s steps(2), box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+/* al pasar el ratón la tarjeta se tuerce de golpe, como una pegatina */
+[data-encore-id="card"]:hover {
+  transform: rotate(-2deg) translateY(-4px);
+  background: rgba(var(--sc-a-rgb), 0.14) !important;
+  box-shadow: 0 14px 30px -12px rgba(var(--sc-a-rgb), 0.6);
+}
+
+[data-encore-id="card"] .main-cardImage-imageWrapper,
+[data-encore-id="card"] .main-cardImage-imageWrapper > div,
+[data-encore-id="card"] img {
+  border-radius: 8px !important;
+}
+
+[data-encore-id="card"] .main-cardImage-imageWrapper.main-cardImage-circular,
+[data-encore-id="card"] .main-cardImage-imageWrapper.main-cardImage-circular > div,
+[data-encore-id="card"] img.main-image-image.main-cardImage-circular {
+  border-radius: 50% !important;
+}
+
+[data-encore-id="card"] [data-encore-id="cardTitle"] {
+  color: #fff !important;
+}
+
+.main-view-container [role="row"]:not([aria-rowindex="1"]) > div {
+  border-radius: 8px !important;
+}
+
+.main-view-container [role="row"]:not([aria-rowindex="1"]) > div:hover {
+  background: rgba(var(--sc-a-rgb), 0.12) !important;
+}
+
+.main-view-container [role="row"] [aria-selected="true"] {
+  background: rgba(var(--sc-b-rgb), 0.16) !important;
+}
+
+/* ---------- Botones ---------- */
+/* Play: círculo verde ácido con una sombra rosa desplazada */
+#main-view [data-encore-id="buttonPrimary"] > span,
+[data-testid="play-button"] > span,
+[data-testid="control-button-playpause"] {
+  background: var(--sc-b) !important;
+  color: var(--sc-deep) !important;
+  box-shadow: 3px 3px 0 var(--sc-a) !important;
+}
+
+[data-testid="control-button-playpause"] > span {
+  background: transparent !important;
+  color: var(--sc-deep) !important;
+}
+
+#main-view [data-encore-id="buttonSecondary"] {
+  border: 0 !important;
+  border-radius: 99px !important;
+  background: rgba(var(--sc-a-rgb), 0.18) !important;
+  box-shadow: inset 0 0 0 1px rgba(var(--sc-a-rgb), 0.6) !important;
+  color: #fff !important;
+}
+
+#main-view [data-encore-id="buttonSecondary"]:hover {
+  background: rgba(var(--sc-a-rgb), 0.3) !important;
+}
+
+[data-encore-id="chip"] > span {
+  background-color: rgba(var(--sc-a-rgb), 0.18) !important;
+  border-radius: 99px !important;
+}
+
+[data-encore-id="chip"][aria-checked="true"] > span {
+  background-color: var(--sc-b) !important;
+  color: var(--sc-deep) !important;
+}
+
+#global-nav-bar input {
+  background: rgba(var(--sc-deep-rgb), 0.88) !important;
+  box-shadow: inset 0 0 0 1px rgba(var(--sc-a-rgb), 0.45) !important;
+}
+
+#global-nav-bar input:focus {
+  box-shadow: inset 0 0 0 1px var(--sc-b), 0 0 14px rgba(var(--sc-b-rgb), 0.35) !important;
+}
+
+/* Barras de progreso y volumen: rayas rosas y verdes */
+.playback-progressbar .progress-bar {
+  --progress-bar-height: 6px !important;
+}
+
+.x-progressBar-progressBarBg {
+  background: rgba(255, 255, 255, 0.16) !important;
+  border-radius: 99px !important;
+}
+
+.x-progressBar-fillColor {
+  background: repeating-linear-gradient(45deg, var(--sc-a) 0 6px, var(--sc-b) 6px 12px) !important;
+  border-radius: 99px !important;
+}
+
+.progress-bar__slider {
+  background: #fff !important;
+  box-shadow: 2px 2px 0 var(--sc-a) !important;
+}
+
+/* ---------- Reproductor ---------- */
+[data-testid="now-playing-bar"] {
+  background: rgba(var(--sc-deep-rgb), 0.9) !important;
+  border-radius: 16px !important;
+  box-shadow: 0 -10px 40px -20px rgba(0, 0, 0, 0.8) !important;
+}
+
+[data-testid="now-playing-widget-v2"] [data-testid="context-item-link"],
+[data-testid="now-playing-widget-v2"] [data-testid="context-item-link"] * {
+  font: 400 16px/1.25 var(--sc-block) !important;
+  color: #fff !important;
+}
+
+[data-testid="now-playing-widget-v2-byline"],
+[data-testid="now-playing-widget-v2-byline"] * {
+  color: var(--sc-b) !important;
+}
+
+[data-testid="now-playing-bar"] button:not([data-testid="control-button-playpause"]) {
+  color: #f4e8f0 !important;
+}
+
+[data-testid="now-playing-bar"] button[aria-checked="true"]:not([data-testid="control-button-playpause"]) {
+  color: var(--sc-b) !important;
+}
+
+.main-nowPlayingBar-left [data-testid="cover-art-container"],
+.main-nowPlayingBar-left img {
+  border-radius: 6px !important;
+}
+
+.main-nowPlayingBar-left [data-testid="cover-art-container"] {
+  box-shadow: 0 0 0 3px #fff, 3px 5px 10px rgba(0, 0, 0, 0.6);
+}
+
+/* ---------- Letras ---------- */
+#main-view,
+#main-view *,
+[data-testid="lyrics-npv-section"],
+[data-testid="lyrics-npv-section"] * {
+  --lyrics-color-background: transparent !important;
+  --lyrics-color-active: var(--sc-a) !important;
+  --lyrics-color-inactive: rgba(var(--sc-b-rgb), 0.6) !important;
+  --lyrics-color-passed: rgba(255, 255, 255, 0.6) !important;
+  --lyrics-color-messaging: var(--sc-b) !important;
+}
+
+.lyrics-lyrics-background,
+.lyrics-lyrics-container {
+  background: transparent !important;
+}
+
+/* ---------- Inicio ---------- */
+#main-view :is(.jTuahgNncRCCfJfiJwQi, .main-home-filterChipsContainer, .main-home-filterChipsSection) {
+  display: none !important;
+}
+
+/* El saludo con pegatinas alrededor y la portada de lo que suena como una foto pegada (lo pone theme.js) */
+.sc-hero {
+  grid-column: 1 / -1;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  min-height: 340px;
+  padding: 50px 64px 44px 150px;
+  margin: 0 -16px 8px;
+}
+
+.sc-hero-stickers {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.sc-hero-text {
+  position: relative;
+  z-index: 2;
+  min-width: 0;
+}
+
+.sc-hero-date {
+  display: inline-block;
+  padding: 3px 12px;
+  font: 400 clamp(13px, 1.1vw, 16px) var(--sc-block);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--sc-deep);
+  background: var(--sc-b);
+  border-radius: 4px;
+  transform: rotate(-2deg);
+  box-shadow: 3px 3px 0 var(--sc-a);
+}
+
+#main-view .sc-hero-greet {
+  margin: 10px 0 18px !important;
+  font: 400 clamp(60px, 7vw, 118px) / 1.05 var(--sc-drip) !important;
+  color: var(--sc-a) !important;
+  text-shadow: 5px 5px 0 var(--sc-b), 0 0 26px rgba(var(--sc-a-rgb), 0.5) !important;
+  transform: rotate(-3deg);
+  transform-origin: left center;
+  animation: sc-hero-in 0.9s steps(1) both;
+}
+
+/* llega a saltos, como un fotograma de stop-motion */
+@keyframes sc-hero-in {
+  0% { opacity: 0; transform: rotate(-12deg) scale(0.8); }
+  25% { opacity: 1; transform: rotate(6deg) scale(1.08); }
+  50% { transform: rotate(-6deg) scale(0.96); }
+  75%, 100% { opacity: 1; transform: rotate(-3deg) scale(1); }
+}
+
+.sc-hero-now {
+  font-size: clamp(15px, 1.25vw, 19px);
+  color: #fff;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 52vw;
+}
+
+.sc-hero-now span {
+  display: inline-block;
+  margin-right: 10px;
+  padding: 2px 11px;
+  border-radius: 4px;
+  font: 400 0.8em var(--sc-block);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #fff;
+  background: var(--sc-a);
+  box-shadow: 2px 2px 0 var(--sc-deep);
+}
+
+.sc-hero-now em {
+  font-style: normal;
+  color: var(--sc-b);
+  margin-left: 8px;
+}
+
+/* La portada a escala del saludo, como una foto pegada con cinta: borde blanco y un poco torcida */
+.sc-cover {
+  position: relative;
+  z-index: 2;
+  flex: none;
+  width: clamp(190px, 17vw, 270px);
+  height: clamp(190px, 17vw, 270px);
+  border-radius: 4px;
+  display: none;
+  transform: rotate(4deg);
+  box-shadow: 0 0 0 7px #fff, 6px 14px 26px rgba(0, 0, 0, 0.6);
+}
+
+.sc-cover::before {
+  content: "";
+  position: absolute;
+  z-index: 3;
+  left: 50%;
+  top: -16px;
+  width: 92px;
+  height: 26px;
+  margin-left: -46px;
+  transform: rotate(-6deg);
+  background: rgba(var(--sc-b-rgb), 0.75);
+  pointer-events: none;
+}
+
+.sc-hero.has-cover .sc-cover {
+  display: block;
+}
+
+.sc-cover img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 4px;
+  transition: opacity 0.8s ease;
+}
+
+/* Con Canvas Everywhere: el vídeo ocupa el sitio de la portada y la portada se aparta */
+.sc-cover.ce-playing img,
+.main-entityHeader-imageContainer[data-ce-page].ce-playing img {
+  opacity: 0;
+}
+
+.sc-cover.ce-playing {
+  overflow: hidden;
+}
+
+.main-entityHeader-imageContainer[data-ce-page] {
+  overflow: hidden;
+}
+
+.main-entityHeader-imageContainer[data-ce-page] img {
+  transition: opacity 0.8s ease;
+}
+
+/* ---------- Playlists y álbumes: portada grande y su versión difuminada detrás ---------- */
+.sc-cover-big #main-view [data-testid="entity-header"] {
+  position: relative;
+  overflow: hidden;
+  height: auto !important;
+  max-height: none !important;
+  border-radius: 16px 16px 0 0;
+}
+
+.sc-cover-big #main-view [data-testid="entity-header"] .main-entityHeader-contentWrapper {
+  position: relative;
+  z-index: 1;
+  height: auto !important;
+  max-height: none !important;
+  min-height: 420px;
+  align-items: flex-end;
+  padding-top: 70px;
+  padding-bottom: 28px;
+}
+
+.sc-cover-big #main-view .main-entityHeader-imageContainer {
+  width: 300px !important;
+  height: 300px !important;
+  min-width: 300px;
+  border-radius: 4px !important;
+  transform: rotate(-2deg);
+  box-shadow: 0 0 0 7px #fff, 6px 16px 34px rgba(0, 0, 0, 0.65) !important;
+}
+
+.sc-cover-big #main-view .main-entityHeader-imageContainer img,
+.sc-cover-big #main-view .main-entityHeader-imageContainer [data-testid="playlist-image"],
+.sc-cover-big #main-view .main-entityHeader-image {
+  width: 100% !important;
+  height: 100% !important;
+  border-radius: 4px !important;
+}
+
+.sc-banner {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.7s ease;
+}
+
+.sc-banner.ready {
+  opacity: 0.75;
+}
+
+html.sc-ce-cover .sc-banner {
+  opacity: 0 !important;
+}
+
+/* se desvanece sola hacia abajo, sin ningún borde recto */
+.sc-banner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  -webkit-mask: linear-gradient(180deg, #000 40%, transparent);
+  mask: linear-gradient(180deg, #000 40%, transparent);
+}
+
+.sc-cover-big #main-view .main-entityHeader-headerText {
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.7);
+}
+
+/* ---------- Artistas ---------- */
+#main-view .before-scroll-node > div {
+  -webkit-mask: linear-gradient(180deg, #000 50%, transparent 96%);
+  mask: linear-gradient(180deg, #000 50%, transparent 96%);
+}
+
+#main-view [data-testid="adaptiveEntityTitle"] > * {
+  font-family: var(--sc-drip) !important;
+  font-weight: 400 !important;
+  font-size: clamp(64px, 7.5vw, 128px) !important;
+  letter-spacing: 0.01em;
+  line-height: 1.12 !important;
+  color: var(--sc-a) !important;
+  text-shadow: 5px 5px 0 var(--sc-b), 0 0 24px rgba(var(--sc-a-rgb), 0.45);
+  padding: 0 0.12em 0.12em 0;
+}
+
+#main-view [data-testid="artist-page"] .main-entityHeader-detailsText,
+#main-view [data-testid="artist-page"] .main-entityHeader-headerText button {
+  color: #fff !important;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+}
+
+/* ---------- Biblioteca ---------- */
+#Desktop_LeftSidebar_Id .main-yourLibraryX-header h1 {
+  font: 400 20px/1.2 var(--sc-block) !important;
+  color: var(--sc-a) !important;
+  text-shadow: 2px 2px 0 var(--sc-b);
+}
+
+#Desktop_LeftSidebar_Id .main-yourLibraryX-headerContent > div:last-child > button:first-child {
+  background: rgba(var(--sc-a-rgb), 0.18) !important;
+  box-shadow: inset 0 0 0 1px rgba(var(--sc-a-rgb), 0.55) !important;
+  border-radius: 99px !important;
+}
+
+#Desktop_LeftSidebar_Id [data-encore-id="listRow"] {
+  border-radius: 10px !important;
+}
+
+#Desktop_LeftSidebar_Id [data-encore-id="listRow"]:hover {
+  background: linear-gradient(90deg, rgba(var(--sc-a-rgb), 0.18), transparent 85%) !important;
+}
+
+#Desktop_LeftSidebar_Id .e-101111-legacy-list-row__header-side .x-entityImage-imageContainer,
+#Desktop_LeftSidebar_Id .e-101111-legacy-list-row__header-side img {
+  border-radius: 6px !important;
+}
+
+#Desktop_LeftSidebar_Id [data-encore-id="listRowTitle"].encore-internal-color-text-bright-accent {
+  color: var(--sc-b) !important;
+}
+
+/* Biblioteca escondida (opción del menú; theme.js pone html.sc-hover-lib): la columna desaparece y la biblioteca
+   entra por encima al acercar el ratón al borde izquierdo */
+html.sc-hover-lib .Root__top-container {
+  --left-sidebar-width: 0 !important;
+}
+
+html.sc-hover-lib .LayoutResizer__inline-end,
+html.sc-hover-lib .Root__nav-bar .LayoutResizer__resize-bar {
+  display: none !important;
+}
+
+html.sc-hover-lib #Desktop_LeftSidebar_Id {
+  position: fixed !important;
+  top: 64px;
+  bottom: 92px;
+  left: 8px;
+  width: 340px !important;
+  --left-sidebar-width: 340 !important;
+  z-index: 50;
+  background: rgba(var(--sc-deep-rgb), 0.97) !important;
+  box-shadow: 0 24px 60px -10px rgba(0, 0, 0, 0.85) !important;
+  transform: translateX(calc(-100% + 12px));
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.35s;
+  overflow: hidden !important;
+}
+
+/* el filo que asoma: rayas rosas y verdes */
+html.sc-hover-lib #Desktop_LeftSidebar_Id::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  width: 12px;
+  z-index: 10;
+  pointer-events: none;
+  background: repeating-linear-gradient(180deg, var(--sc-a) 0 10px, var(--sc-b) 10px 20px);
+  opacity: 0.8;
+  transition: opacity 0.3s ease;
+}
+
+/* (solo con la clase que pone theme.js: con :focus-within se quedaba abierta tras hacer clic en un álbum) */
+html.sc-lib-open #Desktop_LeftSidebar_Id {
+  transform: none;
+  transition-delay: 0s;
+}
+
+html.sc-lib-open #Desktop_LeftSidebar_Id::after {
+  opacity: 0;
+}
+
+/* los botones de contraer y ampliar la biblioteca la descolocarían en este modo; solo el primero: al lado está la
+   flecha para salir de una carpeta, y esa tiene que seguir funcionando */
+html.sc-hover-lib .main-yourLibraryX-collapseButton > button:first-child > span:first-child,
+html.sc-hover-lib .main-yourLibraryX-collapseButton > :first-child:not(button) button > span:first-child,
+html.sc-hover-lib .main-yourLibraryX-headerContent > div:last-child > button:last-child:not(:first-child) {
+  display: none !important;
+}
+
+html.sc-hover-lib .main-yourLibraryX-collapseButton > button:first-child,
+html.sc-hover-lib .main-yourLibraryX-collapseButton > :first-child:not(button) button {
+  pointer-events: none;
+}
+
+.sc-lib-edge {
+  display: none;
+  position: fixed;
+  top: 64px;
+  bottom: 92px;
+  left: 0;
+  width: 22px;
+  z-index: 49;
+}
+
+html.sc-hover-lib .sc-lib-edge {
+  display: block;
+}
+
+/* ---------- Paneles a pantalla completa (editor de transiciones de los mixes, cola ampliada…) ---------- */
+/* Spotify los pinta con el fondo base, que aquí es transparente: se les da fondo opaco */
+.Root__cinema-view {
+  --background-base: var(--spice-main, #1a0620) !important;
+  background: rgba(var(--sc-deep-rgb), 0.98) !important;
+  border-radius: 16px;
+}
+
+.Root__cinema-view > *,
+.Root__cinema-view .D56jlo4eZiO_uR9CJ0hc {
+  --background-base: var(--spice-main, #1a0620) !important;
+  background-color: transparent !important;
+}
+
+/* ---------- Panel derecho ---------- */
+.main-nowPlayingView-coverArtContainer .main-nowPlayingView-coverArtVisualEnhancement,
+.main-nowPlayingView-coverArtContainer img {
+  border-radius: 8px !important;
+}
+
+.main-nowPlayingView-headerContainerV2 [data-encore-id="text"],
+.main-nowPlayingView-headerContainerV2 a {
+  font: 400 18px/1.25 var(--sc-block) !important;
+  color: var(--sc-a) !important;
+}
+
+.main-nowPlayingView-contextItemInfo .main-trackInfo-name [data-encore-id="text"] {
+  color: #fff !important;
+}
+
+.main-nowPlayingView-contextItemInfo .main-trackInfo-artists [data-encore-id="text"] {
+  color: var(--sc-b) !important;
+}
+
+.Root__right-sidebar .main-nowPlayingView-section {
+  border-radius: 12px !important;
+}
+
+.Root__right-sidebar .main-nowPlayingView-section:not(.main-nowPlayingView-aboutArtist) {
+  background: rgba(var(--sc-deep-rgb), 0.7) !important;
+}
+
+.Root__right-sidebar .main-nowPlayingView-sectionHeader h2,
+.Root__right-sidebar .main-nowPlayingView-sectionHeader h2 * {
+  font: 400 18px var(--sc-block) !important;
+  color: var(--sc-light) !important;
+  text-shadow: 2px 2px 0 rgba(var(--sc-a-rgb), 0.9);
+}
+
+.Root__right-sidebar canvas.spicy-dynamic-bg {
+  opacity: 0.16 !important;
+}
+
+/* ---------- Página de Spicy Lyrics ---------- */
+html.sc-spicy #main-view {
+  background: radial-gradient(ellipse at 50% 45%, rgba(var(--sc-deep-rgb), 0.45), rgba(var(--sc-deep-rgb), 0.82)) !important;
+}
+
+#SpicyLyricsPage .spicy-dynamic-bg,
+#SpicyLyricsPage .CanvasAmbient {
+  opacity: 0.12 !important;
+}
+
+#SpicyLyricsPage .MediaImageContainer .ib_ImageBox {
+  border-radius: 4px !important;
+  box-shadow: 0 0 0 6px #fff, 6px 16px 34px rgba(0, 0, 0, 0.7);
+}
+
+#SpicyLyricsPage .NowBar .Header .Metadata .SongName {
+  font-family: var(--sc-drip) !important;
+  color: var(--sc-a) !important;
+  text-shadow: 3px 3px 0 var(--sc-b);
+}
+
+#SpicyLyricsPage .NowBar .Header .Metadata .Artists {
+  color: var(--sc-b) !important;
+}
