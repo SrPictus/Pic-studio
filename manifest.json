@@ -1,5 +1,16 @@
 [
   {
+    "name": "Scene",
+    "description": "Spotify covered in stickers like a 2008 MySpace page: leopard, zebra and real glitter, piles of OG memes, band logos, Game Boys and Hello Kitty that twitch to the beat, drippy neon titles and three color schemes. Deliberately too much.",
+    "preview": "themes/scene/cover.png",
+    "readme": "themes/scene/README.md",
+    "usercss": "themes/scene/user.css",
+    "schemes": "themes/scene/color.ini",
+    "include": ["https://cdn.jsdelivr.net/gh/SrPictus/Pic-studio@main/themes/scene/theme.js"],
+    "authors": [{ "name": "SrPictus", "url": "https://github.com/SrPictus" }],
+    "tags": ["scene", "emo", "y2k", "myspace", "stickers", "glitter", "memes", "animated"]
+  },
+  {
     "name": "Vice Sunset",
     "description": "Spotify at sunset on a pastel Florida coast, inspired by the GTA VI art style: an animated sky with iridescent colors, a skyline, the sea and palm trees that sway with the music, and handwritten neon titles. Fan-made, original artwork.",
     "preview": "themes/vice-sunset/cover.png",
