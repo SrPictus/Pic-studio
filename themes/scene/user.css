@@ -101,6 +101,13 @@ body {
   background: rgba(var(--sc-deep-rgb), 0.86) !important;
 }
 
+/* El degradado sube con la página: theme.js pone en --sc-scroll lo que se ha bajado (hasta 600px), así al bajar por
+   una lista las canciones de arriba no se quedan sobre el collage sin oscurecer. (No puede ir en el contenido: las
+   listas de Spotify son virtuales y su contenido no mide lo que se desplaza) */
+#main-view {
+  background: linear-gradient(180deg, rgba(var(--sc-deep-rgb), 0.05) calc(0px - var(--sc-scroll, 0px)), rgba(var(--sc-deep-rgb), 0.35) calc(330px - var(--sc-scroll, 0px)), rgba(var(--sc-deep-rgb), 0.86) calc(540px - var(--sc-scroll, 0px))) !important;
+}
+
 [data-testid="now-playing-bar"] {
   position: relative;
 }
