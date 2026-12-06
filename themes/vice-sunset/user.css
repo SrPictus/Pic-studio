@@ -593,14 +593,13 @@ html.vs-hover-lib #Desktop_LeftSidebar_Id::after {
   transition: opacity 0.3s ease;
 }
 
-html.vs-lib-open #Desktop_LeftSidebar_Id,
-html.vs-hover-lib #Desktop_LeftSidebar_Id:focus-within {
+/* (solo con la clase que pone theme.js: con :focus-within se quedaba abierta tras hacer clic en un álbum) */
+html.vs-lib-open #Desktop_LeftSidebar_Id {
   transform: none;
   transition-delay: 0s;
 }
 
-html.vs-lib-open #Desktop_LeftSidebar_Id::after,
-html.vs-hover-lib #Desktop_LeftSidebar_Id:focus-within::after {
+html.vs-lib-open #Desktop_LeftSidebar_Id::after {
   opacity: 0;
 }
 
