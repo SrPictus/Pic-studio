@@ -33,6 +33,9 @@
   style.id = "what-it-means-style";
   style.textContent = `
 :root { --el-acc: var(--spice-rgb-button, 255, 255, 100); }
+/* el icono de la barra, centrado como los de Spotify (si no, queda en línea con el texto y sube 2-3 px) */
+button[aria-label="What It Means"] > span { display: flex !important; }
+button[aria-label="What It Means"] svg { display: block; }
 .el-line { cursor: pointer; }
 .el-line > :first-child { text-decoration: underline dotted rgba(var(--el-acc), 0.8); text-decoration-thickness: 2px; text-underline-offset: 0.22em; }
 .el-line:hover > :first-child, .el-line.el-sel > :first-child { text-decoration-style: solid; }
@@ -344,7 +347,8 @@
   }
 
   // Botón en la barra del reproductor: abre y cierra el panel desde cualquier página, sin abrir la letra
-  const ICON = `<svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M2.5 1A1.5 1.5 0 0 0 1 2.5v8A1.5 1.5 0 0 0 2.5 12H4v3l3.75-3h5.75A1.5 1.5 0 0 0 15 10.5v-8A1.5 1.5 0 0 0 13.5 1h-11zm0 1.5h11v8H7.22L5.5 11.88V10.5h-3v-8z"/><path d="M4.5 5h7v1.5h-7zm0 2.5H9V9H4.5z"/></svg>`;
+  // (ocupa todo el cuadro de 16, como los iconos de Spotify a su lado; con trazo de 1.5 como el de Mix Clips)
+  const ICON = `<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M2.75.75h10.5a2 2 0 0 1 2 2v8.75a2 2 0 0 1-2 2H8.5l-3.5 1.75V13.5H2.75a2 2 0 0 1-2-2V2.75a2 2 0 0 1 2-2z"/><path d="M4.25 5.25h7.5M4.25 9h5"/></svg>`;
   let pbtn = null;
   function playbarSync() { if (pbtn) pbtn.active = !!panel; }
   (function addPlaybarButton(tries = 0) {
