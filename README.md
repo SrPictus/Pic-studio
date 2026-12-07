@@ -18,6 +18,7 @@ Themes and extensions for [Spicetify](https://spicetify.app), all in one place. 
 | **[Canvas Everywhere](extensions/canvas-everywhere)** | The song's Canvas on your home page and at the top of its album or playlist. |
 | **[Output Switcher](extensions/output-switcher)** | Switch between speakers, headphones and monitor from the player bar. |
 | **[Mix Clips](extensions/mix-clips)** | Vertical 2K clips of your songs and mixes with synced lyrics, recorded by OBS. |
+| **[What It Means](extensions/what-it-means)** | What the lyrics mean: Genius notes in a panel beside the lyrics, translated to your language. Works with Spicy Lyrics. |
 
 Each folder has its own README with screenshots and details.
 
