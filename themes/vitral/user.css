@@ -1003,13 +1003,14 @@ h2 {
   opacity: 0.85;
 }
 
-/* Progreso como un cometa: la punta siempre es la parte más brillante */
-[data-testid="playback-progressbar"] {
+/* Progreso como un cometa: la punta siempre es la parte más brillante. Si una extensión cambia la barra de
+   progreso, theme.js pone .vt-yield-progress y el tema se aparta de esa barra (la del volumen sigue igual) */
+html:not(.vt-yield-progress) [data-testid="playback-progressbar"] {
   --progress-bar-height: 5px;
   --progress-bar-radius: 5px;
 }
 
-.x-progressBar-progressBarBg {
+:is(html:not(.vt-yield-progress) .playback-bar, .main-nowPlayingBar-volumeBar) .x-progressBar-progressBarBg {
   background-color: rgba(var(--vt-accent-rgb), 0.16) !important;
   border-radius: 5px;
 }
@@ -1018,7 +1019,7 @@ h2 {
   background: var(--vt-lit) !important;
 }
 
-[data-testid="playback-progressbar"] .x-progressBar-fillColor {
+html:not(.vt-yield-progress) [data-testid="playback-progressbar"] .x-progressBar-fillColor {
   background: linear-gradient(90deg, var(--vt-primary) 0%, var(--vt-accent) 90%, var(--vt-lit) 100%) !important;
 }
 

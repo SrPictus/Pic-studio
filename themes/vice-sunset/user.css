@@ -238,23 +238,24 @@ body {
   box-shadow: inset 0 0 0 1px var(--vs-pink), 0 0 16px rgba(var(--vs-pink-rgb), 0.4) !important;
 }
 
-/* Barras de progreso y volumen: tubo de neón del cian al rosa */
-.playback-progressbar .progress-bar {
+/* Barras de progreso y volumen: tubo de neón del cian al rosa. Si una extensión cambia la barra de progreso, theme.js
+   pone .vs-yield-progress y el tema se aparta de esa barra (la del volumen sigue igual) */
+:is(html:not(.vs-yield-progress) .playback-bar, .main-nowPlayingBar-volumeBar) .playback-progressbar .progress-bar {
   --progress-bar-height: 5px !important;
 }
 
-.x-progressBar-progressBarBg {
+:is(html:not(.vs-yield-progress) .playback-bar, .main-nowPlayingBar-volumeBar) .x-progressBar-progressBarBg {
   background: rgba(255, 255, 255, 0.16) !important;
   border-radius: 99px !important;
 }
 
-.x-progressBar-fillColor {
+:is(html:not(.vs-yield-progress) .playback-bar, .main-nowPlayingBar-volumeBar) .x-progressBar-fillColor {
   background: linear-gradient(90deg, var(--vs-cyan), var(--vs-pink)) !important;
   border-radius: 99px !important;
   box-shadow: 0 0 10px rgba(var(--vs-pink-rgb), 0.6);
 }
 
-.progress-bar__slider {
+:is(html:not(.vs-yield-progress) .playback-bar, .main-nowPlayingBar-volumeBar) .progress-bar__slider {
   background: #fff !important;
   box-shadow: 0 0 10px rgba(var(--vs-pink-rgb), 0.9) !important;
 }
