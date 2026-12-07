@@ -8,12 +8,14 @@ A Spicetify extension that tells you what the lyrics mean. Lines that have an ex
 
 ## How it works
 
-- Open the lyrics of any song. Lines with an explanation get a dotted underline (in Spicy Lyrics, a small dot at the end of the line)
-- The **What It Means** button above the lyrics shows how many notes the song has and opens the panel
+- Open the lyrics of any song and press the **What It Means** button above them. Nothing is looked up until you do
+- The panel opens and the lines with an explanation get a dotted underline (in Spicy Lyrics, a small dot at the end of the line). The button shows how many notes the song has
+- You don't need the lyrics open: the **What It Means** button in the player bar (a speech bubble, next to the lyrics button) opens the panel on any page, for the song that's playing
+- From then on it stays on: while the lyrics are open, every new song loads its notes by itself. Close the panel with the **×** and it switches off again
 - Click a marked line and the panel scrolls to its note and highlights it. The panel sits beside the lyrics, so it never covers them
 - At the top of the panel: what the song is about, the album, the producers and writers, and the songs it samples or covers
 - **Go to line** jumps the song to that part
-- Close it with the **×** or **Esc**
+- Close it with the **×** or **Esc** (that also switches it off)
 - It uses your theme's accent color, so it fits any theme
 
 ![The button above the lyrics](https://raw.githubusercontent.com/SrPictus/Pic-studio/main/extensions/what-it-means/screenshots/button.png)
@@ -28,7 +30,7 @@ Translations are saved only on your computer, so a song you already opened shows
 
 ## Where the notes come from
 
-The notes are written by the [Genius](https://genius.com) community; each panel links back to the song on Genius. To find them, the extension sends only the **song title and artist** to a small server of ours ([worker.js](worker.js), on Cloudflare), which asks Genius and keeps answers for 7 days. Nothing else about you or your account is sent. Translations go straight from Spotify to Google Translate.
+The notes are written by the [Genius](https://genius.com) community; each panel links back to the song on Genius. Only after you press the button, the extension sends the **song title and artist** to a small server of ours ([worker.js](worker.js), on Cloudflare), which asks Genius and keeps answers for 7 days. Nothing else about you or your account is sent. Notes you already opened are kept on your computer for a few days, so replaying a song doesn't ask again. Translations go straight from Spotify to Google Translate.
 
 ## Requirements
 
@@ -85,7 +87,7 @@ spicetify apply
 
 ## Known limits
 
-- Only songs that are on Genius have notes. Very new or little-known songs may have none yet, and then the button doesn't show up.
+- Only songs that are on Genius have notes. Very new or little-known songs may have none yet; the button then says **no notes**. For songs without notes it checks again after an hour, so notes written later show up.
 - A line is marked when its text matches the note on Genius; if Spotify's lyrics are worded differently, that line may not be marked (its note is still in the panel).
 - **Go to line** needs synced lyrics, so it doesn't show for every note.
 - Google Translate isn't perfect, and it sometimes gets things like gender wrong.

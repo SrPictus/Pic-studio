@@ -14,12 +14,12 @@
   const savedLang = localStorage.getItem(PREF);
   let lang = savedLang !== null ? savedLang : spotifyLang !== "en" && LANGS[spotifyLang] ? spotifyLang : "";
   const TEXTS = {
-    es: { notes: (n) => (n === 1 ? "1 nota" : `${n} notas`), none: "Esta letra todavía no tiene notas", noSong: "No encontramos esta canción", error: "No se pudieron traer las notas",
+    es: { notes: (n) => (n === 1 ? "1 nota" : `${n} notas`), noNotes: "sin notas", errorShort: "sin conexión", none: "Esta letra todavía no tiene notas", noSong: "Esta canción no tiene notas en Genius", error: "No se pudieron traer las notas",
       about: "De qué trata", inLyrics: "En la letra", producers: "Producción", writers: "Composición", jump: "Ir al verso", source: "Notas de Genius", more: "Leer más", less: "Leer menos",
       verified: "Verificada por el artista", close: "Cerrar", translating: "Traduciendo…", translated: "Traducido con Google", original: "Ver original", showTr: "Ver traducción",
       trFail: "No se pudo traducir", langLabel: "Idioma de las notas",
       rel: { samples: "Samplea", sampled_in: "Sampleada en", interpolates: "Interpola", interpolated_by: "Interpolada en", cover_of: "Versión de", covered_by: "Versionada por", remix_of: "Remix de", remixed_by: "Remixes", live_version_of: "En vivo de" } },
-    en: { notes: (n) => (n === 1 ? "1 note" : `${n} notes`), none: "These lyrics have no notes yet", noSong: "Couldn't find this song", error: "Couldn't load the notes",
+    en: { notes: (n) => (n === 1 ? "1 note" : `${n} notes`), noNotes: "no notes", errorShort: "offline", none: "These lyrics have no notes yet", noSong: "This song has no notes on Genius", error: "Couldn't load the notes",
       about: "What it's about", inLyrics: "In the lyrics", producers: "Produced by", writers: "Written by", jump: "Go to line", source: "Notes from Genius", more: "Read more", less: "Read less",
       verified: "Verified by the artist", close: "Close", translating: "Translating…", translated: "Translated by Google", original: "Show original", showTr: "Show translation",
       trFail: "Couldn't translate", langLabel: "Notes language",
@@ -111,30 +111,56 @@
   const cleanTitle = (t) => t.replace(/\s+-\s+.*$/, "").replace(/\s*[\(\[](feat|ft|with|from|con|remaster|live|en vivo|version|versión|edit|mix)\b[^\)\]]*[\)\]]/gi, "").trim() || t;
   const ask = (title, artist) => fetch(`${WORKER}?title=${encodeURIComponent(title)}&artist=${encodeURIComponent(artist)}`)
     .then((r) => (r.ok ? r.json() : Promise.reject(new Error(r.status))));
+  // Lo que ya se trajo se guarda en este ordenador: una canción repetida no vuelve a preguntar.
+  // Con notas, 7 días; sin notas o sin encontrar, 1 hora (puede ser nueva y las notas llegan después). Máximo 60 canciones
+  const SONGS = "what-it-means:songs", SONG_MAX = 60;
+  let songs = (() => { try { return JSON.parse(localStorage.getItem(SONGS)) || {}; } catch { return {}; } })();
+  const songTtl = (d) => (notesOf(d).length ? 7 * 86400000 : 3600000);
+  function keepSong(uri, d) {
+    if (d.error) return;
+    songs[uri] = { t: Date.now(), d };
+    const keys = Object.keys(songs).sort((a, b) => songs[a].t - songs[b].t);
+    while (keys.length > SONG_MAX) delete songs[keys.shift()];
+    for (let tries = 0; tries < 4; tries++) {
+      try { localStorage.setItem(SONGS, JSON.stringify(songs)); return; }
+      catch { const ks = Object.keys(songs).sort((a, b) => songs[a].t - songs[b].t); ks.slice(0, Math.ceil(ks.length / 2)).forEach((k) => delete songs[k]); }
+    }
+  }
   function fetchSong(s) {
+    const kept = songs[s.uri];
+    if (kept && Date.now() - kept.t < songTtl(kept.d)) return Promise.resolve(kept.d);
     if (!cache.has(s.uri)) {
       const t = cleanTitle(s.title);
       const p = ask(t, s.artist)
         .then((d) => (!d.found && t !== s.title ? ask(s.title, s.artist) : d)) // por si el título completo sí era el bueno
-        .catch((e) => { cache.delete(s.uri); return { error: String(e.message || e) }; });
+        .then((d) => { keepSong(s.uri, d); return d; })
+        .catch((e) => ({ error: String(e.message || e) }))
+        .finally(() => cache.delete(s.uri));
       cache.set(s.uri, p);
-      if (cache.size > 60) cache.delete(cache.keys().next().value);
     }
     return cache.get(s.uri);
   }
-  async function load() {
+
+  // Nadie gasta nada hasta que pulsa el botón. Desde ahí queda "encendido": mientras tenga la letra abierta, las
+  // siguientes canciones se cargan solas. Al cerrar el panel con la × se apaga otra vez
+  let active = false;
+  function load() {
     sel = -1;
     const s = songInfo();
     // al abrir Spotify aún no sabe qué suena: se vuelve a mirar en un momento
     if (!s && !Spicetify.Player.data?.item && (load.tries = (load.tries || 0) + 1) < 30) { setTimeout(load, 2000); return; }
-    if (!s) { current = null; scan(); return; }
-    current = { uri: s.uri, data: null, times: null };
+    current = s ? { ...s, data: null, times: null, asked: false } : null;
     scan();
+  }
+  // trae las notas de la canción actual (solo una vez por canción)
+  async function request() {
+    const c = current; if (!c || c.asked) return;
+    c.asked = true;
     // los tiempos de cada línea (la letra sincronizada de Spotify), para "Ir al verso"
-    lyricTimes(s.uri).then((t) => { if (current?.uri === s.uri) { current.times = t; refreshJump(); } });
-    const data = await fetchSong(s);
-    if (current?.uri !== s.uri) return; // ya cambió de canción
-    current.data = data;
+    lyricTimes(c.uri).then((t) => { if (current === c) { c.times = t; refreshJump(); } });
+    const data = await fetchSong(c);
+    if (current !== c) return; // ya cambió de canción
+    c.data = data;
     scan();
   }
 
@@ -299,31 +325,54 @@
 
   let panel = null, wantOpen = false, sel = -1;
   function ui() {
-    const h = host(), d = current?.data;
+    let h = host(); const d = current?.data;
+    // sin la letra abierta: si se pidió desde el botón de la barra, el panel va al costado de la página que se vea
+    if (!h && wantOpen) { const main = document.getElementById("main-view"); if (main) h = { el: main, floating: true }; }
     document.querySelectorAll(".el-host").forEach((x) => x !== h?.el && x.classList.remove("el-host", "el-open"));
     document.querySelectorAll(".el-roomy").forEach((x) => x !== h?.room && x.classList.remove("el-roomy"));
-    if (!h) { document.querySelector(".el-chip")?.remove(); panel?.remove(); panel = null; return; }
+    if (!h) { document.querySelector(".el-chip")?.remove(); panel?.remove(); panel = null; playbarSync(); return; }
     h.el.classList.add("el-host");
     if (!h.spicy && getComputedStyle(h.el).position === "static") h.el.style.position = "relative";
     h.room?.classList.add("el-roomy");
-    chip(h, d);
+    if (active && current && !current.asked) request(); // encendido: la canción nueva se carga sola
+    if (h.floating) document.querySelector(".el-chip")?.remove(); else chip(h, d);
     const key = `${current?.uri}|${lang}|${d ? "1" : "0"}`;
     if (wantOpen && current) { if (!panel || panel.parentElement !== h.el || panel.dataset.key !== key) render(h, key); }
     else { panel?.remove(); panel = null; }
     h.el.classList.toggle("el-open", !!panel);
+    playbarSync();
   }
+
+  // Botón en la barra del reproductor: abre y cierra el panel desde cualquier página, sin abrir la letra
+  const ICON = `<svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M2.5 1A1.5 1.5 0 0 0 1 2.5v8A1.5 1.5 0 0 0 2.5 12H4v3l3.75-3h5.75A1.5 1.5 0 0 0 15 10.5v-8A1.5 1.5 0 0 0 13.5 1h-11zm0 1.5h11v8H7.22L5.5 11.88V10.5h-3v-8z"/><path d="M4.5 5h7v1.5h-7zm0 2.5H9V9H4.5z"/></svg>`;
+  let pbtn = null;
+  function playbarSync() { if (pbtn) pbtn.active = !!panel; }
+  (function addPlaybarButton(tries = 0) {
+    if (!Spicetify.Playbar?.Button) { if (tries < 30) setTimeout(() => addPlaybarButton(tries + 1), 500); return; }
+    try {
+      pbtn = new Spicetify.Playbar.Button("What It Means", ICON, () => safe(() => {
+        if (panel) { wantOpen = false; active = false; select(-1); }
+        else { active = true; wantOpen = true; request(); }
+        ui();
+      }), false, false);
+      pbtn.register();
+      pbtn.element?.setAttribute("aria-label", "What It Means");
+    } catch (e) { console.warn("[What It Means]", e); }
+  })();
 
   // botón para abrir el panel, encima de la letra
   function chip(h, d) {
     let c = document.querySelector(".el-chip");
-    if (!d || d.error || !d.found) { c?.remove(); return; }
+    if (!current) { c?.remove(); return; }
+    // sin pulsar aún: solo el nombre (no se ha preguntado nada); luego, cuántas notas tiene
     const n = notesOf(d).length;
-    const label = `What It Means<span>${n ? T.notes(n) : T.about}</span>`;
+    const info = !current.asked ? "" : !d ? "…" : d.error ? T.errorShort : n ? T.notes(n) : T.noNotes;
+    const label = `What It Means${info ? `<span>${info}</span>` : ""}`;
     const placed = h.spicy ? c?.parentElement === h.el : c?.nextElementSibling === h.block;
     if (!c || !placed) {
       c?.remove();
       c = document.createElement("button"); c.className = "el-chip" + (h.spicy ? " el-chip-spicy" : ""); c.type = "button";
-      c.addEventListener("click", (e) => { e.stopPropagation(); wantOpen = true; safe(ui); });
+      c.addEventListener("click", (e) => { e.stopPropagation(); active = true; wantOpen = true; request(); safe(ui); });
       if (h.spicy) h.el.append(c); else h.block.parentElement.insertBefore(c, h.block);
     }
     if (c.dataset.label !== label) { c.innerHTML = label; c.dataset.label = label; }
@@ -371,7 +420,7 @@
     panel.addEventListener("click", (e) => {
       e.stopPropagation();
       const t = e.target;
-      if (t.closest(".el-x")) { wantOpen = false; select(-1); ui(); return; }
+      if (t.closest(".el-x")) { wantOpen = false; active = false; select(-1); ui(); return; }
       if (t.closest(".el-more")) { const a = panel.querySelector('[data-key="about"]'); const cut = a.classList.toggle("el-clamp"); t.textContent = cut ? T.more : T.less; return; }
       if (t.closest(".el-trtoggle")) { showOriginal = !showOriginal; panel.querySelectorAll("[data-key]").forEach(paintText); trInfo("done"); fitMore(); return; }
       const note = t.closest(".el-note"); if (!note) return;
@@ -444,7 +493,7 @@
     wantOpen = true; sel = +line.dataset.elNote;
     safe(() => { ui(); select(sel, true); });
   }, true);
-  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && panel) { wantOpen = false; select(-1); ui(); } });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && panel) { wantOpen = false; active = false; select(-1); ui(); } });
 
   // ---------- Cuándo mirar ----------
   let scanTimer = 0;
