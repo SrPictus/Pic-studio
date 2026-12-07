@@ -912,6 +912,31 @@ void main(){
     if (box && box !== barBox) { barBox = box; barObserver?.disconnect(); barObserver = new MutationObserver(fitBarSoon); barObserver.observe(box, { childList: true }); fitBarSoon(); }
   }, 2000);
 
+  // ---------- El tema se aparta de las zonas que cambia una extensión ----------
+  // Si en una zona que el tema decora aparece algo que no es de Spotify ni del tema (un elemento con clase o id
+  // propios, un lienzo o una máscara que apunta a la página, como la onda de Waveform Playback Bar), se pone
+  // .nv-yield-<zona> y el CSS del tema deja esa zona a la extensión. Si se quita la extensión, vuelve el tema
+  const SPOTIFY_CLASS = /^(main-|view-|e-\d|encore-|os-|x-|playback-|progress-|hidden-visually|Root|react-|ce-)|^[A-Za-z0-9_-]{20}$/;
+  const YIELD_ZONES = { progress: '[data-testid="now-playing-bar"] .playback-bar' };
+  const takenByExtension = (zone) => {
+    for (const el of zone.querySelectorAll("*")) {
+      if (el.id && !el.id.startsWith("nv-")) return true;
+      if ([...el.classList].some((c) => !SPOTIFY_CLASS.test(c) && !c.startsWith("nv-"))) return true;
+      if (!el.classList.length && /^(canvas|svg|video|img)$/i.test(el.tagName)) return true;
+      // (las máscaras del tema son imágenes "data:"; una que apunta a otra cosa la ha puesto una extensión)
+      const mask = getComputedStyle(el).maskImage || "";
+      if (mask.includes("url(") && !mask.includes("data:")) return true;
+    }
+    return false;
+  };
+  const checkYield = () => {
+    for (const [name, sel] of Object.entries(YIELD_ZONES)) {
+      const zone = document.querySelector(sel);
+      if (zone) document.documentElement.classList.toggle(`nv-yield-${name}`, takenByExtension(zone));
+    }
+  };
+  setInterval(checkYield, 2000); checkYield();
+
   // ---------- Limpieza ----------
   // Si la capa del fondo deja de tener su estilo (que la fija a la ventana) es que se quitó el tema: se para todo y se
   // borra lo que el tema añadió, para no dejar el fondo suelto en la página

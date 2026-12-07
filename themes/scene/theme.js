@@ -516,6 +516,31 @@
   }, 300));
   window.__scene = { tick, rebuild: rebuildAll, stickers: () => stickers.length, loaded: () => loaded.size, assets: ASSETS, teardown };
 
+  // ---------- El tema se aparta de las zonas que cambia una extensión ----------
+  // Si en una zona que el tema decora aparece algo que no es de Spotify ni del tema (un elemento con clase o id
+  // propios, un lienzo o una máscara que apunta a la página, como la onda de Waveform Playback Bar), se pone
+  // .sc-yield-<zona> y el CSS del tema deja esa zona a la extensión. Si se quita la extensión, vuelve el tema
+  const SPOTIFY_CLASS = /^(main-|view-|e-\d|encore-|os-|x-|playback-|progress-|hidden-visually|Root|react-|ce-)|^[A-Za-z0-9_-]{20}$/;
+  const YIELD_ZONES = { progress: '[data-testid="now-playing-bar"] .playback-bar' };
+  const takenByExtension = (zone) => {
+    for (const el of zone.querySelectorAll("*")) {
+      if (el.id && !el.id.startsWith("sc-")) return true;
+      if ([...el.classList].some((c) => !SPOTIFY_CLASS.test(c) && !c.startsWith("sc-"))) return true;
+      if (!el.classList.length && /^(canvas|svg|video|img)$/i.test(el.tagName)) return true;
+      // (las máscaras del tema son imágenes "data:"; una que apunta a otra cosa la ha puesto una extensión)
+      const mask = getComputedStyle(el).maskImage || "";
+      if (mask.includes("url(") && !mask.includes("data:")) return true;
+    }
+    return false;
+  };
+  const checkYield = () => {
+    for (const [name, sel] of Object.entries(YIELD_ZONES)) {
+      const zone = document.querySelector(sel);
+      if (zone) document.documentElement.classList.toggle(`sc-yield-${name}`, takenByExtension(zone));
+    }
+  };
+  every(checkYield, 2000); checkYield();
+
   // ---------- Barra de abajo con muchos botones de extensiones (ver el final de user.css) ----------
   // Cuenta en cuántas filas van los botones de la derecha (agrupados por su centro: el volumen no mide lo mismo que un
   // botón) y marca el nivel. Se recalcula al cambiar el tamaño de la ventana o al aparecer o quitarse botones

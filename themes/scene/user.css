@@ -255,22 +255,23 @@ body {
   box-shadow: inset 0 0 0 1px var(--sc-b), 0 0 14px rgba(var(--sc-b-rgb), 0.35) !important;
 }
 
-/* Barras de progreso y volumen: rayas rosas y verdes */
-.playback-progressbar .progress-bar {
+/* Barras de progreso y volumen: rayas rosas y verdes. Si una extensión cambia la barra de progreso, theme.js pone
+   .sc-yield-progress y el tema se aparta de esa barra (la del volumen sigue igual) */
+:is(html:not(.sc-yield-progress) .playback-bar, .main-nowPlayingBar-volumeBar) .playback-progressbar .progress-bar {
   --progress-bar-height: 6px !important;
 }
 
-.x-progressBar-progressBarBg {
+:is(html:not(.sc-yield-progress) .playback-bar, .main-nowPlayingBar-volumeBar) .x-progressBar-progressBarBg {
   background: rgba(255, 255, 255, 0.16) !important;
   border-radius: 99px !important;
 }
 
-.x-progressBar-fillColor {
+:is(html:not(.sc-yield-progress) .playback-bar, .main-nowPlayingBar-volumeBar) .x-progressBar-fillColor {
   background: repeating-linear-gradient(45deg, var(--sc-a) 0 6px, var(--sc-b) 6px 12px) !important;
   border-radius: 99px !important;
 }
 
-.progress-bar__slider {
+:is(html:not(.sc-yield-progress) .playback-bar, .main-nowPlayingBar-volumeBar) .progress-bar__slider {
   background: #fff !important;
   box-shadow: 2px 2px 0 var(--sc-a) !important;
 }

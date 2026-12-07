@@ -271,16 +271,17 @@ body {
 }
 
 /* Barras de progreso y volumen: un trazo de pincel grueso, del azul de los remolinos al amarillo de las estrellas, y
-   el tirador es un toque de pintura */
-.playback-progressbar .progress-bar {
+   el tirador es un toque de pintura. Si una extensión cambia la barra de progreso (una onda, por ejemplo), theme.js
+   pone .nv-yield-progress y el tema se aparta de esa barra: la del volumen sigue con su pincel */
+:is(html:not(.nv-yield-progress) .playback-bar, .main-nowPlayingBar-volumeBar) .playback-progressbar .progress-bar {
   --progress-bar-height: 9px !important;
 }
 
-.x-progressBar-progressBarBg {
+:is(html:not(.nv-yield-progress) .playback-bar, .main-nowPlayingBar-volumeBar) .x-progressBar-progressBarBg {
   background: transparent !important;
 }
 
-.x-progressBar-progressBarBg::before {
+:is(html:not(.nv-yield-progress) .playback-bar, .main-nowPlayingBar-volumeBar) .x-progressBar-progressBarBg::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -289,18 +290,18 @@ body {
   mask: var(--nv-brush-bar) center / 100% 100% no-repeat;
 }
 
-.x-progressBar-sliderArea {
+:is(html:not(.nv-yield-progress) .playback-bar, .main-nowPlayingBar-volumeBar) .x-progressBar-sliderArea {
   -webkit-mask: var(--nv-brush-bar) center / 100% 100% no-repeat;
   mask: var(--nv-brush-bar) center / 100% 100% no-repeat;
   border-radius: 0 !important;
 }
 
-.x-progressBar-fillColor {
+:is(html:not(.nv-yield-progress) .playback-bar, .main-nowPlayingBar-volumeBar) .x-progressBar-fillColor {
   background: var(--nv-brush-streaks) 0 0 / 160px 100%, linear-gradient(90deg, var(--nv-swirl), var(--nv-star)) !important;
   border-radius: 0 !important;
 }
 
-.progress-bar__slider {
+:is(html:not(.nv-yield-progress) .playback-bar, .main-nowPlayingBar-volumeBar) .progress-bar__slider {
   background: radial-gradient(circle at 40% 35%, #fffbe0, var(--nv-star) 65%) !important;
   -webkit-mask: var(--nv-brush-dab) center / 100% 100% no-repeat;
   mask: var(--nv-brush-dab) center / 100% 100% no-repeat;
@@ -345,7 +346,7 @@ body {
   color: var(--nv-star) !important;
 }
 
-[data-testid="now-playing-bar"] .x-progressBar-progressBarBg::before {
+[data-testid="now-playing-bar"] :is(html:not(.nv-yield-progress) .playback-bar, .main-nowPlayingBar-volumeBar) .x-progressBar-progressBarBg::before {
   background: rgba(var(--nv-swirl-rgb), 0.42);
 }
 
