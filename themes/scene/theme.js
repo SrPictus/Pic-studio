@@ -516,6 +516,30 @@
   }, 300));
   window.__scene = { tick, rebuild: rebuildAll, stickers: () => stickers.length, loaded: () => loaded.size, assets: ASSETS, teardown };
 
+  // ---------- Barra de abajo con muchos botones de extensiones (ver el final de user.css) ----------
+  // Cuenta en cuántas filas van los botones de la derecha (agrupados por su centro: el volumen no mide lo mismo que un
+  // botón) y marca el nivel. Se recalcula al cambiar el tamaño de la ventana o al aparecer o quitarse botones
+  const barRows = (box) => {
+    const mids = [...box.children].map((el) => el.getBoundingClientRect()).filter((r) => r.width > 2 && r.height > 2).map((r) => r.top + r.height / 2).sort((a, b) => a - b);
+    let n = 0, last = -1e9; for (const m of mids) { if (m - last > 14) n++; last = m; } return n;
+  };
+  function fitBar() {
+    const box = document.querySelector(".main-nowPlayingBar-extraControls"); if (!box) return;
+    const html = document.documentElement;
+    html.classList.remove("sc-bar-tight", "sc-bar-tighter");
+    if (barRows(box) <= 2) return;
+    html.classList.add("sc-bar-tight");
+    if (barRows(box) > 2) html.classList.add("sc-bar-tighter");
+  }
+  let barQueued = false, barBox = null;
+  const fitBarSoon = () => { if (barQueued) return; barQueued = true; requestAnimationFrame(() => { barQueued = false; if (alive) fitBar(); }); };
+  { const ro = new ResizeObserver(() => { if (alive) fitBarSoon(); }); ro.observe(document.body); observers.push(ro); }
+  let barObserver = null;
+  every(() => {
+    const box = document.querySelector(".main-nowPlayingBar-extraControls");
+    if (box && box !== barBox) { barBox = box; barObserver?.disconnect(); barObserver = new MutationObserver(() => { if (alive) fitBarSoon(); }); barObserver.observe(box, { childList: true }); observers.push(barObserver); fitBarSoon(); }
+  }, 2000);
+
   // ---------- Limpieza al quitar el tema ----------
   // Marketplace quita el user.css pero no puede parar este código: si el fondo deja de tener su estilo (que lo fija a
   // la ventana) es que se quitó el tema, y se borra todo lo que el tema añadió para no dejar el fondo suelto en la página

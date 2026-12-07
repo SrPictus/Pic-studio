@@ -888,6 +888,30 @@ void main(){
   } catch {}
   window.__remolino = { setMode, get mode() { return mode; }, meteor: () => launchMeteor(performance.now()), tintSpicy, setCoverMode };
 
+  // ---------- Barra de abajo con muchos botones de extensiones (ver el final de user.css) ----------
+  // Cuenta en cuántas filas van los botones de la derecha (agrupados por su centro: el volumen no mide lo mismo que un
+  // botón) y marca el nivel. Se recalcula al cambiar el tamaño de la ventana o al aparecer o quitarse botones
+  const barRows = (box) => {
+    const mids = [...box.children].map((el) => el.getBoundingClientRect()).filter((r) => r.width > 2 && r.height > 2).map((r) => r.top + r.height / 2).sort((a, b) => a - b);
+    let n = 0, last = -1e9; for (const m of mids) { if (m - last > 14) n++; last = m; } return n;
+  };
+  function fitBar() {
+    const box = document.querySelector(".main-nowPlayingBar-extraControls"); if (!box) return;
+    const html = document.documentElement;
+    html.classList.remove("nv-bar-tight", "nv-bar-tighter");
+    if (barRows(box) <= 2) return;
+    html.classList.add("nv-bar-tight");
+    if (barRows(box) > 2) html.classList.add("nv-bar-tighter");
+  }
+  let barQueued = false, barBox = null;
+  const fitBarSoon = () => { if (barQueued) return; barQueued = true; requestAnimationFrame(() => { barQueued = false; fitBar(); }); };
+  new ResizeObserver(fitBarSoon).observe(document.body);
+  let barObserver = null;
+  setInterval(() => {
+    const box = document.querySelector(".main-nowPlayingBar-extraControls");
+    if (box && box !== barBox) { barBox = box; barObserver?.disconnect(); barObserver = new MutationObserver(fitBarSoon); barObserver.observe(box, { childList: true }); fitBarSoon(); }
+  }, 2000);
+
   // ---------- Limpieza ----------
   // Si la capa del fondo deja de tener su estilo (que la fija a la ventana) es que se quitó el tema: se para todo y se
   // borra lo que el tema añadió, para no dejar el fondo suelto en la página
