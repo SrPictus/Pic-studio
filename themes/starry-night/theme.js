@@ -1,7 +1,20 @@
 // Remolino: el cielo de La noche estrellada detrás de Spotify, que gira con la música; el pueblo en el inicio y la
 // portada pintada al óleo
 (function remolino() {
-  if (!window.Spicetify?.Player?.addEventListener || !document.body) { setTimeout(remolino, 300); return; }
+  if (!window.Spicetify?.Player?.addEventListener || !document.body) { window.setTimeout(remolino, 300); return; }
+
+  // ---------- Al quitar el tema ----------
+  // Marketplace quita el user.css pero no puede parar este código, que sigue vivo hasta reiniciar Spotify. Todo lo que
+  // se repite o escucha pasa por estas versiones, que se callan cuando se quita el tema (ver "Limpieza" al final)
+  let alive = true;
+  const stops = [];
+  const setInterval = (fn, ms) => { const id = window.setInterval(() => { if (alive) fn(); }, ms); stops.push(() => clearInterval(id)); return id; };
+  const setTimeout = (fn, ms, ...args) => window.setTimeout(() => { if (alive) fn(...args); }, ms);
+  const requestAnimationFrame = (fn) => (alive ? window.requestAnimationFrame(fn) : 0);
+  const MutationObserver = class extends window.MutationObserver { constructor(cb) { super((...a) => { if (alive) cb(...a); }); stops.push(() => this.disconnect()); } };
+  const ResizeObserver = class extends window.ResizeObserver { constructor(cb) { super((...a) => { if (alive) cb(...a); }); stops.push(() => this.disconnect()); } };
+  const on = (target, type, fn, opts) => target.addEventListener(type, (...a) => { if (alive) return fn(...a); }, opts);
+  const menuItem = (...a) => { const it = new Spicetify.Menu.Item(...a); stops.push(() => it.deregister()); return it; };
   const P = Spicetify.Player;
   const NS = "http://www.w3.org/2000/svg";
 
@@ -158,7 +171,7 @@ void main(){
     const sa = innerWidth / innerHeight;
     imgScale = sa > imgAspect ? [1, imgAspect / sa] : [sa / imgAspect, 1];
   }
-  addEventListener("resize", resize); resize();
+  on(window, "resize", resize); resize();
 
   // ---------- La música ----------
   // Volumen y golpes de la canción (análisis de audio de Spotify). Sin análisis, un pulso tranquilo
@@ -218,7 +231,7 @@ void main(){
   }
   setMode(mode);
   try {
-    new Spicetify.Menu.Item("Starry Night: cielo pintado / cuadro", false, () => setMode(mode === "cuadro" ? "pintado" : "cuadro")).register();
+    menuItem("Starry Night: cielo pintado / cuadro", false, () => setMode(mode === "cuadro" ? "pintado" : "cuadro")).register();
   } catch {}
 
   // ---------- Portada al óleo ----------
@@ -257,7 +270,7 @@ void main(){
   // anterior: se retiene ese y se repite luego). Lo mismo que en Vitral
   const PLAYER_BUTTON = '[data-testid="now-playing-bar"] button';
   let tooltipTimer = 0, replayingTooltip = false;
-  window.addEventListener("mouseout", (event) => {
+  on(window, "mouseout", (event) => {
     if (replayingTooltip) return;
     const entering = event.relatedTarget?.closest?.(PLAYER_BUTTON);
     const leaving = event.target?.closest?.(PLAYER_BUTTON);
@@ -439,7 +452,7 @@ void main(){
   const cx = fx.getContext("2d");
   let fxOn = read("remolino:fx", "1") !== "0", trailOn = read("remolino:trail", "1") !== "0";
   const fxResize = () => { fx.width = innerWidth; fx.height = innerHeight; };
-  addEventListener("resize", fxResize); fxResize();
+  on(window, "resize", fxResize); fxResize();
   const COL = { star: [242, 201, 76], cream: [255, 243, 176], swirl: [158, 195, 230], green: [175, 214, 170], ochre: [224, 154, 46] };
   const rgba = (c, a) => `rgba(${c[0]},${c[1]},${c[2]},${a})`;
   const lerpC = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t].map(Math.round);
@@ -458,13 +471,13 @@ void main(){
   let nextMeteor = performance.now() + 5000, meteorCool = 0, fxLast = 0, playingNow = false;
   // Solo movimientos reales del ratón: algunas extensiones lanzan eventos falsos con otras coordenadas y la estela
   // saltaba entre los dos sitios (el abanico). Un salto enorme o una pausa empiezan un trazo nuevo sin unirlo
-  addEventListener("mousemove", (e) => {
+  on(window, "mousemove", (e) => {
     if (!trailOn || !fxOn || !e.isTrusted) return;
     const t = performance.now(), last = trail[trail.length - 1];
     const brk = !last || t - last.t > 90 || Math.hypot(e.clientX - last.x, e.clientY - last.y) > 220;
     trail.push({ x: e.clientX, y: e.clientY, t, brk });
   }, { passive: true });
-  addEventListener("mousedown", (e) => {
+  on(window, "mousedown", (e) => {
     if (!trailOn || !fxOn) return;
     for (let i = 0; i < 8; i++) {
       const a = Math.random() * 6.2832, sp = 50 + Math.random() * 140;
@@ -761,7 +774,7 @@ void main(){
     renderHero();
   }
   setInterval(() => { if (hero?.isConnected) renderHero(); }, 15000);
-  P.addEventListener("songchange", () => { if (hero?.isConnected) renderHero(); });
+  on(P, "songchange", () => { if (hero?.isConnected) renderHero(); });
 
   // ---------- Playlists y álbumes: la portada como parte de la página ----------
   // Dos modos (menú del perfil, "Starry Night: portada de las listas"):
@@ -851,27 +864,50 @@ void main(){
     libTimer = 0; document.documentElement.classList.remove("nv-lib-open");
     const a = document.activeElement; if (a && a.closest?.("#Desktop_LeftSidebar_Id")) a.blur();
   }, 350); };
-  libEdge.addEventListener("mouseenter", libOpen);
+  on(libEdge, "mouseenter", libOpen);
   // Con el teclado (Tab) también se abre, y se cierra al salir del panel con el foco
   let libKeys = false;
-  addEventListener("keydown", () => { libKeys = true; }, { capture: true, passive: true });
-  addEventListener("pointerdown", () => { libKeys = false; }, { capture: true, passive: true });
-  document.addEventListener("focusin", (e) => {
+  on(window, "keydown", () => { libKeys = true; }, { capture: true, passive: true });
+  on(window, "pointerdown", () => { libKeys = false; }, { capture: true, passive: true });
+  on(document, "focusin", (e) => {
     if (!libKeys || !document.documentElement.classList.contains("nv-hover-lib")) return;
     if (e.target.closest?.("#Desktop_LeftSidebar_Id")) libOpen(); else if (document.documentElement.classList.contains("nv-lib-open")) libClose();
   });
-  document.addEventListener("mouseover", (e) => {
+  on(document, "mouseover", (e) => {
     if (!document.documentElement.classList.contains("nv-lib-open")) return;
     if (e.target.closest?.("#Desktop_LeftSidebar_Id, .nv-lib-edge, [data-tippy-root], #context-menu")) libCancel();
     else libClose();
   }, { passive: true });
-  document.documentElement.addEventListener("mouseleave", libClose);
+  on(document.documentElement, "mouseleave", libClose);
   // Desde el menú del perfil se pueden apagar las luciérnagas y estrellas fugaces, o solo la estela del cursor
   try {
-    new Spicetify.Menu.Item("Starry Night: luciérnagas y estrellas fugaces", fxOn, (it) => { fxOn = !fxOn; write("remolino:fx", fxOn ? "1" : "0"); it.setState(fxOn); }).register();
-    new Spicetify.Menu.Item("Starry Night: estela del pincel", trailOn, (it) => { trailOn = !trailOn; write("remolino:trail", trailOn ? "1" : "0"); it.setState(trailOn); }).register();
-    new Spicetify.Menu.Item("Starry Night: biblioteca escondida (sale al pasar el ratón)", hoverLib, (it) => { hoverLib = !hoverLib; write("remolino:hoverlib", hoverLib ? "1" : "0"); document.documentElement.classList.toggle("nv-hover-lib", hoverLib); it.setState(hoverLib); }).register();
-    new Spicetify.Menu.Item("Starry Night: portada de las listas (fondo / al lado)", false, () => setCoverMode(coverMode === "fondo" ? "lado" : "fondo")).register();
+    menuItem("Starry Night: luciérnagas y estrellas fugaces", fxOn, (it) => { fxOn = !fxOn; write("remolino:fx", fxOn ? "1" : "0"); it.setState(fxOn); }).register();
+    menuItem("Starry Night: estela del pincel", trailOn, (it) => { trailOn = !trailOn; write("remolino:trail", trailOn ? "1" : "0"); it.setState(trailOn); }).register();
+    menuItem("Starry Night: biblioteca escondida (sale al pasar el ratón)", hoverLib, (it) => { hoverLib = !hoverLib; write("remolino:hoverlib", hoverLib ? "1" : "0"); document.documentElement.classList.toggle("nv-hover-lib", hoverLib); it.setState(hoverLib); }).register();
+    menuItem("Starry Night: portada de las listas (fondo / al lado)", false, () => setCoverMode(coverMode === "fondo" ? "lado" : "fondo")).register();
   } catch {}
   window.__remolino = { setMode, get mode() { return mode; }, meteor: () => launchMeteor(performance.now()), tintSpicy, setCoverMode };
+
+  // ---------- Limpieza ----------
+  // Si la capa del fondo deja de tener su estilo (que la fija a la ventana) es que se quitó el tema: se para todo y se
+  // borra lo que el tema añadió, para no dejar el fondo suelto en la página
+  function teardown() {
+    if (!alive) return;
+    alive = false;
+    stops.forEach((stop) => { try { stop(); } catch {} });
+    [canvas, fx, defs].forEach((el) => el.remove());
+    document.querySelectorAll(".nv-hero, .nv-banner, .nv-side-cover, .nv-lib-edge, #nv-spicy-tint").forEach((el) => el.remove());
+    delete document.documentElement.dataset.nvMode;
+    document.querySelectorAll("[data-ce-page]").forEach((el) => el.removeAttribute("data-ce-page"));
+    document.querySelectorAll('[class*="nv-"]').forEach((el) => [...el.classList].filter((c) => c.startsWith("nv-")).forEach((c) => el.classList.remove(c)));
+    const rootStyle = document.documentElement.style;
+    [...rootStyle].filter((p) => p.startsWith("--nv-")).forEach((p) => rootStyle.removeProperty(p));
+    delete window.__remolino;
+  }
+  let styled = false, unstyled = 0;
+  const guard = window.setInterval(() => {
+    if (!alive) { clearInterval(guard); return; }
+    if (getComputedStyle(canvas).position === "fixed") { styled = true; unstyled = 0; }
+    else if (styled && ++unstyled >= 3) { clearInterval(guard); teardown(); }
+  }, 1000);
 })();

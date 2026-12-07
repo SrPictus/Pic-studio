@@ -14,6 +14,12 @@
   const write = (k, v) => { try { localStorage.setItem(k, v); } catch {} };
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
   let moving = read("scene:move", "1") !== "0";
+  // Al quitar el tema en Marketplace se va su CSS pero este código sigue vivo hasta reiniciar Spotify: todo lo que
+  // se repite pasa por aquí para poder pararlo y deshacerlo (ver "Limpieza" al final)
+  let alive = true;
+  const timers = [], observers = [], menuItems = [];
+  const every = (fn, ms) => timers.push(setInterval(() => { if (alive) fn(); }, ms));
+  const watch = (target, opts, fn) => { const o = new MutationObserver(() => { if (alive) fn(); }); o.observe(target, opts); observers.push(o); };
 
   // ---------- Colores del esquema (los pone Marketplace como --spice-sc-*) ----------
   let C = {};
@@ -281,14 +287,14 @@
       for (const s of stickers) if (Math.random() < p) pose(s);
     } catch (err) { console.warn("[Scene]", err); }
   }
-  setInterval(tick, 500);
+  every(tick, 500);
 
   // ---------- Globitos de ayuda del reproductor ----------
   // Cada globito recalcula media ventana al montarse: solo sale si el ratón se queda quieto medio segundo
   const PLAYER_BUTTON = '[data-testid="now-playing-bar"] button';
   let tooltipTimer = 0, replayingTooltip = false;
   window.addEventListener("mouseout", (event) => {
-    if (replayingTooltip) return;
+    if (!alive || replayingTooltip) return;
     const entering = event.relatedTarget?.closest?.(PLAYER_BUTTON);
     const leaving = event.target?.closest?.(PLAYER_BUTTON);
     clearTimeout(tooltipTimer);
@@ -336,7 +342,7 @@
     document.head.append(tintEl);
   }
   let tintTimer = 0;
-  new MutationObserver(() => { clearTimeout(tintTimer); tintTimer = setTimeout(tintSpicy, 400); }).observe(document.head, { childList: true });
+  watch(document.head, { childList: true }, () => { clearTimeout(tintTimer); tintTimer = setTimeout(() => { if (alive) tintSpicy(); }, 400); });
 
   // ---------- Inicio: el saludo con un montón de pegatinas alrededor ----------
   const lang = (document.documentElement.lang || navigator.language || "en").slice(0, 2);
@@ -380,12 +386,12 @@
     renderHero();
     if (ready) heroStickers();
   }
-  setInterval(() => { if (hero?.isConnected) renderHero(); }, 15000);
-  setInterval(() => {
+  every(() => { if (hero?.isConnected) renderHero(); }, 15000);
+  every(() => {
     const box = document.querySelector('#main-view .main-entityHeader-imageContainer[data-ce-page]');
     root.classList.toggle("sc-ce-cover", !!box && box.classList.contains("ce-playing"));
   }, 700);
-  P.addEventListener("songchange", () => { if (hero?.isConnected) renderHero(); });
+  P.addEventListener("songchange", () => { if (alive && hero?.isConnected) renderHero(); });
 
   // ---------- Playlists y álbumes: portada grande con su versión difuminada detrás ----------
   // El difuminado se pinta una sola vez en un lienzo (un filtro en vivo haría ir la app a tirones)
@@ -432,13 +438,14 @@
   // (marca en <html> si está abierta la página de Spicy Lyrics, para no usar ":has()" en el CSS; agrupado para no
   // trabajar en cada cambio de la página)
   let domQueued = false;
-  new MutationObserver(() => {
+  watch(document.body, { childList: true, subtree: true }, () => {
     if (domQueued) return; domQueued = true;
     setTimeout(() => {
       domQueued = false;
+      if (!alive) return;
       try { ensureHero(); ensureBanner(); root.classList.toggle("sc-spicy", !!document.getElementById("SpicyLyricsPage")); } catch (err) { console.warn("[Scene]", err); }
     }, 60);
-  }).observe(document.body, { childList: true, subtree: true });
+  });
 
   // ---------- Biblioteca escondida que sale al acercar el ratón al borde izquierdo ----------
   // La abre una franja fija del borde y se cierra cuando el ratón lleva un momento fuera; al cerrarse suelta el foco
@@ -457,7 +464,7 @@
   }, 350); };
   libEdge.addEventListener("mouseenter", libOpen);
   document.addEventListener("mouseover", (e) => {
-    if (!root.classList.contains("sc-lib-open")) return;
+    if (!alive || !root.classList.contains("sc-lib-open")) return;
     if (e.target.closest?.("#Desktop_LeftSidebar_Id, .sc-lib-edge, [data-tippy-root], #context-menu")) libCancel();
     else libClose();
   }, { passive: true });
@@ -466,13 +473,16 @@
   addEventListener("keydown", () => { libKeys = true; }, { capture: true, passive: true });
   addEventListener("pointerdown", () => { libKeys = false; }, { capture: true, passive: true });
   document.addEventListener("focusin", (e) => {
-    if (!libKeys || !root.classList.contains("sc-hover-lib")) return;
+    if (!alive || !libKeys || !root.classList.contains("sc-hover-lib")) return;
     if (e.target.closest?.("#Desktop_LeftSidebar_Id")) libOpen(); else if (root.classList.contains("sc-lib-open")) libClose();
   });
 
   try {
-    new Spicetify.Menu.Item("Scene: pegatinas que se mueven", moving, (it) => { moving = !moving; write("scene:move", moving ? "1" : "0"); it.setState(moving); }).register();
-    new Spicetify.Menu.Item("Scene: biblioteca escondida (sale al pasar el ratón)", hoverLib, (it) => { hoverLib = !hoverLib; write("scene:hoverlib", hoverLib ? "1" : "0"); root.classList.toggle("sc-hover-lib", hoverLib); it.setState(hoverLib); }).register();
+    menuItems.push(
+      new Spicetify.Menu.Item("Scene: pegatinas que se mueven", moving, (it) => { moving = !moving; write("scene:move", moving ? "1" : "0"); it.setState(moving); }),
+      new Spicetify.Menu.Item("Scene: biblioteca escondida (sale al pasar el ratón)", hoverLib, (it) => { hoverLib = !hoverLib; write("scene:hoverlib", hoverLib ? "1" : "0"); root.classList.toggle("sc-hover-lib", hoverLib); it.setState(hoverLib); }),
+    );
+    menuItems.forEach((it) => it.register());
   } catch {}
 
   // ---------- Arranque ----------
@@ -487,22 +497,45 @@
     if (g && l && z) Object.assign(tex, { glitter: g, leopard: l, zebra: z });
     const files = [...new Set(LIST.map((i) => i[0]))];
     await Promise.all(files.map(async (f) => { const img = await load(f); if (img) loaded.set(f, img); }));
+    if (!alive) return;
     ready = true; rebuildAll(); ensureHero();
   })();
   let resizeTimer = 0;
-  addEventListener("resize", () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(() => { if (ready) { paintBase(); buildBack(); } }, 300); });
+  addEventListener("resize", () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(() => { if (alive && ready) { paintBase(); buildBack(); } }, 300); });
   // si se cambia de esquema de colores en Marketplace, se repinta todo con los colores nuevos
-  setInterval(() => { const s = readColors(); if (s !== colorSig) { colorSig = s; if (ready) rebuildAll(); } }, 3000);
+  every(() => { const s = readColors(); if (s !== colorSig) { colorSig = s; if (ready) rebuildAll(); } }, 3000);
   // Lo bajado en la página (hasta 600px) para que el oscurecido del panel suba con la lista. Pasado eso no cambia
   // nada, así que no se repinta al seguir bajando
   let scrollY = -1;
-  const setScroll = (y) => { y = Math.min(600, Math.max(0, Math.round(y))); if (y === scrollY) return; scrollY = y; document.getElementById("main-view")?.style.setProperty("--sc-scroll", y + "px"); };
+  const setScroll = (y) => { if (!alive) return; y = Math.min(600, Math.max(0, Math.round(y))); if (y === scrollY) return; scrollY = y; document.getElementById("main-view")?.style.setProperty("--sc-scroll", y + "px"); };
   document.addEventListener("scroll", (e) => {
     const t = e.target; if (t instanceof Element && t.closest("#main-view")) setScroll(t.scrollTop);
   }, { capture: true, passive: true });
   Spicetify.Platform?.History?.listen?.(() => setTimeout(() => {
     const s = document.querySelector("#main-view .main-view-container__scroll-node-child")?.parentElement; setScroll(s ? s.scrollTop : 0);
   }, 300));
-  window.__scene = { tick, rebuild: rebuildAll, stickers: () => stickers.length, loaded: () => loaded.size, assets: ASSETS };
+  window.__scene = { tick, rebuild: rebuildAll, stickers: () => stickers.length, loaded: () => loaded.size, assets: ASSETS, teardown };
+
+  // ---------- Limpieza al quitar el tema ----------
+  // Marketplace quita el user.css pero no puede parar este código: si el fondo deja de tener su estilo (que lo fija a
+  // la ventana) es que se quitó el tema, y se borra todo lo que el tema añadió para no dejar el fondo suelto en la página
+  function teardown() {
+    if (!alive) return;
+    alive = false;
+    timers.forEach(clearInterval); observers.forEach((o) => o.disconnect());
+    clearTimeout(tintTimer); clearTimeout(libTimer); clearTimeout(resizeTimer); clearTimeout(tooltipTimer);
+    menuItems.forEach((it) => { try { it.deregister(); } catch {} });
+    document.querySelectorAll(".sc-base, .sc-stickers, .sc-hero, .sc-banner, .sc-lib-edge, #sc-spicy-tint").forEach((el) => el.remove());
+    document.querySelectorAll("[data-ce-page]").forEach((el) => el.removeAttribute("data-ce-page"));
+    [...root.classList].filter((c) => c.startsWith("sc-")).forEach((c) => root.classList.remove(c));
+    document.getElementById("main-view")?.style.removeProperty("--sc-scroll");
+    delete window.__scene;
+  }
+  let styled = false, unstyled = 0;
+  const guard = setInterval(() => {
+    if (!alive) { clearInterval(guard); return; }
+    if (getComputedStyle(base).position === "fixed") { styled = true; unstyled = 0; }
+    else if (styled && ++unstyled >= 3) { clearInterval(guard); teardown(); }
+  }, 1000);
   })();
 })();
