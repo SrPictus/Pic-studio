@@ -751,3 +751,44 @@ html.sc-spicy #main-view {
 #SpicyLyricsPage .NowBar .Header .Metadata .Artists {
   color: var(--sc-b) !important;
 }
+
+/* ---------- Barra de abajo con muchos botones de extensiones ----------
+   Sin esto, Spotify deja que se metan debajo de los controles de reproducción. Por niveles, tocando lo mínimo:
+   1) si no caben en una fila, pasan a dos dentro de la misma barra (los controles siguen centrados);
+   2) si ni en dos caben, la parte derecha toma sitio de la izquierda (lo marca theme.js con .sc-bar-tight);
+   3) si aun así no caben, los botones se hacen un poco más compactos (.sc-bar-tighter) */
+.main-nowPlayingBar-right {
+  min-width: 0 !important;
+}
+
+.main-nowPlayingBar-extraControls {
+  flex: 0 1 auto !important;
+  flex-wrap: wrap !important;
+  justify-content: flex-end !important;
+  align-content: center;
+  min-width: 0 !important;
+}
+
+.main-nowPlayingBar-extraControls > * {
+  flex-shrink: 0;
+}
+
+html.sc-bar-tight .main-nowPlayingBar-left {
+  flex: 0 1 auto !important;
+  width: auto !important;
+  min-width: 170px !important;
+  max-width: 30%;
+}
+
+html.sc-bar-tight .main-nowPlayingBar-right {
+  flex: 1 1 0 !important;
+  width: auto !important;
+}
+
+html.sc-bar-tighter .main-nowPlayingBar-extraControls button {
+  min-width: 26px !important;
+  width: 26px !important;
+  height: 26px !important;
+  min-height: 26px !important;
+  padding: 0 !important;
+}
