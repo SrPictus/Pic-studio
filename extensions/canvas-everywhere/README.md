@@ -19,11 +19,54 @@ With the Vitral theme:
 - **Home:** a band at the top of the page, only while a Canvas is playing
 - **Album or playlist the song belongs to:** on the right of the page header
 
-The song's name and artist appear over the video, in your theme's own title font. It works with any theme, and with [Vitral](https://github.com/SrPictus/Pic-studio/tree/main/themes/vitral) and [Starry Night](https://github.com/SrPictus/Pic-studio/tree/main/themes/starry-night) it takes the place of the theme's own cover. Neither theme needs this extension.
+The song's name and artist appear over the video, in your theme's own title font. It works with any theme, and with [Vitral](https://github.com/SrPictus/Pic-studio/tree/main/themes/vitral), [Starry Night](https://github.com/SrPictus/Pic-studio/tree/main/themes/starry-night), [Vice Sunset](https://github.com/SrPictus/Pic-studio/tree/main/themes/vice-sunset) and [Scene](https://github.com/SrPictus/Pic-studio/tree/main/themes/scene) it takes the place of the theme's own cover. None of these themes needs this extension.
 
 It never gets in a theme's way: if your theme builds its own home or playlist header, Canvas Everywhere doesn't add anything on top of it and the Canvas stays in the right panel as usual.
 
-**For theme authors:** add the attribute `data-ce-home` to an element of your home page, or `data-ce-page` to one in album and playlist headers, and the Canvas will fill it exactly (no fades, no text). While it plays, that element gets the class `ce-playing` so you can hide what was under it.
+## For theme authors
+
+Your theme can reserve a spot for the Canvas, so it becomes part of your design instead of being left out. Mark an element with one of these attributes:
+
+| Attribute | Where | Example |
+|---|---|---|
+| `data-ce-home` | An element on your home page | the cover in your home greeting |
+| `data-ce-page` | An element in album and playlist headers | the big cover of the header |
+
+On the home page it shows whenever a Canvas is playing; in headers, only on the album or playlist the song is playing from. The Canvas fills the element exactly: same size, same rounded corners (it inherits `border-radius`), no fades and no text over it. Spotify's own header is left alone.
+
+While the video plays, the element gets the class `ce-playing`, so you can hide what was under it. When it stops, or the song has no Canvas, the class goes away and your design is back as it was.
+
+Without the extension, the attributes do nothing, so your theme looks the same for everyone.
+
+A minimal example, in your `theme.js`:
+
+```js
+// a cover you built for the home page
+const cover = document.createElement("div");
+cover.className = "my-home-cover";
+cover.setAttribute("data-ce-home", "");
+cover.innerHTML = '<img alt="">';
+homePage.prepend(cover);
+
+// the cover of album and playlist headers
+document.querySelector(".main-entityHeader-imageContainer")?.setAttribute("data-ce-page", "");
+```
+
+and in your `user.css`:
+
+```css
+/* the element needs a size and position: relative (or absolute) */
+.my-home-cover { position: relative; width: 320px; aspect-ratio: 1; border-radius: 12px; overflow: hidden; }
+
+/* hide your own cover while the Canvas plays on top */
+.my-home-cover.ce-playing > img { opacity: 0; }
+```
+
+Notes:
+
+- Use one `data-ce-home` and one `data-ce-page` at a time. If there are several, the first one found inside the main view is used.
+- Spotify redraws pages often. If your element can disappear and come back, set the attribute again when you rebuild it (a `MutationObserver` works well).
+- Your theme stays in charge of its own space: if you'd rather keep your cover, don't add the attribute, and the Canvas stays in the right panel.
 
 ## Requirements
 
