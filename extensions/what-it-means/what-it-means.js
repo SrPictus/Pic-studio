@@ -48,7 +48,6 @@
   letter-spacing: 0; text-transform: none; cursor: pointer; transition: transform 0.15s, box-shadow 0.15s;
   animation: el-pop 0.45s cubic-bezier(0.3, 1.5, 0.5, 1), el-glow 2.2s ease-in-out 0.5s 3; }
 .el-chip:hover { transform: scale(1.05); box-shadow: 0 8px 30px rgba(var(--el-acc), 0.7); }
-.el-chip svg { width: 18px; height: 18px; flex: none; }
 .el-chip span { padding: 4px 10px; border-radius: 999px; background: rgba(255, 255, 255, 0.35); font-size: 13px; font-weight: 700; }
 @keyframes el-pop { from { opacity: 0; transform: scale(0.7); } }
 @keyframes el-glow { 50% { box-shadow: 0 6px 34px 6px rgba(var(--el-acc), 0.75); } }
@@ -65,7 +64,6 @@
 .el-panel [hidden] { display: none !important; }
 .el-head { display: flex; align-items: center; gap: 8px; padding: 14px 12px 8px 18px; }
 .el-head b { flex: 1; font-size: 15px; font-weight: 800; }
-.el-head b svg { width: 15px; height: 15px; margin: 0 7px -2px 0; color: rgb(var(--el-acc)); }
 .el-lang { padding: 4px 8px; border: 0; border-radius: 999px; background: rgba(var(--spice-rgb-text, 255, 255, 255), 0.1); color: var(--spice-text, #fff); font: inherit; font-size: 12px; cursor: pointer; }
 .el-lang option { background: var(--spice-main-elevated, #242424); color: var(--spice-text, #fff); }
 .el-x { all: unset; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; cursor: pointer; font-size: 18px; line-height: 1; color: var(--spice-subtext, #b3b3b3); }
@@ -320,7 +318,7 @@
     let c = document.querySelector(".el-chip");
     if (!d || d.error || !d.found) { c?.remove(); return; }
     const n = notesOf(d).length;
-    const label = `${QUOTE}What It Means<span>${n ? T.notes(n) : T.about}</span>`;
+    const label = `What It Means<span>${n ? T.notes(n) : T.about}</span>`;
     const placed = h.spicy ? c?.parentElement === h.el : c?.nextElementSibling === h.block;
     if (!c || !placed) {
       c?.remove();
@@ -335,7 +333,6 @@
   const safe = (fn) => { try { fn(); } catch (e) { console.warn("[What It Means]", e); try { panel?.remove(); panel = null; } catch {} } };
 
   // ---------- Panel ----------
-  const QUOTE = `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10 6.5C6.5 7.6 4 10.6 4 14.6V18h6v-6H7.2c.4-2.1 1.7-3.6 3.6-4.3zM20 6.5c-3.5 1.1-6 4.1-6 8.1V18h6v-6h-2.8c.4-2.1 1.7-3.6 3.6-4.3z"/></svg>`;
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
   let originals = {}, trs = {}, showOriginal = false;
   function render(h, key) {
@@ -361,7 +358,7 @@
     }
     panel = document.createElement("aside");
     panel.className = "el-panel"; panel.dataset.key = key;
-    panel.innerHTML = `<div class="el-head"><b>${QUOTE}What It Means</b>
+    panel.innerHTML = `<div class="el-head"><b>What It Means</b>
         <select class="el-lang" title="${T.langLabel}">${Object.entries(LANGS).map(([k, v]) => `<option value="${k}"${k === lang ? " selected" : ""}>${v}</option>`).join("")}</select>
         <button class="el-x" type="button" title="${T.close}">×</button></div>
       <div class="el-scroll">${body}</div>
