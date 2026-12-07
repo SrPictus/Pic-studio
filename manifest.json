@@ -44,6 +44,15 @@
     "tags": ["blue", "pink", "purple", "red", "cyan", "lime", "black", "white", "glass", "animated"]
   },
   {
+    "name": "What It Means",
+    "description": "What the lyrics mean: lines with a Genius explanation are marked in the lyrics, and clicking one opens a panel beside them with its meaning, what the song is about and its credits. Translated to your language, with the lines too. Works with Spotify's lyrics and with Spicy Lyrics.",
+    "preview": "extensions/what-it-means/preview.png",
+    "main": "extensions/what-it-means/what-it-means.js",
+    "readme": "extensions/what-it-means/README.md",
+    "authors": [{ "name": "SrPictus", "url": "https://github.com/SrPictus" }],
+    "tags": ["lyrics", "meaning", "genius", "annotations", "translation", "spicy lyrics"]
+  },
+  {
     "name": "Mix Lyrics",
     "description": "Keeps both songs' synced lyrics on screen, side by side, during Spotify's mixed playlist transitions. Requires Spicy Lyrics.",
     "preview": "extensions/mix-lyrics/preview.png",
