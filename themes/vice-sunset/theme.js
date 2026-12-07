@@ -1,7 +1,20 @@
 // Vice Sunset: Spotify al atardecer en una costa de neón. El cielo, el sol, la ciudad, el mar y las palmeras se
 // dibujan detrás de todo y se mueven con la música. Todo original, hecho con código
 (function viceSunset() {
-  if (!window.Spicetify?.Player?.addEventListener || !document.body) { setTimeout(viceSunset, 300); return; }
+  if (!window.Spicetify?.Player?.addEventListener || !document.body) { window.setTimeout(viceSunset, 300); return; }
+
+  // ---------- Al quitar el tema ----------
+  // Marketplace quita el user.css pero no puede parar este código, que sigue vivo hasta reiniciar Spotify. Todo lo que
+  // se repite o escucha pasa por estas versiones, que se callan cuando se quita el tema (ver "Limpieza" al final)
+  let alive = true;
+  const stops = [];
+  const setInterval = (fn, ms) => { const id = window.setInterval(() => { if (alive) fn(); }, ms); stops.push(() => clearInterval(id)); return id; };
+  const setTimeout = (fn, ms, ...args) => window.setTimeout(() => { if (alive) fn(...args); }, ms);
+  const requestAnimationFrame = (fn) => (alive ? window.requestAnimationFrame(fn) : 0);
+  const MutationObserver = class extends window.MutationObserver { constructor(cb) { super((...a) => { if (alive) cb(...a); }); stops.push(() => this.disconnect()); } };
+  const ResizeObserver = class extends window.ResizeObserver { constructor(cb) { super((...a) => { if (alive) cb(...a); }); stops.push(() => this.disconnect()); } };
+  const on = (target, type, fn, opts) => target.addEventListener(type, (...a) => { if (alive) return fn(...a); }, opts);
+  const menuItem = (...a) => { const it = new Spicetify.Menu.Item(...a); stops.push(() => it.deregister()); return it; };
   const P = Spicetify.Player;
   const root = document.documentElement;
   const read = (k, d) => { try { return localStorage.getItem(k) ?? d; } catch { return d; } };
@@ -123,7 +136,7 @@
     sky.width = W; sky.height = H; HZ = Math.round(H * 0.36);
     paintStatic(); paintCity(); if (typeof paintPalms === "function" && PALMS_READY) paintPalms();
   }
-  addEventListener("resize", resize);
+  on(window, "resize", resize);
 
   // Palmeras como en una ilustración: tronco curvo con anillos, una copa de muchas hojas que cuelgan, cada una con
   // sus hojitas, unos cocos, y el borde que mira al sol encendido en naranja. Cada palmera se pinta una sola vez
@@ -346,7 +359,7 @@
   // Cada globito recalcula media ventana al montarse: solo sale si el ratón se queda quieto medio segundo
   const PLAYER_BUTTON = '[data-testid="now-playing-bar"] button';
   let tooltipTimer = 0, replayingTooltip = false;
-  window.addEventListener("mouseout", (event) => {
+  on(window, "mouseout", (event) => {
     if (replayingTooltip) return;
     const entering = event.relatedTarget?.closest?.(PLAYER_BUTTON);
     const leaving = event.target?.closest?.(PLAYER_BUTTON);
@@ -439,7 +452,7 @@
     const box = document.querySelector('#main-view .main-entityHeader-imageContainer[data-ce-page]');
     root.classList.toggle("vs-ce-cover", !!box && box.classList.contains("ce-playing"));
   }, 700);
-  P.addEventListener("songchange", () => { if (hero?.isConnected) renderHero(); });
+  on(P, "songchange", () => { if (hero?.isConnected) renderHero(); });
 
   // ---------- Playlists y álbumes: portada grande con su versión difuminada detrás ----------
   // El difuminado se pinta una sola vez en un lienzo (un filtro en vivo haría ir la app a tirones)
@@ -513,16 +526,37 @@
     libTimer = 0; root.classList.remove("vs-lib-open");
     const a = document.activeElement; if (a && a.closest?.("#Desktop_LeftSidebar_Id")) a.blur();
   }, 350); };
-  libEdge.addEventListener("mouseenter", libOpen);
-  document.addEventListener("mouseover", (e) => {
+  on(libEdge, "mouseenter", libOpen);
+  on(document, "mouseover", (e) => {
     if (!root.classList.contains("vs-lib-open")) return;
     if (e.target.closest?.("#Desktop_LeftSidebar_Id, .vs-lib-edge, [data-tippy-root], #context-menu")) libCancel();
     else libClose();
   }, { passive: true });
-  root.addEventListener("mouseleave", libClose);
+  on(root, "mouseleave", libClose);
 
   try {
-    new Spicetify.Menu.Item("Vice Sunset: biblioteca escondida (sale al pasar el ratón)", hoverLib, (it) => { hoverLib = !hoverLib; write("vicesunset:hoverlib", hoverLib ? "1" : "0"); root.classList.toggle("vs-hover-lib", hoverLib); it.setState(hoverLib); }).register();
+    menuItem("Vice Sunset: biblioteca escondida (sale al pasar el ratón)", hoverLib, (it) => { hoverLib = !hoverLib; write("vicesunset:hoverlib", hoverLib ? "1" : "0"); root.classList.toggle("vs-hover-lib", hoverLib); it.setState(hoverLib); }).register();
   } catch {}
   window.__viceSunset = { tintSpicy, render: () => render(performance.now()), scale: (s) => { SCALE = s; resize(); paintPalms(); } };
+
+  // ---------- Limpieza ----------
+  // Si la capa del fondo deja de tener su estilo (que la fija a la ventana) es que se quitó el tema: se para todo y se
+  // borra lo que el tema añadió, para no dejar el fondo suelto en la página
+  function teardown() {
+    if (!alive) return;
+    alive = false;
+    stops.forEach((stop) => { try { stop(); } catch {} });
+    document.querySelectorAll(".vs-sky, .vs-palms, .vs-hero, .vs-banner, .vs-lib-edge, #vs-spicy-tint").forEach((el) => el.remove());
+    document.querySelectorAll("[data-ce-page]").forEach((el) => el.removeAttribute("data-ce-page"));
+    document.querySelectorAll('[class*="vs-"]').forEach((el) => [...el.classList].filter((c) => c.startsWith("vs-")).forEach((c) => el.classList.remove(c)));
+    const rootStyle = document.documentElement.style;
+    [...rootStyle].filter((p) => p.startsWith("--vs-")).forEach((p) => rootStyle.removeProperty(p));
+    delete window.__viceSunset;
+  }
+  let styled = false, unstyled = 0;
+  const guard = window.setInterval(() => {
+    if (!alive) { clearInterval(guard); return; }
+    if (getComputedStyle(sky).position === "fixed") { styled = true; unstyled = 0; }
+    else if (styled && ++unstyled >= 3) { clearInterval(guard); teardown(); }
+  }, 1000);
 })();

@@ -1,6 +1,19 @@
 // Vitral: la identidad de SrPictus sobre Spotify. Cada carátula se vuelve luz azul
 (function vitral() {
   const root = document.documentElement;
+
+  // ---------- Al quitar el tema ----------
+  // Marketplace quita el user.css pero no puede parar este código, que sigue vivo hasta reiniciar Spotify. Todo lo que
+  // se repite o escucha pasa por estas versiones, que se callan cuando se quita el tema (ver "Limpieza" al final)
+  let alive = true;
+  const stops = [];
+  const setInterval = (fn, ms) => { const id = window.setInterval(() => { if (alive) fn(); }, ms); stops.push(() => clearInterval(id)); return id; };
+  const setTimeout = (fn, ms, ...args) => window.setTimeout(() => { if (alive) fn(...args); }, ms);
+  const requestAnimationFrame = (fn) => (alive ? window.requestAnimationFrame(fn) : 0);
+  const MutationObserver = class extends window.MutationObserver { constructor(cb) { super((...a) => { if (alive) cb(...a); }); stops.push(() => this.disconnect()); } };
+  const ResizeObserver = class extends window.ResizeObserver { constructor(cb) { super((...a) => { if (alive) cb(...a); }); stops.push(() => this.disconnect()); } };
+  const on = (target, type, fn, opts) => target.addEventListener(type, (...a) => { if (alive) return fn(...a); }, opts);
+  const menuItem = (...a) => { const it = new Spicetify.Menu.Item(...a); stops.push(() => it.deregister()); return it; };
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   // Las fuentes no bloquean el arranque: entran cuando ya se pintó la interfaz
@@ -23,8 +36,8 @@
 
   // Con Spotify en segundo plano la aurora descansa: nadie la mira y libera la tarjeta gráfica
   const syncFocus = () => root.classList.toggle("vt-away", !document.hasFocus());
-  window.addEventListener("focus", syncFocus);
-  window.addEventListener("blur", syncFocus);
+  on(window, "focus", syncFocus);
+  on(window, "blur", syncFocus);
   syncFocus();
 
   // Cada globito de ayuda del reproductor recalcula media ventana al montarse: pasar el ratón por
@@ -32,7 +45,7 @@
   // React detecta "entrar" con el mouseout del elemento anterior: se retiene ese y se repite luego
   const PLAYER_BUTTON = '[data-testid="now-playing-bar"] button';
   let tooltipTimer = 0, replayingTooltip = false;
-  window.addEventListener("mouseout", (event) => {
+  on(window, "mouseout", (event) => {
     if (replayingTooltip) return;
     const entering = event.relatedTarget?.closest?.(PLAYER_BUTTON);
     const leaving = event.target?.closest?.(PLAYER_BUTTON);
@@ -51,7 +64,7 @@
   // El ratón solo anota dónde está; los ojos lo persiguen cuadro a cuadro (ver face.follow)
   let pointerX = 0, pointerY = 0;
   if (!calm) {
-    window.addEventListener("pointermove", (event) => {
+    on(window, "pointermove", (event) => {
       pointerX = event.clientX;
       pointerY = event.clientY;
       if (root.classList.contains("vt-playing")) face.follow();
@@ -393,7 +406,7 @@
     }
   }
 
-  window.addEventListener("resize", placeHomeSearch, { passive: true });
+  on(window, "resize", placeHomeSearch, { passive: true });
 
   function clearHero() {
     root.classList.remove("vt-has-hero");
@@ -531,7 +544,7 @@
   }
 
   let scrollPending = false;
-  document.addEventListener("scroll", (event) => {
+  on(document, "scroll", (event) => {
     if (scrollPending || !event.target?.matches?.("#main-view [data-overlayscrollbars-viewport]")) return;
     scrollPending = true;
     setTimeout(() => {
@@ -561,8 +574,8 @@
       root.classList.add("vt-has-face");
       setTimeout(face.startBlinking, 600);
     }
-    Spicetify.Player.addEventListener("onplaypause", syncPlaying);
-    Spicetify.Player.addEventListener("songchange", () => {
+    on(Spicetify.Player, "onplaypause", syncPlaying);
+    on(Spicetify.Player, "songchange", () => {
       syncPlaying();
       if (homeHero.isConnected) paintHomeCover();
       animate(".main-nowPlayingBar-left", [
@@ -613,7 +626,7 @@
     }, 2000);
 
     // Cambio de página: entra rápido y nunca retrasa la carga
-    Spicetify.Platform.History.listen(() => {
+    Spicetify.Platform.History.listen(() => { if (!alive) return;
       syncRoute();
       animate(".main-view-container__scroll-node", [
         { opacity: 0.35, transform: "translateY(6px)" },
@@ -666,4 +679,26 @@
     syncPlaying();
     syncHero();
   })();
+
+  // ---------- Limpieza ----------
+  // Si la capa del fondo deja de tener su estilo (que la fija a la ventana) es que se quitó el tema: se para todo y se
+  // borra lo que el tema añadió, para no dejar el fondo suelto en la página
+  function teardown() {
+    if (!alive) return;
+    alive = false;
+    stops.forEach((stop) => { try { stop(); } catch {} });
+    [fonts, backdrop, hero, homeHero].forEach((el) => el.remove());
+    document.querySelectorAll(".vt-face").forEach((el) => el.remove());
+    document.querySelectorAll("[data-ce-page]").forEach((el) => el.removeAttribute("data-ce-page"));
+    document.querySelectorAll('[class*="vt-"]').forEach((el) => [...el.classList].filter((c) => c.startsWith("vt-")).forEach((c) => el.classList.remove(c)));
+    const rootStyle = document.documentElement.style;
+    [...rootStyle].filter((p) => p.startsWith("--vt-")).forEach((p) => rootStyle.removeProperty(p));
+    delete window.__vitral;
+  }
+  let styled = false, unstyled = 0;
+  const guard = window.setInterval(() => {
+    if (!alive) { clearInterval(guard); return; }
+    if (getComputedStyle(backdrop).position === "fixed") { styled = true; unstyled = 0; }
+    else if (styled && ++unstyled >= 3) { clearInterval(guard); teardown(); }
+  }, 1000);
 })();
