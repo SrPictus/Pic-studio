@@ -18,6 +18,13 @@ Spotify inside Van Gogh's *The Starry Night*. The real painting sits behind the 
 
 You can turn the fireflies, the paint trail, the hidden library and the cover style on or off from the profile menu (the items that start with "Starry Night").
 
+## Plays well with your extensions
+
+- **Room for every button.** With lots of extensions, their buttons in the player bar move to a second row instead of piling up over the playback controls, and make room for each other when the window is small.
+- **Steps aside when an extension takes over.** If an extension replaces the progress bar (like Waveform Playback Bar), Starry Night leaves that bar to it so it looks the way the extension intended. Remove the extension and the theme's bar comes back.
+- **[Canvas Everywhere](https://github.com/SrPictus/Pic-studio/tree/main/extensions/canvas-everywhere):** the song's Canvas video plays in place of the theme's big cover.
+- **Clean uninstall.** Remove Starry Night from the Marketplace and Spotify goes back to normal right away, no restart needed.
+
 ## Install
 
 Search for **Starry Night** in the Spicetify Marketplace and install it.
