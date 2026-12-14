@@ -1,0 +1,948 @@
+/* Frutiger Aero: Spotify como un escritorio viejo lleno de ventanas, flotando sobre una piscina de verdad. Detrás de todo,
+   el agua (foto real) con peces dorados y un patito de goma (fotos reales recortadas, los pone theme.js). Cada zona es
+   una ventana clásica con su barra de título; el reproductor es la barra de tareas, con botón de inicio, la canción
+   como ventana abierta, una esfera de cristal para reproducir y la bandeja con el reloj.
+   Reglas de la casa (ver ERRORES-DE-DISEÑO.md): sin :has(), sin selectores [style*=]/[class*=], sin filtros en vivo,
+   sin backdrop-filter */
+
+:root {
+  --w-face: #c0c0c0;
+  --w-hi: #ffffff;
+  --w-lt: #dfdfdf;
+  --w-sh: #808080;
+  --w-dk: #0a0a0a;
+  --w-t1: var(--spice-w98-title, #000080);
+  --w-t2: var(--spice-w98-title2, #1084d0);
+  --w-t1-rgb: var(--spice-rgb-w98-title, 0, 0, 128);
+  --w-font: Tahoma, "Microsoft Sans Serif", "MS Sans Serif", Verdana, "Segoe UI", sans-serif;
+  /* relieves: ventana, botón, botón hundido, campo de texto y bandeja */
+  --w-window: inset -1px -1px var(--w-dk), inset 1px 1px var(--w-lt), inset -2px -2px var(--w-sh), inset 2px 2px var(--w-hi);
+  --w-raised: inset -1px -1px var(--w-dk), inset 1px 1px var(--w-hi), inset -2px -2px var(--w-sh), inset 2px 2px var(--w-lt);
+  --w-pressed: inset -1px -1px var(--w-hi), inset 1px 1px var(--w-dk), inset -2px -2px var(--w-lt), inset 2px 2px var(--w-sh);
+  --w-field: inset -1px -1px var(--w-hi), inset 1px 1px var(--w-sh), inset -2px -2px var(--w-lt), inset 2px 2px var(--w-dk);
+  --w-status: inset -1px -1px var(--w-hi), inset 1px 1px var(--w-sh);
+  /* los tres botones de la barra de título (decorativos) */
+  --w-caps: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='52' height='14'%3E%3Cg shape-rendering='crispEdges'%3E%3Cg id='b'%3E%3Crect width='16' height='14' fill='%230a0a0a'/%3E%3Crect width='15' height='13' fill='%23fff'/%3E%3Crect x='1' y='1' width='14' height='12' fill='%23808080'/%3E%3Crect x='1' y='1' width='13' height='11' fill='%23c0c0c0'/%3E%3C/g%3E%3Cuse href='%23b' x='16'/%3E%3Cuse href='%23b' x='36'/%3E%3Crect x='4' y='9' width='6' height='2' fill='%23000'/%3E%3Cpath d='M19 2h9v8h-9z M20 4h7v5h-7z' fill-rule='evenodd' fill='%23000'/%3E%3C/g%3E%3Cpath d='M40 3l7 7M47 3l-7 7' stroke='%23000' stroke-width='1.7'/%3E%3C/svg%3E");
+  /* la barra de menús de la ventana principal (decorativa) */
+  --w-menu: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='18'%3E%3Cg font-family='Tahoma,Verdana,sans-serif' font-size='11' fill='%23000'%3E%3Ctext x='6' y='13'%3E%3Ctspan text-decoration='underline'%3EF%3C/tspan%3Eile%3C/text%3E%3Ctext x='38' y='13'%3E%3Ctspan text-decoration='underline'%3EE%3C/tspan%3Edit%3C/text%3E%3Ctext x='70' y='13'%3E%3Ctspan text-decoration='underline'%3EV%3C/tspan%3Eiew%3C/text%3E%3Ctext x='104' y='13'%3E%3Ctspan text-decoration='underline'%3EH%3C/tspan%3Eelp%3C/text%3E%3C/g%3E%3C/svg%3E");
+  --w-ico-lib: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' shape-rendering='crispEdges'%3E%3Crect x='1' y='2' width='4' height='12' fill='%23ffd34d' stroke='%23000'/%3E%3Crect x='6' y='3' width='4' height='11' fill='%2366c2ff' stroke='%23000'/%3E%3Cpath d='M11 4l3-1 2 11-3 1z' fill='%23ff7a5c' stroke='%23000'/%3E%3C/svg%3E");
+  --w-ico-main: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3E%3Cpath d='M6 12V3l8-2v9' stroke='%23fff' stroke-width='1.6' fill='none'/%3E%3Ccircle cx='4.3' cy='12' r='2.4' fill='%23ffd34d' stroke='%23000' stroke-width='.8'/%3E%3Ccircle cx='12.3' cy='10' r='2.4' fill='%23ffd34d' stroke='%23000' stroke-width='.8'/%3E%3C/svg%3E");
+  --w-ico-side: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' shape-rendering='crispEdges'%3E%3Cpath d='M2 6h3l4-3v10l-4-3H2z' fill='%23ffd34d' stroke='%23000'/%3E%3Cpath d='M11 5c1.6 1.6 1.6 4.4 0 6M13 3c2.6 2.8 2.6 7.2 0 10' stroke='%23fff' fill='none'/%3E%3C/svg%3E");
+  --encore-title-font-stack: var(--w-font) !important;
+  --encore-body-font-stack: var(--w-font) !important;
+  --encore-variable-font-stack: var(--w-font) !important;
+}
+
+html {
+  font-synthesis: none;
+}
+
+body,
+button,
+input,
+textarea,
+select {
+  font-family: var(--w-font) !important;
+  letter-spacing: 0 !important;
+}
+
+/* ---------- El escritorio: agua de piscina de verdad, con peces y un patito (theme.js) ---------- */
+html,
+body {
+  background: var(--spice-w98-sea, #1e73c8) !important;
+}
+
+.w98-desk {
+  position: fixed;
+  inset: -60px;
+  z-index: 0;
+  pointer-events: none;
+  background: center / cover no-repeat;
+  will-change: transform;
+}
+
+.w98-swimmers {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.w98-swimmer {
+  position: absolute;
+  left: 0;
+  top: 0;
+  will-change: transform;
+  pointer-events: none;
+  filter: drop-shadow(0 16px 12px rgba(0, 40, 70, 0.35));
+}
+
+/* el patito flota: su parte de abajo se funde con el agua */
+.w98-swimmer.duck {
+  -webkit-mask: linear-gradient(180deg, #000 80%, transparent 97%);
+  mask: linear-gradient(180deg, #000 80%, transparent 97%);
+}
+
+.Root {
+  position: relative;
+  z-index: 1;
+}
+
+.Root__top-container,
+.Root__top-container .encore-dark-theme,
+.Root__top-container .encore-base-set,
+.Root__top-container .encore-app-frame-set {
+  --background-base: transparent !important;
+}
+
+.Root__top-container,
+:is(.XvuTwlgQRqJ5NnVLN9ZH, .Root__now-playing-bar) {
+  background: transparent !important;
+}
+
+#main-view,
+#main-view * {
+  --background-base: transparent !important;
+}
+
+#main-view :is(.main-topBar-background, .main-entityHeader-backgroundColor, .playlist-playlist-actionBarBackground-background, .main-actionBarBackground-background) {
+  background: none !important;
+}
+
+#main-view .main-topBar-background,
+#main-view :is(.main-entityHeader-backgroundColor, .main-entityHeader-overlay, .main-actionBarBackground-background),
+#main-view .main-home-homeHeader {
+  display: none !important;
+}
+
+/* ---------- Las ventanas ---------- */
+/* Marco gris en relieve, barra de título con degradado (::before) y el interior hundido (::after). El interior de la
+   ventana principal es transparente: dentro se ve la piscina, como en un fondo de escritorio */
+:is(#Desktop_LeftSidebar_Id, #main-view, .Root__right-sidebar) {
+  position: relative;
+  border-radius: 0 !important;
+  overflow: hidden;
+  padding: 27px 5px 5px !important;
+  background: transparent !important;
+  box-shadow: var(--w-window), inset 0 0 0 5px var(--w-face) !important;
+}
+
+#main-view {
+  padding-top: 45px !important;
+}
+
+:is(#Desktop_LeftSidebar_Id, #main-view, .Root__right-sidebar)::before {
+  content: attr(data-w98-title);
+  position: absolute;
+  z-index: 30;
+  top: 3px;
+  left: 3px;
+  right: 3px;
+  height: 20px;
+  padding: 0 64px 0 24px;
+  font: bold 12px/20px var(--w-font);
+  color: #fff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  pointer-events: none;
+  background:
+    var(--w-caps) right 2px top 3px / 52px 14px no-repeat,
+    var(--w-ico-main) 4px 2px / 16px 16px no-repeat,
+    linear-gradient(90deg, var(--w-t1), var(--w-t2));
+}
+
+#Desktop_LeftSidebar_Id::before {
+  background:
+    var(--w-caps) right 2px top 3px / 52px 14px no-repeat,
+    var(--w-ico-lib) 4px 2px / 16px 16px no-repeat,
+    linear-gradient(90deg, var(--w-t1), var(--w-t2));
+}
+
+.Root__right-sidebar::before {
+  background:
+    var(--w-caps) right 2px top 3px / 52px 14px no-repeat,
+    var(--w-ico-side) 4px 2px / 16px 16px no-repeat,
+    linear-gradient(90deg, var(--w-t1), var(--w-t2));
+}
+
+/* la ventana principal lleva además la barra de menús debajo del título */
+#main-view::before {
+  height: 40px;
+  background:
+    var(--w-caps) right 2px top 3px / 52px 14px no-repeat,
+    var(--w-ico-main) 4px 2px / 16px 16px no-repeat,
+    var(--w-menu) 0 21px / 160px 18px no-repeat,
+    linear-gradient(90deg, var(--w-t1), var(--w-t2)) 0 0 / 100% 20px no-repeat,
+    var(--w-face);
+}
+
+:is(#Desktop_LeftSidebar_Id, #main-view, .Root__right-sidebar)::after {
+  content: "";
+  position: absolute;
+  z-index: 30;
+  inset: 25px 3px 3px;
+  box-shadow: var(--w-field);
+  pointer-events: none;
+}
+
+#main-view::after {
+  top: 43px;
+}
+
+/* (sin título hasta que theme.js lo pone) */
+:is(#Desktop_LeftSidebar_Id, #main-view, .Root__right-sidebar):not([data-w98-title])::before {
+  content: "";
+}
+
+/* la biblioteca es una lista blanca, como el explorador de archivos */
+#Desktop_LeftSidebar_Id nav > div,
+.YourLibraryX {
+  background: #fff !important;
+  border-radius: 0 !important;
+}
+
+#Desktop_LeftSidebar_Id .main-yourLibraryX-header {
+  background: var(--w-face) !important;
+  box-shadow: inset 0 -1px var(--w-sh), inset 0 -2px var(--w-hi);
+}
+
+#Desktop_LeftSidebar_Id .main-yourLibraryX-header h1,
+#Desktop_LeftSidebar_Id .main-yourLibraryX-header h1 * {
+  color: #000 !important;
+}
+
+#Desktop_LeftSidebar_Id .main-yourLibraryX-header button:not(h1 button) {
+  background: var(--w-face) !important;
+  color: #000 !important;
+  box-shadow: var(--w-raised) !important;
+}
+
+#Desktop_LeftSidebar_Id .main-yourLibraryX-header button:not(h1 button):active {
+  box-shadow: var(--w-pressed) !important;
+}
+
+/* el panel de la derecha es gris, con sus secciones como campos blancos */
+.Root__right-sidebar > *,
+.Root__right-sidebar aside {
+  background: var(--w-face) !important;
+  border-radius: 0 !important;
+}
+
+/* todo cuadrado, como entonces */
+#main-view *,
+#Desktop_LeftSidebar_Id *,
+.Root__right-sidebar *,
+#global-nav-bar *,
+[data-testid="now-playing-bar"] * {
+  border-radius: 0 !important;
+}
+
+/* ---------- La barra de arriba: una barra de herramientas ---------- */
+#global-nav-bar {
+  background: var(--w-face) !important;
+  box-shadow: var(--w-raised);
+}
+
+#global-nav-bar button:not([data-testid="user-widget-link"]) {
+  background: var(--w-face) !important;
+  color: #000 !important;
+  box-shadow: var(--w-raised) !important;
+}
+
+#global-nav-bar button:not([data-testid="user-widget-link"]):active {
+  box-shadow: var(--w-pressed) !important;
+}
+
+#global-nav-bar input {
+  background: #fff !important;
+  color: #000 !important;
+  box-shadow: var(--w-field) !important;
+  border: 0 !important;
+}
+
+#global-nav-bar input::placeholder {
+  color: #555 !important;
+}
+
+/* ---------- Colores del texto ----------
+   Spotify ya no toma el color de texto del esquema: sus variables (--text-base…) se fijan aquí. Fuera de la ventana
+   principal todo va sobre gris o blanco: texto negro. Dentro, el fondo es el agua: texto blanco con una sombra suave,
+   salvo dentro de lo gris o blanco (tarjetas, accesos, listas, barras de herramientas, botones), que vuelve a negro */
+.encore-dark-theme,
+.encore-dark-theme .encore-base-set,
+.encore-base-set {
+  --text-base: #000 !important;
+  --text-subdued: #3c3c3c !important;
+  --text-bright-accent: var(--w-t1) !important;
+  --essential-base: #000 !important;
+  --essential-subdued: #808080 !important;
+  --essential-bright-accent: var(--w-t1) !important;
+  --decorative-base: #000 !important;
+  --decorative-subdued: #808080 !important;
+  --background-highlight: #dfdfdf !important;
+  --background-press: #c8c8c8 !important;
+  --background-elevated-base: var(--w-face) !important;
+  --background-elevated-highlight: #d4d4d4 !important;
+  --background-tinted-base: rgba(0, 0, 0, 0.08) !important;
+  --background-tinted-highlight: rgba(0, 0, 0, 0.12) !important;
+}
+
+#main-view,
+#main-view .encore-base-set {
+  --text-base: #fff !important;
+  --text-subdued: rgba(255, 255, 255, 0.88) !important;
+  --essential-base: #fff !important;
+  --essential-subdued: rgba(255, 255, 255, 0.75) !important;
+}
+
+#main-view {
+  color: #fff;
+  text-shadow: 0 1px 2px rgba(0, 30, 70, 0.75), 0 0 10px rgba(0, 40, 90, 0.35);
+}
+
+#main-view :is([data-encore-id="card"], .view-homeShortcutsGrid-shortcut, [role="grid"], [data-testid="action-bar-row"], [data-encore-id="chip"], [data-encore-id="buttonSecondary"], [data-encore-id="buttonTertiary"], .lyrics-lyrics-background, [role="dialog"], [role="menu"]),
+#main-view :is([data-encore-id="card"], .view-homeShortcutsGrid-shortcut, [role="grid"], [data-testid="action-bar-row"], .lyrics-lyrics-background) .encore-base-set {
+  --text-base: #000 !important;
+  --text-subdued: #3c3c3c !important;
+  --essential-base: #000 !important;
+  --essential-subdued: #808080 !important;
+  color: #000;
+  text-shadow: none !important;
+}
+
+/* los enlaces de Spotify llevan un gris fijo: toman el color de su sitio */
+#main-view a,
+#Desktop_LeftSidebar_Id a,
+.Root__right-sidebar a,
+[data-testid="now-playing-bar"] a {
+  color: inherit !important;
+}
+
+/* panel derecho: con vídeo Canvas, lo que va encima del vídeo es blanco (theme.js pone html.w98-npv-canvas) */
+html.w98-npv-canvas .Root__right-sidebar :is(.main-nowPlayingView-nowPlayingWidget, .main-nowPlayingView-headerTextWrapper) {
+  --text-base: #fff !important;
+  --text-subdued: rgba(255, 255, 255, 0.88) !important;
+  --essential-base: #fff !important;
+  color: #fff !important;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.55);
+}
+
+/* ---------- Texto sobre el agua ---------- */
+/* Lo que va directo sobre la piscina (títulos y cabeceras) es blanco con una sombra suave del color del agua */
+#main-view h1,
+#main-view h2,
+#main-view [data-testid="adaptiveEntityTitle"] > *,
+#main-view .main-entityHeader-headerText,
+#main-view .main-entityHeader-headerText *,
+#main-view section > div:first-child a,
+#main-view .main-entityHeader-metaData *,
+#main-view [data-testid="entity-header"] .main-entityHeader-detailsText * {
+  color: #fff !important;
+  text-shadow: 0 1px 2px rgba(0, 30, 70, 0.75), 0 0 12px rgba(0, 40, 90, 0.45);
+}
+
+#main-view h1,
+#main-view [data-testid="adaptiveEntityTitle"] > * {
+  font-weight: bold !important;
+  letter-spacing: 0 !important;
+}
+
+/* ---------- Tarjetas, accesos y filas: botones grises en relieve ---------- */
+[data-encore-id="card"],
+.view-homeShortcutsGrid-shortcut {
+  background: var(--w-face) !important;
+  box-shadow: var(--w-raised) !important;
+  transition: none !important;
+}
+
+[data-encore-id="card"]:hover,
+.view-homeShortcutsGrid-shortcut:hover {
+  background: #cacaca !important;
+}
+
+[data-encore-id="card"]:active,
+.view-homeShortcutsGrid-shortcut:active {
+  box-shadow: var(--w-pressed) !important;
+}
+
+[data-encore-id="card"] :is(img, .main-cardImage-imageWrapper) {
+  box-shadow: inset 1px 1px var(--w-sh), inset -1px -1px var(--w-hi);
+}
+
+[data-encore-id="card"] [data-encore-id="cardTitle"],
+.view-homeShortcutsGrid-shortcut * {
+  color: #000 !important;
+  text-shadow: none !important;
+}
+
+/* listas de canciones: la vista de detalles del explorador, blanca y hundida */
+#main-view [role="grid"] {
+  background: #fff !important;
+  box-shadow: var(--w-field);
+  padding: 2px;
+}
+
+#main-view [role="grid"] * {
+  text-shadow: none !important;
+}
+
+/* la cabecera fija es más ancha que la tabla: solo su fila de botones lleva el gris */
+#main-view .main-trackList-trackListHeader {
+  background: transparent !important;
+}
+
+#main-view .main-trackList-trackListHeaderRow {
+  background: var(--w-face) !important;
+}
+
+#main-view .main-trackList-trackListHeaderRow > div {
+  box-shadow: var(--w-raised);
+  color: #000 !important;
+}
+
+#main-view [role="row"] [aria-selected="true"],
+#Desktop_LeftSidebar_Id [aria-selected="true"] {
+  background: var(--w-t1) !important;
+}
+
+#main-view [role="row"] [aria-selected="true"] *,
+#Desktop_LeftSidebar_Id [aria-selected="true"] * {
+  color: #fff !important;
+}
+
+#main-view [role="row"] > div:hover,
+#Desktop_LeftSidebar_Id [data-encore-id="listRow"]:hover {
+  background: #e4e4ff !important;
+}
+
+/* la canción o lista que suena, en el color de la barra de título en lugar del verde */
+.encore-internal-color-text-bright-accent,
+#Desktop_LeftSidebar_Id [data-encore-id="listRowTitle"].encore-internal-color-text-bright-accent {
+  color: var(--w-t1) !important;
+}
+
+/* encima del agua ese color no se lee: ahí va en blanco (dentro de listas y tarjetas sigue el color de la barra) */
+#main-view .encore-internal-color-text-bright-accent {
+  color: #fff !important;
+}
+
+#main-view :is([role="grid"], [data-encore-id="card"], .view-homeShortcutsGrid-shortcut) .encore-internal-color-text-bright-accent {
+  color: var(--w-t1) !important;
+}
+
+/* la barra de acciones de las listas (reproducir, aleatorio, descargar…): una barra de herramientas */
+#main-view [data-testid="action-bar-row"] {
+  background: var(--w-face);
+  box-shadow: var(--w-raised);
+  padding: 6px 10px !important;
+  margin: 0 0 10px;
+}
+
+#main-view [data-testid="action-bar-row"] button:not([data-testid="play-button"]) {
+  color: #000 !important;
+}
+
+/* ---------- Botones ---------- */
+[data-encore-id="buttonSecondary"],
+[data-encore-id="chip"] > span,
+#main-view [data-encore-id="buttonTertiary"] {
+  background: var(--w-face) !important;
+  color: #000 !important;
+  border: 0 !important;
+  box-shadow: var(--w-raised) !important;
+  text-shadow: none !important;
+}
+
+[data-encore-id="buttonSecondary"]:active,
+[data-encore-id="chip"][aria-checked="true"] > span {
+  box-shadow: var(--w-pressed) !important;
+  background: #d4d4d4 !important;
+}
+
+/* La esfera de cristal (el botón de inicio de 2007, sin su logo) para todos los botones de reproducir; el icono va
+   con los cuatro colores en diagonal (degradado #w98-vista que añade theme.js) */
+#main-view [data-encore-id="buttonPrimary"] > span,
+[data-testid="play-button"] > span,
+[data-testid="control-button-playpause"] {
+  position: relative;
+  border-radius: 50% !important;
+  background: radial-gradient(circle at 50% 118%, #4fdcff 0, #0b6f9c 36%, #062b46 72%) !important;
+  box-shadow: 0 0 0 1px #0d3550, 0 0 12px 2px rgba(80, 210, 255, 0.7), inset 0 -3px 8px rgba(120, 230, 255, 0.55) !important;
+  border: 0 !important;
+  overflow: hidden;
+}
+
+#main-view [data-encore-id="buttonPrimary"] > span::after,
+[data-testid="play-button"] > span::after,
+[data-testid="control-button-playpause"]::after {
+  content: "";
+  position: absolute;
+  left: 12%;
+  right: 12%;
+  top: 4%;
+  height: 46%;
+  border-radius: 50% 50% 45% 45% !important;
+  background: linear-gradient(rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.06));
+  pointer-events: none;
+}
+
+#main-view [data-encore-id="buttonPrimary"] svg,
+[data-testid="play-button"] svg,
+[data-testid="control-button-playpause"] svg {
+  position: relative;
+  z-index: 1;
+  fill: url(#w98-vista) !important;
+  color: #fff;
+  filter: drop-shadow(0 0 2px rgba(255, 255, 255, 0.55));
+}
+
+[data-testid="control-button-playpause"]:hover,
+#main-view [data-encore-id="buttonPrimary"]:hover > span,
+[data-testid="play-button"]:hover > span {
+  box-shadow: 0 0 0 1px #0d3550, 0 0 18px 5px rgba(110, 225, 255, 0.85), inset 0 -3px 10px rgba(150, 240, 255, 0.7) !important;
+}
+
+/* ---------- Menús, globitos y ventanas emergentes ---------- */
+#context-menu [role="menu"],
+[data-tippy-root] [role="menu"],
+.main-contextMenu-menu {
+  background: var(--w-face) !important;
+  border-radius: 0 !important;
+  box-shadow: var(--w-window), 2px 2px 0 rgba(0, 0, 0, 0.35) !important;
+  padding: 3px !important;
+}
+
+.main-contextMenu-menuItemButton {
+  border-radius: 0 !important;
+  color: #000 !important;
+}
+
+.main-contextMenu-menuItemButton:hover,
+.main-contextMenu-menuItemButton:focus,
+.main-contextMenu-menuItemButton[aria-expanded="true"] {
+  background: var(--w-t1) !important;
+  color: #fff !important;
+}
+
+.main-contextMenu-menuItemButton:hover *,
+.main-contextMenu-menuItemButton:focus *,
+.main-contextMenu-menuItemButton[aria-expanded="true"] * {
+  color: #fff !important;
+  fill: #fff !important;
+}
+
+.tippy-box,
+[data-tippy-root] .encore-text-body-small-bold {
+  border-radius: 0 !important;
+}
+
+.GenericModal,
+.GenericModal__overlay > div > div {
+  border-radius: 0 !important;
+}
+
+/* ---------- Barras de desplazamiento ---------- */
+.os-scrollbar .os-scrollbar-track {
+  background: repeating-conic-gradient(var(--w-face) 0 25%, #fff 0 50%) 0 0 / 2px 2px !important;
+  border-radius: 0 !important;
+}
+
+.os-scrollbar .os-scrollbar-handle {
+  background: var(--w-face) !important;
+  box-shadow: var(--w-raised) !important;
+  border-radius: 0 !important;
+}
+
+/* ---------- La barra de tareas (el reproductor) ---------- */
+[data-testid="now-playing-bar"] {
+  background: var(--w-face) !important;
+  border-radius: 0 !important;
+  box-shadow: inset 0 1px var(--w-lt), inset 0 2px var(--w-hi) !important;
+  padding-top: 4px;
+}
+
+/* el botón de inicio (lo pone theme.js) */
+.w98-start {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 32px;
+  margin: 0 8px 0 2px;
+  padding: 0 10px 0 6px;
+  font: bold 14px var(--w-font);
+  color: #000;
+  background: var(--w-face);
+  box-shadow: var(--w-raised);
+  border: 0;
+  cursor: pointer;
+}
+
+.w98-start img {
+  height: 24px;
+  width: auto;
+}
+
+.w98-start[aria-expanded="true"],
+.w98-start:active {
+  box-shadow: var(--w-pressed);
+}
+
+/* el botón de inicio y la canción, uno al lado del otro */
+.main-nowPlayingBar-left {
+  display: flex !important;
+  align-items: center;
+}
+
+.main-nowPlayingBar-left > div:not(.w98-start) {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+/* la canción que suena: la ventana abierta en la barra de tareas, hundida y con la trama de puntos */
+.main-nowPlayingBar-left [data-testid="now-playing-widget-v2"] {
+  padding: 4px 8px 4px 4px;
+  background: repeating-conic-gradient(var(--w-face) 0 25%, #fff 0 50%) 0 0 / 2px 2px !important;
+  box-shadow: var(--w-pressed);
+  min-width: 0;
+}
+
+[data-testid="playback-position"],
+[data-testid="playback-duration"] {
+  color: #000 !important;
+}
+
+.main-nowPlayingBar-left [data-testid="cover-art-container"],
+.main-nowPlayingBar-left img {
+  box-shadow: inset 1px 1px var(--w-sh), inset -1px -1px var(--w-hi);
+}
+
+[data-testid="now-playing-widget-v2"] [data-testid="context-item-link"],
+[data-testid="now-playing-widget-v2"] [data-testid="context-item-link"] * {
+  font-weight: bold !important;
+  color: #000 !important;
+}
+
+[data-testid="now-playing-widget-v2"] [data-testid="context-item-info-subtitles"] *,
+[data-testid="now-playing-widget-v2-byline"],
+[data-testid="now-playing-widget-v2-byline"] * {
+  color: #3c3c3c !important;
+}
+
+/* los controles: botones grises cuadrados; los activos (aleatorio, repetir) hundidos */
+.player-controls__buttons button:not([data-testid="control-button-playpause"]) {
+  width: 32px !important;
+  height: 28px !important;
+  min-width: 32px !important;
+  background: var(--w-face) !important;
+  color: #000 !important;
+  box-shadow: var(--w-raised) !important;
+}
+
+.player-controls__buttons button:not([data-testid="control-button-playpause"]):active,
+.player-controls__buttons button[aria-checked="true"]:not([data-testid="control-button-playpause"]) {
+  box-shadow: var(--w-pressed) !important;
+  color: var(--w-t1) !important;
+}
+
+.player-controls__buttons button[aria-checked="true"]::after {
+  display: none !important;
+}
+
+[data-testid="control-button-playpause"] {
+  width: 46px !important;
+  height: 46px !important;
+  min-width: 46px !important;
+  margin: 0 6px;
+}
+
+[data-testid="control-button-playpause"] > span {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+[data-testid="control-button-playpause"] svg {
+  width: 22px !important;
+  height: 22px !important;
+}
+
+/* la barra de progreso: bloques como al copiar archivos. Si una extensión la cambia, theme.js pone
+   .w98-yield-progress y el tema se aparta de esa barra */
+html:not(.w98-yield-progress) .playback-bar .progress-bar {
+  --progress-bar-height: 16px !important;
+}
+
+html:not(.w98-yield-progress) .playback-bar .x-progressBar-progressBarBg {
+  background: #fff !important;
+  box-shadow: var(--w-field);
+  border-radius: 0 !important;
+}
+
+html:not(.w98-yield-progress) .playback-bar .x-progressBar-fillColor {
+  background: repeating-linear-gradient(90deg, var(--w-t1) 0 8px, transparent 8px 10px) 3px 3px / calc(100% - 6px) calc(100% - 6px) no-repeat !important;
+  border-radius: 0 !important;
+}
+
+html:not(.w98-yield-progress) .playback-bar .progress-bar__slider {
+  width: 11px !important;
+  height: 20px !important;
+  border-radius: 0 !important;
+  background: var(--w-face) !important;
+  box-shadow: var(--w-raised) !important;
+}
+
+/* el volumen: la ranura fina y el tirador gris de las ventanas viejas */
+.main-nowPlayingBar-volumeBar .progress-bar {
+  --progress-bar-height: 4px !important;
+}
+
+.main-nowPlayingBar-volumeBar .x-progressBar-progressBarBg {
+  background: var(--w-face) !important;
+  box-shadow: var(--w-status);
+  border-radius: 0 !important;
+}
+
+.main-nowPlayingBar-volumeBar .x-progressBar-fillColor {
+  background: transparent !important;
+}
+
+.main-nowPlayingBar-volumeBar .progress-bar__slider {
+  display: block !important;
+  width: 10px !important;
+  height: 20px !important;
+  border-radius: 0 !important;
+  background: var(--w-face) !important;
+  box-shadow: var(--w-raised) !important;
+}
+
+/* la bandeja: los botones de las extensiones como iconos, y el reloj (theme.js) */
+.main-nowPlayingBar-right > div {
+  box-shadow: var(--w-status);
+  padding: 2px 6px;
+  min-height: 40px;
+}
+
+[data-testid="now-playing-bar"] .main-nowPlayingBar-right button {
+  color: #000 !important;
+  background: transparent !important;
+}
+
+[data-testid="now-playing-bar"] .main-nowPlayingBar-right button:hover {
+  box-shadow: var(--w-raised);
+}
+
+[data-testid="now-playing-bar"] .main-nowPlayingBar-right button[aria-pressed="true"],
+[data-testid="now-playing-bar"] .main-nowPlayingBar-right button[data-active="true"] {
+  box-shadow: var(--w-pressed);
+  color: var(--w-t1) !important;
+}
+
+[data-testid="now-playing-bar"] .main-nowPlayingBar-right button::after {
+  display: none !important;
+}
+
+.w98-clock {
+  flex-shrink: 0;
+  padding: 0 4px 0 10px;
+  font: 12px var(--w-font);
+  color: #000;
+  white-space: nowrap;
+  cursor: default;
+}
+
+/* ---------- El menú de inicio (theme.js) ---------- */
+.w98-startmenu {
+  position: fixed;
+  z-index: 9999;
+  display: flex;
+  min-width: 230px;
+  padding: 3px;
+  background: var(--w-face);
+  box-shadow: var(--w-window), 2px 2px 0 rgba(0, 0, 0, 0.35);
+  font: 13px var(--w-font);
+  color: #000;
+}
+
+.w98-startmenu[hidden] {
+  display: none;
+}
+
+.w98-startmenu-side {
+  width: 26px;
+  flex: none;
+  background: linear-gradient(0deg, var(--w-t1), var(--w-t2));
+  color: #fff;
+  font: bold 17px var(--w-font);
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  padding: 8px 0;
+  white-space: nowrap;
+  letter-spacing: 0.04em;
+}
+
+.w98-startmenu-side b {
+  color: #dfe8ff;
+  font-weight: normal;
+}
+
+.w98-startmenu ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  flex: 1;
+}
+
+.w98-startmenu li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 18px 6px 8px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.w98-startmenu li:hover {
+  background: var(--w-t1);
+  color: #fff;
+}
+
+.w98-startmenu li img,
+.w98-startmenu li i {
+  width: 24px;
+  height: 24px;
+  flex: none;
+  font-style: normal;
+  font-size: 18px;
+  line-height: 24px;
+  text-align: center;
+  object-fit: contain;
+}
+
+.w98-startmenu li.sep {
+  height: 0;
+  padding: 0;
+  margin: 3px 2px;
+  box-shadow: 0 -1px var(--w-sh), 0 1px var(--w-hi);
+  cursor: default;
+}
+
+.w98-startmenu li.sep:hover {
+  background: none;
+}
+
+.w98-startmenu li[aria-checked="true"]::after {
+  content: "✓";
+  margin-left: auto;
+}
+
+/* ---------- Letras: el bloc de notas ---------- */
+#main-view,
+#main-view *,
+[data-testid="lyrics-npv-section"],
+[data-testid="lyrics-npv-section"] * {
+  --lyrics-color-background: #fff !important;
+  --lyrics-color-active: #000 !important;
+  --lyrics-color-inactive: #8a8a8a !important;
+  --lyrics-color-passed: #3c3c3c !important;
+  --lyrics-color-messaging: #000 !important;
+}
+
+.lyrics-lyrics-background {
+  background: #fff !important;
+  box-shadow: var(--w-field);
+}
+
+html.w98-lyrics #main-view,
+html.w98-lyrics #main-view * {
+  text-shadow: none !important;
+}
+
+.lyrics-lyrics-container {
+  background: transparent !important;
+}
+
+/* ---------- Panel de la derecha ---------- */
+.Root__right-sidebar .main-nowPlayingView-section {
+  background: #fff !important;
+  box-shadow: var(--w-field);
+}
+
+.Root__right-sidebar .main-nowPlayingView-section * {
+  color: #000;
+}
+
+.Root__right-sidebar canvas.spicy-dynamic-bg {
+  opacity: 0.12 !important;
+}
+
+/* ---------- Paneles a pantalla completa (editor de transiciones de los mixes, cola ampliada…) ---------- */
+/* Spotify los pinta con el fondo base, que aquí es transparente: se les da fondo opaco */
+.Root__cinema-view {
+  --background-base: var(--w-face) !important;
+  background: var(--w-face) !important;
+  box-shadow: var(--w-window);
+}
+
+.Root__cinema-view > *,
+.Root__cinema-view .D56jlo4eZiO_uR9CJ0hc {
+  --background-base: var(--w-face) !important;
+  background-color: transparent !important;
+}
+
+/* Con Canvas Everywhere: el vídeo ocupa el sitio de la portada */
+.main-entityHeader-imageContainer[data-ce-page].ce-playing img {
+  opacity: 0;
+}
+
+.main-entityHeader-imageContainer[data-ce-page] {
+  overflow: hidden;
+}
+
+/* Spotify 1.3.9 escribe el punto dentro del separador de la cabecera y Spicetify le añade otro delante */
+.main-entityHeader-divider:not(:empty)::before {
+  content: none !important;
+}
+
+/* ---------- Barra de abajo con muchos botones de extensiones ----------
+   Sin esto, Spotify deja que se metan debajo de los controles de reproducción. Por niveles, tocando lo mínimo:
+   1) si no caben en una fila, pasan a dos dentro de la misma barra (los controles siguen centrados);
+   2) si ni en dos caben, la parte derecha toma sitio de la izquierda (lo marca theme.js con .w98-bar-tight);
+   3) si aun así no caben, los botones se hacen un poco más compactos (.w98-bar-tighter) */
+.main-nowPlayingBar-right {
+  min-width: 0 !important;
+}
+
+.main-nowPlayingBar-extraControls {
+  flex: 0 1 auto !important;
+  flex-wrap: wrap !important;
+  justify-content: flex-end !important;
+  align-content: center;
+  align-items: center;
+  min-width: 0 !important;
+}
+
+.main-nowPlayingBar-extraControls > * {
+  flex-shrink: 0;
+}
+
+html.w98-bar-tight .main-nowPlayingBar-left {
+  flex: 0 1 auto !important;
+  width: auto !important;
+  min-width: 170px !important;
+  max-width: 30%;
+}
+
+html.w98-bar-tight .main-nowPlayingBar-right {
+  flex: 1 1 0 !important;
+  width: auto !important;
+}
+
+html.w98-bar-tighter .main-nowPlayingBar-extraControls button {
+  min-width: 26px !important;
+  width: 26px !important;
+  height: 26px !important;
+  min-height: 26px !important;
+  padding: 0 !important;
+}

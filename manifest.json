@@ -1,5 +1,16 @@
 [
   {
+    "name": "Frutiger Aero",
+    "description": "Spotify as an old desktop floating on a real swimming pool: goldfish swim behind your app and a rubber duck bobs on the water, every panel is a classic window, the player is a taskbar with a Start menu and a clock, and play is a glass orb. Two color schemes.",
+    "preview": "themes/frutiger-aero/cover.png",
+    "readme": "themes/frutiger-aero/README.md",
+    "usercss": "themes/frutiger-aero/user.css",
+    "schemes": "themes/frutiger-aero/color.ini",
+    "include": ["https://cdn.jsdelivr.net/gh/SrPictus/Pic-studio@main/themes/frutiger-aero/theme.js"],
+    "authors": [{ "name": "SrPictus", "url": "https://github.com/SrPictus" }],
+    "tags": ["frutiger aero", "windows 98", "win98", "retro", "y2k", "aero", "water", "animated"]
+  },
+  {
     "name": "Scene",
     "description": "Spotify covered in stickers like a 2008 MySpace page: leopard, zebra and real glitter, piles of OG memes, band logos, Game Boys and Hello Kitty that twitch to the beat, drippy neon titles and three color schemes. Deliberately too much.",
     "preview": "themes/scene/cover.png",
