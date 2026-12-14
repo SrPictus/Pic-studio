@@ -665,16 +665,40 @@ html.w98-lib-narrow #Desktop_LeftSidebar_Id [data-encore-id="listRow"] {
   display: none !important;
 }
 
+/* los botones de los lados, a media altura de la esfera (no arriba) */
+.player-controls__buttons,
+.player-controls__left,
+.player-controls__right {
+  align-items: center !important;
+}
+
 [data-testid="control-button-playpause"] {
   width: 46px !important;
   height: 46px !important;
   min-width: 46px !important;
   margin: 0 6px;
+  padding: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
 }
 
+/* el icono (pausa / play) justo en el centro de la esfera */
 [data-testid="control-button-playpause"] > span {
   background: transparent !important;
   box-shadow: none !important;
+  position: static !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 100% !important;
+  height: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+[data-testid="control-button-playpause"] svg {
+  margin: 0 !important;
 }
 
 [data-testid="control-button-playpause"] svg {
