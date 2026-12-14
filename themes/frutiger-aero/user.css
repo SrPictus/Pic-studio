@@ -455,6 +455,20 @@ html.w98-npv-canvas .Root__right-sidebar :is(.main-nowPlayingView-nowPlayingWidg
   text-shadow: none !important;
 }
 
+/* dentro de las filas (guardar ✓, más opciones…) son iconos sueltos: sin relieve, como en Spotify */
+#main-view [role="grid"] :is([data-encore-id="buttonTertiary"], [data-encore-id="buttonSecondary"]),
+#Desktop_LeftSidebar_Id [role="grid"] :is([data-encore-id="buttonTertiary"], [data-encore-id="buttonSecondary"]) {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+/* biblioteca plegada: el marco de la ventana le quita sitio y la portada (48 px) se salía de su fila de 54 hacia la
+   derecha; con 3 px a cada lado queda centrada (theme.js pone html.w98-lib-narrow) */
+html.w98-lib-narrow #Desktop_LeftSidebar_Id [data-encore-id="listRow"] {
+  padding-left: 3px !important;
+  padding-right: 3px !important;
+}
+
 [data-encore-id="buttonSecondary"]:active,
 [data-encore-id="chip"][aria-checked="true"] > span {
   box-shadow: var(--w-pressed) !important;

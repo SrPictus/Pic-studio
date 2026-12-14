@@ -151,7 +151,9 @@
   function titles() {
     // (con la biblioteca plegada no cabe el texto: solo el icono)
     const lib = document.getElementById("Desktop_LeftSidebar_Id");
-    if (lib) setTitle(lib, lib.offsetWidth < 160 ? "" : T.lib);
+    const narrow = !!lib && lib.offsetWidth < 160;
+    if (lib) setTitle(lib, narrow ? "" : T.lib);
+    root.classList.toggle("w98-lib-narrow", narrow);
     const side = document.querySelector(".Root__right-sidebar");
     if (side) setTitle(side, side.querySelector("h2, [data-encore-id='text']")?.textContent?.trim() || T.side);
     const main = document.getElementById("main-view"); if (!main) return;
