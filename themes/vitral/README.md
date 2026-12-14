@@ -46,6 +46,13 @@ Vitral works on its own and needs no extensions. If you use any of these, it ada
 - **[Spicy Lyrics](https://github.com/Spikerko/spicy-lyrics)** by Spikerko: lyrics take the theme's font, background and blue karaoke glow
 - **[Mix Lyrics](https://github.com/SrPictus/Pic-studio/tree/main/extensions/mix-lyrics)**: both songs' lyrics during a mix get the same look
 - **No Controls** by ohitstom: if you bring the window buttons back with F8, they overlap the profile picture
+- **[Canvas Everywhere](https://github.com/SrPictus/Pic-studio/tree/main/extensions/canvas-everywhere):** the song's Canvas video plays in place of the big photo and the home cover
+
+It also gets along with the rest:
+
+- **Room for every button.** The pill player grows with extra buttons; if it reaches the edge of the window, they move to a second row instead of being cut off.
+- **Steps aside when an extension takes over.** If an extension replaces the progress bar (like Waveform Playback Bar), Vitral leaves that bar to it. Remove the extension and the comet bar comes back.
+- **Clean uninstall.** Remove Vitral from the Marketplace and Spotify goes back to normal right away, no restart needed.
 
 ## Requirements
 
@@ -126,7 +133,9 @@ Tema de Spicetify para Spotify de escritorio en ocho colores: Dark Blue, Pink, P
 
 **Incluye:** inicio con saludo en tu idioma, mosaico de recientes, foto grande que se desvanece en playlists, álbumes y artistas, reproductor en píldora flotante, lista lateral compacta y ojos en el botón de play que siguen al cursor.
 
-**Integraciones opcionales:** Vitral funciona solo y no necesita ninguna extensión. Si usas Spicy Lyrics o Mix Lyrics, las letras toman la fuente, el fondo y el brillo azul del tema. También es compatible con No Controls: si recuperas los botones de ventana con F8, se montan sobre la foto de perfil.
+**Integraciones opcionales:** Vitral funciona solo y no necesita ninguna extensión. Si usas Spicy Lyrics o Mix Lyrics, las letras toman la fuente, el fondo y el brillo azul del tema. También es compatible con No Controls: si recuperas los botones de ventana con F8, se montan sobre la foto de perfil. Con Canvas Everywhere, el vídeo Canvas de la canción ocupa el lugar de la foto grande.
+
+**Se lleva bien con tus extensiones:** si tienes muchas, sus botones pasan a una segunda fila en vez de cortarse; si una extensión cambia la barra de progreso (como Waveform Playback Bar), Vitral se la deja; y al quitar el tema en Marketplace, Spotify vuelve a la normalidad al momento, sin reiniciar.
 
 **Instalación:** desde Marketplace, en la pestaña **Themes**, busca **Vitral** y pulsa **Install**; el color se elige en el desplegable de arriba. Para instalarlo a mano en Windows, macOS o Linux, usa los comandos de la sección *Install*. Para volver al tema anterior, mira *Switch back*.
 

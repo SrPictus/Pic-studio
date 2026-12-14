@@ -16,6 +16,13 @@ Spotify covered in stickers, like a 2008 MySpace page: leopard, zebra and real g
 
 Fan-made. The logos, memes and characters belong to their owners.
 
+## Plays well with your extensions
+
+- **Room for every button.** With lots of extensions, their buttons in the player bar move to a second row instead of piling up over the playback controls, and make room for each other when the window is small.
+- **Steps aside when an extension takes over.** If an extension replaces the progress bar (like Waveform Playback Bar), Scene leaves that bar to it so it looks the way the extension intended. Remove the extension and the theme's bar comes back.
+- **[Canvas Everywhere](https://github.com/SrPictus/Pic-studio/tree/main/extensions/canvas-everywhere):** the song's Canvas video plays in place of the theme's big cover.
+- **Clean uninstall.** Remove Scene from the Marketplace and Spotify goes back to normal right away, no restart needed.
+
 ## Install
 
 Search for **Scene** in the Spicetify Marketplace and install it.

@@ -15,6 +15,13 @@ Spotify at sunset on a pastel Florida coast. Inspired by the GTA VI art style: a
 - **Lyrics.** With Spicy Lyrics, sung words light up in neon pink and the rest stay pale cyan.
 - **Canvas Everywhere.** If you use it, the song's Canvas takes the place of the cover on the home page and in playlists.
 
+## Plays well with your extensions
+
+- **Room for every button.** With lots of extensions, their buttons in the player bar move to a second row instead of piling up over the playback controls, and make room for each other when the window is small.
+- **Steps aside when an extension takes over.** If an extension replaces the progress bar (like Waveform Playback Bar), Vice Sunset leaves that bar to it so it looks the way the extension intended. Remove the extension and the theme's bar comes back.
+- **[Canvas Everywhere](https://github.com/SrPictus/Pic-studio/tree/main/extensions/canvas-everywhere):** the song's Canvas video plays in place of the theme's big cover.
+- **Clean uninstall.** Remove Vice Sunset from the Marketplace and Spotify goes back to normal right away, no restart needed.
+
 ## Install
 
 Search for **Vice Sunset** in the Spicetify Marketplace and install it.
