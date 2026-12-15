@@ -163,6 +163,10 @@ body {
    ventana principal es transparente: dentro se ve la piscina, como en un fondo de escritorio */
 :is(#Desktop_LeftSidebar_Id, #main-view, .Root__right-sidebar) {
   position: relative;
+  /* cada ventana es su propia capa: su marco (z-index 30) queda encima de su contenido, pero nunca encima de los
+     desplegables de la búsqueda, los menús o las pantallas completas (editor de transiciones…) de Spotify */
+  isolation: isolate;
+  z-index: 0;
   border-radius: 0 !important;
   overflow: hidden;
   padding: 27px 5px 5px !important;
