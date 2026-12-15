@@ -247,10 +247,13 @@
   let domQueued = false;
   watch(document.body, { childList: true, subtree: true }, () => {
     if (domQueued) return; domQueued = true;
-    setTimeout(() => { domQueued = false; if (!alive) return; try { titles(); ensureBar(); } catch (err) { console.warn("[Frutiger Aero]", err); } }, 80);
+    setTimeout(() => { domQueued = false; if (!alive) return; try { titles(); ensureBar(); markButtons(); } catch (err) { console.warn("[Frutiger Aero]", err); } }, 80);
   });
   Spicetify.Platform?.History?.listen?.(() => { if (alive) setTimeout(() => { if (alive) titles(); }, 300); });
-  titles(); ensureBar();
+  // Los botones principales sin texto (reproducir) son la esfera de cristal; los que llevan texto (Add, Mix,
+  // Name & details…) son botones grises. Por CSS no se distinguen sin :has(), así que se marcan aquí
+  const markButtons = () => document.querySelectorAll('#main-view [data-encore-id="buttonPrimary"]:not(.w98-orb):not(.w98-txt)').forEach((b) => b.classList.add(b.textContent.trim() ? "w98-txt" : "w98-orb"));
+  titles(); ensureBar(); markButtons();
 
   try {
     const it = new Spicetify.Menu.Item(`Frutiger Aero: ${T.swim.toLowerCase()}`, moving, (item) => { moving = !moving; write("frutiger-aero:move", moving ? "1" : "0"); applyMotion(); item.setState(moving); });
