@@ -61,6 +61,11 @@ body {
   will-change: transform;
 }
 
+/* esquema Bliss: la colina abajo y el cielo arriba, se ve más cielo que hierba */
+html.w98-land .w98-desk {
+  background-position: center 60%;
+}
+
 .w98-swimmers {
   position: fixed;
   inset: 0;
@@ -445,7 +450,8 @@ html.w98-npv-canvas .Root__right-sidebar :is(.main-nowPlayingView-nowPlayingWidg
 }
 
 /* listas de canciones: la vista de detalles del explorador, blanca y hundida */
-#main-view [role="grid"] {
+/* (los carruseles de tarjetas también son role=grid, con data-rac: esos no) */
+#main-view [role="grid"]:not([data-rac]) {
   background: #fff !important;
   box-shadow: var(--w-field);
   padding: 2px;
@@ -509,6 +515,13 @@ html.w98-npv-canvas .Root__right-sidebar :is(.main-nowPlayingView-nowPlayingWidg
 
 #main-view [data-testid="action-bar-row"] button:not([data-testid="play-button"]) {
   color: #000 !important;
+}
+
+/* todas las tarjetas de una fila miden lo mismo (si no, cada una es tan alta como su texto y con el fondo gris se nota);
+   theme.js marca con .w98-cardfill las cajas entre la tarjeta y su hueco en la fila */
+#main-view .w98-cardfill,
+#main-view .w98-cardfill > [data-encore-id="card"] {
+  height: 100% !important;
 }
 
 /* ---------- Botones ---------- */

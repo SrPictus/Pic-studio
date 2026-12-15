@@ -43,13 +43,21 @@
   // ---------- El escritorio: el agua y lo que flota en ella ----------
   const desk = document.createElement("div"); desk.className = "w98-desk"; document.body.prepend(desk);
   const pool = document.createElement("div"); pool.className = "w98-swimmers"; desk.after(pool);
-  // agua azul o turquesa según el esquema de colores (Classic o Teal)
+  // el fondo según el esquema de colores: agua azul (Classic), agua turquesa (Teal) o la colina verde (Bliss). El
+  // esquema lo dice con el color w98-sea de su color.ini (azul, turquesa o verde)
   const seaColor = () => getComputedStyle(root).getPropertyValue("--spice-w98-sea").trim() || "#1e73c8";
-  const isTeal = (hex) => { const n = parseInt(hex.replace("#", "").slice(0, 6), 16); const r = (n >> 16) & 255, g = (n >> 8) & 255, b = n & 255; return g > r && g >= b * 0.85; };
-  let seaSig = "";
+  const rgbOf = (hex) => { const n = parseInt(hex.replace("#", "").slice(0, 6), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; };
+  const sceneOf = (hex) => { const [r, g, b] = rgbOf(hex); return g > r && g > b * 1.4 ? "land" : g > r && g >= b * 0.85 ? "teal" : "blue"; };
+  const BACKS = { blue: "water-blue", teal: "water-teal", land: "hill" };
+  let seaSig = "", scene = "blue", built = false;
   function paintSea() {
     const c = seaColor(); if (c === seaSig) return; seaSig = c;
-    desk.style.backgroundImage = `url("${ASSETS}${isTeal(c) ? "water-teal" : "water-blue"}.webp")`;
+    const next = sceneOf(c), changed = (next === "land") !== (scene === "land");
+    scene = next;
+    desk.style.backgroundImage = `url("${ASSETS}${BACKS[scene]}.webp")`;
+    root.classList.toggle("w98-land", scene === "land");
+    // en la colina no hay peces ni pato: se rehace lo que se mueve
+    if (changed && built) buildSwimmers();
   }
   paintSea();
   every(paintSea, 3000);
@@ -67,8 +75,14 @@
   function animate(el, frames, opts) { const a = el.animate(frames, opts); animations.push(a); return a; }
   function buildSwimmers() {
     animations.splice(0).forEach((a) => a.cancel());
-    pool.textContent = ""; swimmers.length = 0;
+    pool.textContent = ""; swimmers.length = 0; built = true;
     const W = innerWidth, H = innerHeight;
+    // la colina: solo el paisaje, que se desplaza muy despacio como si pasaran las nubes
+    if (scene === "land") {
+      animate(desk, [{ transform: "translate(0, 0) scale(1.03)" }, { transform: "translate(-40px, 6px) scale(1.07)" }], { duration: 60000, iterations: Infinity, direction: "alternate", easing: "ease-in-out" });
+      applyMotion();
+      return;
+    }
     FISH.forEach(([file, right, width, y, secs], i) => {
       const { outer, img } = makeSwimmer(file, "fish", width);
       const top = H * y, from = -width - 40, to = W + 40;
@@ -252,7 +266,10 @@
   Spicetify.Platform?.History?.listen?.(() => { if (alive) setTimeout(() => { if (alive) titles(); }, 300); });
   // Los botones principales sin texto (reproducir) son la esfera de cristal; los que llevan texto (Add, Mix,
   // Name & details…) son botones grises. Por CSS no se distinguen sin :has(), así que se marcan aquí
-  const markButtons = () => document.querySelectorAll('#main-view [data-encore-id="buttonPrimary"]:not(.w98-orb):not(.w98-txt)').forEach((b) => b.classList.add(b.textContent.trim() ? "w98-txt" : "w98-orb"));
+  const markButtons = () => { document.querySelectorAll('#main-view [data-encore-id="buttonPrimary"]:not(.w98-orb):not(.w98-txt)').forEach((b) => b.classList.add(b.textContent.trim() ? "w98-txt" : "w98-orb"));
+    // las cajas que hay entre cada tarjeta y su hueco en la fila, para que todas estiren a la altura de la fila
+    document.querySelectorAll('#main-view [data-encore-id="card"]:not(.w98-carded)').forEach((card) => { card.classList.add("w98-carded"); let x = card.parentElement; for (let i = 0; i < 4 && x && x.parentElement; i++, x = x.parentElement) { const d = getComputedStyle(x.parentElement).display; x.classList.add("w98-cardfill"); if (d === "grid" || d === "flex") break; } });
+  };
   titles(); ensureBar(); markButtons();
 
   try {

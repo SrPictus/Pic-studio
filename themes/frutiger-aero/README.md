@@ -11,7 +11,7 @@ Spotify as an old desktop full of windows, floating on a real swimming pool. Gol
 - **The player is a taskbar.** A Start button with its own menu (Home, Search, Liked Songs, Lyrics, Queue, Marketplace, Settings), the current song as an open window, block-style progress and volume bars, and a clock in the tray.
 - **A glass play orb.** The play button is a glossy glass orb with a four-colour play icon that slowly turns while music plays.
 - **Lyrics in Notepad.** The lyrics page is a plain white text window.
-- **Two color schemes.** Classic (navy title bars, blue pool) and Teal (teal title bars, turquoise pool).
+- **Three color schemes.** Classic (navy title bars, blue pool), Teal (teal title bars, turquoise pool) and Bliss (a green hill under a blue sky that drifts slowly, in the spirit of the famous XP wallpaper, with no fish).
 - **Calm mode.** Turn the swimming fish off from the Start menu or the profile menu.
 
 Fan-made, inspired by the Frutiger Aero aesthetic and Windows 98 style windows. Not affiliated with Microsoft.
@@ -35,4 +35,5 @@ The pool, the fish and the duck are real photos. The fish and the duck were cut 
 - Pool water (Teal): [Water Ripples](https://commons.wikimedia.org/wiki/File:Water_Ripples.jpg) by Drakonfly, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
 - Ranchu goldfish: [photo](https://commons.wikimedia.org/w/index.php?curid=3714833) by Lerdsuwa, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
 - Pearlscale goldfish: [photo](https://commons.wikimedia.org/w/index.php?curid=1781691) by Lerdsuwa, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)
+- Green hill (Bliss): [A hill covered with green grass](https://commons.wikimedia.org/wiki/File:A_hill_covered_with_green_grass.jpg) by arifovic Jelic Zora… (via Panoramio), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), enlarged with [Real-ESRGAN](https://github.com/xinntao/Real-ESRGAN)
 - Rubber duck: [photo](https://www.flickr.com/photos/12549623@N00/3624435520) by visual.dichotomy, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)
