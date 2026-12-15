@@ -1,14 +1,14 @@
 [
   {
     "name": "Frutiger Aero",
-    "description": "Spotify as an old desktop floating on a real swimming pool: goldfish swim behind your app and a rubber duck bobs on the water, every panel is a classic window, the player is a taskbar with a Start menu and a clock, and play is a glass orb. Two color schemes.",
+    "description": "Spotify as an old desktop floating on a real swimming pool: goldfish swim behind your app and a rubber duck bobs on the water, every panel is a classic window, the player is a taskbar with a Start menu and a clock, and play is a glass orb. Three color schemes, including a green hill under a blue sky.",
     "preview": "themes/frutiger-aero/cover.png",
     "readme": "themes/frutiger-aero/README.md",
     "usercss": "themes/frutiger-aero/user.css",
     "schemes": "themes/frutiger-aero/color.ini",
     "include": ["https://cdn.jsdelivr.net/gh/SrPictus/Pic-studio@main/themes/frutiger-aero/theme.js"],
     "authors": [{ "name": "SrPictus", "url": "https://github.com/SrPictus" }],
-    "tags": ["frutiger aero", "windows 98", "win98", "retro", "y2k", "aero", "water", "animated"]
+    "tags": ["frutiger aero", "windows 98", "win98", "windows xp", "bliss", "retro", "y2k", "aero", "water", "animated"]
   },
   {
     "name": "Scene",
