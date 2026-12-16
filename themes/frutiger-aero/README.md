@@ -37,3 +37,7 @@ The pool, the fish and the duck are real photos. The fish and the duck were cut 
 - Pearlscale goldfish: [photo](https://commons.wikimedia.org/w/index.php?curid=1781691) by Lerdsuwa, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)
 - Green hill (Bliss): [A hill covered with green grass](https://commons.wikimedia.org/wiki/File:A_hill_covered_with_green_grass.jpg) by arifovic Jelic Zora… (via Panoramio), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), enlarged with [Real-ESRGAN](https://github.com/xinntao/Real-ESRGAN)
 - Rubber duck: [photo](https://www.flickr.com/photos/12549623@N00/3624435520) by visual.dichotomy, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)
+
+## Privacy
+
+Once a day this theme sends an anonymous ping (just a random number created on your computer) so I can count how many people use it. No IP addresses, accounts, songs or personal data are stored, and everything older than 60 days is deleted. You can turn it off from the profile menu: **SrPictus: anonymous usage count**.

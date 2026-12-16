@@ -32,3 +32,7 @@ Search for **Starry Night** in the Spicetify Marketplace and install it.
 ## Credits
 
 *The Starry Night* (1889) by Vincent van Gogh is in the public domain. The image comes from Wikimedia Commons (Google Art Project) and is stored in this repository.
+
+## Privacy
+
+Once a day this theme sends an anonymous ping (just a random number created on your computer) so I can count how many people use it. No IP addresses, accounts, songs or personal data are stored, and everything older than 60 days is deleted. You can turn it off from the profile menu: **SrPictus: anonymous usage count**.

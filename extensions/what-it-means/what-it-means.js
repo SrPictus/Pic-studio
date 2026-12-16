@@ -507,3 +507,25 @@ button[aria-label="What It Means"] svg { display: block; }
   load();
   window.__whatItMeans = { current: () => current, scan };
 })();
+
+// ---------- Contador anónimo de SrPictus ----------
+// Una vez al día avisa de que este extensión se está usando, con un número aleatorio generado en este ordenador. Nada
+// más: ni IP guardada, ni cuenta, ni canciones. Sirve para saber cuántas personas lo usan. Se desactiva en el menú del
+// perfil ("SrPictus: anonymous usage count") o con localStorage "srpictus:nocount" = "1"
+(function srpictusCount(item, menu) {
+  try {
+    const ls = window.localStorage, day = new Date().toISOString().slice(0, 10), key = "srpictus:count:" + item;
+    // (la opción del menú sale una sola vez aunque haya varios temas o extensiones: es la misma para todo)
+    if (menu) (function addMenu() {
+      if (window.__srpictusCountMenu) return;
+      if (!window.Spicetify?.Menu?.Item) { window.setTimeout(addMenu, 1000); return; }
+      window.__srpictusCountMenu = true;
+      try { new Spicetify.Menu.Item("SrPictus: anonymous usage count", ls.getItem("srpictus:nocount") !== "1", (it) => { const on = ls.getItem("srpictus:nocount") === "1"; ls.setItem("srpictus:nocount", on ? "0" : "1"); it.setState(on); }).register(); } catch {}
+    })();
+    if (ls.getItem("srpictus:nocount") === "1" || ls.getItem(key) === day) return;
+    let uid = ls.getItem("srpictus:uid");
+    if (!uid) { uid = crypto.randomUUID(); ls.setItem("srpictus:uid", uid); }
+    fetch("https://srpictus-contador.davsevb19.workers.dev/p", { method: "POST", body: JSON.stringify({ i: item, u: uid }), keepalive: true })
+      .then((r) => { if (r.ok) ls.setItem(key, day); }).catch(() => {});
+  } catch {}
+})("what-it-means", true);
