@@ -25,3 +25,7 @@ Spotify at sunset on a pastel Florida coast. Inspired by the GTA VI art style: a
 ## Install
 
 Search for **Vice Sunset** in the Spicetify Marketplace and install it.
+
+## Privacy
+
+Once a day this theme sends an anonymous ping (just a random number created on your computer) so I can count how many people use it. No IP addresses, accounts, songs or personal data are stored, and everything older than 60 days is deleted. You can turn it off from the profile menu: **SrPictus: anonymous usage count**.

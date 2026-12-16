@@ -140,3 +140,7 @@ Tema de Spicetify para Spotify de escritorio en ocho colores: Dark Blue, Pink, P
 **Instalación:** desde Marketplace, en la pestaña **Themes**, busca **Vitral** y pulsa **Install**; el color se elige en el desplegable de arriba. Para instalarlo a mano en Windows, macOS o Linux, usa los comandos de la sección *Install*. Para volver al tema anterior, mira *Switch back*.
 
 **Límites:** usa nombres internos de Spotify, así que una actualización puede romper partes del tema. Probado en Windows, en español, inglés y japonés; los idiomas de derecha a izquierda no están probados.
+
+## Privacy
+
+Once a day this theme sends an anonymous ping (just a random number created on your computer) so I can count how many people use it. No IP addresses, accounts, songs or personal data are stored, and everything older than 60 days is deleted. You can turn it off from the profile menu: **SrPictus: anonymous usage count**.

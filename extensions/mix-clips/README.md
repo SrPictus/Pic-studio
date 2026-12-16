@@ -114,3 +114,7 @@ spicetify apply
 ## License
 
 [MIT](LICENSE)
+
+## Privacy
+
+Once a day this extension sends an anonymous ping (just a random number created on your computer) so I can count how many people use it. No IP addresses, accounts, songs or personal data are stored, and everything older than 60 days is deleted. You can turn it off from the profile menu: **SrPictus: anonymous usage count**.
