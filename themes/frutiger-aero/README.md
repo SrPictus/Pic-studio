@@ -11,7 +11,7 @@ Spotify as an old desktop full of windows, floating on a real swimming pool. Gol
 - **The player is a taskbar.** A Start button with its own menu (Home, Search, Liked Songs, Lyrics, Queue, Marketplace, Settings), the current song as an open window, block-style progress and volume bars, and a clock in the tray.
 - **A glass play orb.** The play button is a glossy glass orb with a four-colour play icon that slowly turns while music plays.
 - **Lyrics in Notepad.** The lyrics page is a plain white text window.
-- **Three color schemes.** Classic (navy title bars, blue pool), Teal (teal title bars, turquoise pool) and Bliss (a green hill under a blue sky that drifts slowly, in the spirit of the famous XP wallpaper, with no fish).
+- **Three color schemes.** Bliss, the default (a green hill under a blue sky that drifts slowly, in the spirit of the famous XP wallpaper, with no fish), Classic (navy title bars, blue pool) and Teal (teal title bars, turquoise pool).
 - **Calm mode.** Turn the swimming fish off from the Start menu or the profile menu.
 
 Fan-made, inspired by the Frutiger Aero aesthetic and Windows 98 style windows. Not affiliated with Microsoft.
