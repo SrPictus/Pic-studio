@@ -1,5 +1,16 @@
 [
   {
+    "name": "Inferno",
+    "description": "Spotify inside Gustave Doré's hell: his fallen angel in blood red behind your home page, blackletter titles, black and white covers that turn red when you point at them, buttons shaped like cathedral windows and a play button with bat wings that beat with the music.",
+    "preview": "themes/inferno/cover.png",
+    "readme": "themes/inferno/README.md",
+    "usercss": "themes/inferno/user.css",
+    "schemes": "themes/inferno/color.ini",
+    "include": ["https://cdn.jsdelivr.net/gh/SrPictus/Pic-studio@main/themes/inferno/theme.js"],
+    "authors": [{ "name": "SrPictus", "url": "https://github.com/SrPictus" }],
+    "tags": ["gothic", "goth", "dark", "red", "black", "horror", "metal", "vampire", "demon", "hell", "medieval", "animated"]
+  },
+  {
     "name": "Frutiger Aero",
     "description": "Spotify as an old desktop over a green hill and a blue sky: every panel is a classic window, the player is a taskbar with a Start menu and a clock, and play is a glass orb. Three color schemes: the hill, plus two real swimming pools with goldfish and a rubber duck.",
     "preview": "themes/frutiger-aero/cover.png",

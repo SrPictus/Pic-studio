@@ -1,0 +1,996 @@
+/* Inferno: Spotify dentro del infierno de Gustave Doré. Detrás de todo va el grabado (las capas las pone theme.js, ya
+   pintadas de rojo y con los bordes fundidos: aquí no se calcula nada en vivo). Sin paneles ni marcos: letra gótica,
+   hueso sobre negro y rojo sangre */
+@import url("https://fonts.googleapis.com/css2?family=UnifrakturCook:wght@700&family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&display=swap");
+
+:root:root {
+  --inf-blood: var(--spice-inf-blood, #a30d0d);
+  --inf-fire: var(--spice-inf-fire, #ff4a35);
+  --inf-bone: var(--spice-inf-bone, #efe8db);
+  --inf-text: var(--spice-text, #d9d2c6);
+  --inf-sub: var(--spice-subtext, #a79f92);
+  --inf-black: var(--spice-main, #050404);
+  --inf-line: rgba(217, 210, 198, 0.2);
+  --inf-gothic: "UnifrakturCook", "Old English Text MT", serif;
+  --inf-old: "IM Fell English", Georgia, serif;
+  /* toda la letra de Spotify; detrás van las suyas para otros alfabetos */
+  --encore-body-font-stack: "IM Fell English", SpotifyMixUI, SpotifyMixUI-Arab, SpotifyMixUI-Cyrl, SpotifyMixUI-Grek, SpotifyMixUI-Hebr, SpotifyMixUI-Thai, DevanagariFallback, serif !important;
+  --encore-title-font-stack: "IM Fell English", SpotifyMixUITitle, SpotifyMixUITitle-Arab, SpotifyMixUITitle-Cyrl, SpotifyMixUITitle-Grek, SpotifyMixUITitle-Hebr, SpotifyMixUITitle-Thai, DevanagariFallback, serif !important;
+}
+
+/* estas letras tienen un solo grosor: sin negritas ni cursivas inventadas */
+html {
+  font-synthesis: none;
+}
+
+html,
+body {
+  background: var(--inf-black) !important;
+}
+
+::selection {
+  background: var(--inf-blood);
+  color: #fff;
+}
+
+/* ---------- El grabado ---------- */
+.inf-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: var(--inf-black);
+}
+
+.inf-bg img {
+  position: absolute;
+  display: block;
+  opacity: 0;
+  transition: opacity 0.9s ease;
+}
+
+/* centrado en el panel principal (theme.js da el centro en --inf-cx) y a escala de la ventana */
+.inf-satan {
+  top: -6.6vh;
+  left: var(--inf-cx, 60vw);
+  height: max(100.8vh, 56vw);
+  width: auto;
+  transform: translateX(-50%);
+}
+
+.inf-army {
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 52vh;
+  object-fit: cover;
+  object-position: 50% 100%;
+}
+
+/* en el inicio se ve entero; en las listas y al bajar se queda en penumbra para que se lea bien */
+.inf-bg.inf-on .inf-satan { opacity: 0.2; }
+.inf-bg.inf-on .inf-army { opacity: 0.28; }
+.inf-bg.inf-on.inf-home .inf-satan { opacity: 1; }
+.inf-bg.inf-on.inf-home .inf-army { opacity: 0.5; }
+html.inf-down .inf-bg.inf-on.inf-home .inf-satan { opacity: 0.3; }
+
+/* un resplandor que late con la música, solo en el inicio (theme.js mueve su opacidad) */
+.inf-glow {
+  position: absolute;
+  top: -10vh;
+  left: var(--inf-cx, 60vw);
+  width: 90vh;
+  height: 90vh;
+  margin-left: -45vh;
+  opacity: 0;
+  background: radial-gradient(closest-side, rgba(255, 40, 16, 0.3), transparent);
+}
+
+.inf-veil {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(5, 4, 4, 0.9) 18%, transparent 40%),
+    linear-gradient(270deg, rgba(5, 4, 4, 0.85) 14%, transparent 30%),
+    linear-gradient(transparent 38%, rgba(5, 4, 4, 0.62) 58%, rgba(5, 4, 4, 0.76));
+}
+
+/* ---------- Spotify encima, sin paneles ---------- */
+.Root {
+  position: relative;
+  z-index: 1;
+}
+
+.Root__top-container,
+.Root__top-container .encore-dark-theme,
+.Root__top-container .encore-base-set,
+.Root__top-container .encore-app-frame-set,
+#main-view,
+#main-view * {
+  --background-base: transparent !important;
+}
+
+.Root__top-container,
+#global-nav-bar,
+.Root__now-playing-bar,
+#Desktop_LeftSidebar_Id,
+#main-view,
+.Root__right-sidebar,
+#Desktop_LeftSidebar_Id nav > div,
+.YourLibraryX {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+#main-view,
+#Desktop_LeftSidebar_Id,
+.Root__right-sidebar {
+  border-radius: 0 !important;
+}
+
+.encore-dark-theme,
+.encore-dark-theme .encore-base-set,
+.encore-base-set {
+  --text-base: var(--inf-text) !important;
+  --text-subdued: var(--inf-sub) !important;
+  --text-bright-accent: var(--inf-fire) !important;
+  --essential-base: var(--inf-text) !important;
+  --essential-bright-accent: var(--inf-fire) !important;
+  --background-elevated-base: #120b0b !important;
+  --background-elevated-highlight: #1e0f0f !important;
+  --background-tinted-base: rgba(217, 210, 198, 0.08) !important;
+  --background-tinted-highlight: rgba(163, 13, 13, 0.4) !important;
+}
+
+.encore-internal-color-text-bright-accent {
+  color: var(--inf-fire) !important;
+}
+
+#main-view :is(.main-entityHeader-backgroundColor, .main-entityHeader-overlay, .playlist-playlist-actionBarBackground-background, .main-actionBarBackground-background, .main-home-homeHeader) {
+  display: none !important;
+}
+
+#main-view [data-testid="overscroll-background"] {
+  background: transparent !important;
+}
+
+/* la barra que Spotify fija arriba al bajar: opaca, para que las canciones no pasen por detrás del nombre */
+#main-view .main-topBar-background {
+  background: #0b0606 !important;
+  box-shadow: inset 0 -1px rgba(163, 13, 13, 0.6) !important;
+}
+
+#main-view .main-trackList-trackListHeader {
+  background: transparent !important;
+}
+
+html.inf-down #main-view .main-trackList-trackListHeader {
+  background: #0b0606 !important;
+}
+
+/* pantallas completas (cola ampliada, editor de mixes): con fondo propio */
+.Root__cinema-view,
+.Root__cinema-view > * {
+  --background-base: #050404 !important;
+}
+
+.Root__cinema-view {
+  background: #050404 !important;
+}
+
+/* todo recto, como cortado a cuchillo; los artistas siguen redondos */
+#main-view :is([data-encore-id="card"], [data-encore-id="chip"] > span, .view-homeShortcutsGrid-shortcut, [data-encore-id="buttonSecondary"], select, input),
+#Desktop_LeftSidebar_Id :is([data-encore-id="chip"] > span, [data-encore-id="listRow"], input),
+[data-encore-id="card"] :is(.main-cardImage-imageWrapper, .main-cardImage-imageWrapper > div, img):not(.main-cardImage-circular),
+.main-entityHeader-imageContainer,
+.main-entityHeader-imageContainer img,
+.main-nowPlayingBar-left img,
+.main-nowPlayingBar-left [data-testid="cover-art-container"],
+.main-nowPlayingBar-left [data-testid="cover-art-container"] *,
+.main-nowPlayingView-coverArtContainer img,
+.main-nowPlayingView-section,
+#main-view .main-trackList-rowImage {
+  border-radius: 0 !important;
+}
+
+/* ---------- Barra de arriba ---------- */
+#global-nav-bar input,
+#global-nav-bar .main-globalNav-link-icon {
+  background: rgba(12, 8, 8, 0.86) !important;
+  border-radius: 0 !important;
+  box-shadow: 0 0 0 1px var(--inf-line) !important;
+  color: var(--inf-text) !important;
+}
+
+#global-nav-bar input {
+  font-size: 18px !important;
+}
+
+#global-nav-bar input:focus,
+#global-nav-bar .main-globalNav-link-icon:hover {
+  box-shadow: 0 0 0 1px var(--inf-blood), 0 0 18px rgba(211, 20, 8, 0.45) !important;
+}
+
+/* ---------- Títulos ---------- */
+#main-view h1,
+#main-view h2,
+#main-view h2 *,
+#main-view [data-testid="adaptiveEntityTitle"] > *,
+#Desktop_LeftSidebar_Id .main-yourLibraryX-header h1,
+#Desktop_LeftSidebar_Id .main-yourLibraryX-header h1 * {
+  font-family: var(--inf-gothic) !important;
+  font-weight: 700 !important;
+  letter-spacing: 0 !important;
+  color: var(--inf-bone) !important;
+}
+
+#main-view h2,
+#main-view h2 * {
+  font-size: 34px !important;
+  line-height: 1.15 !important;
+}
+
+#main-view h1 {
+  text-shadow: 0 0 34px #000, 0 4px 14px #000;
+}
+
+#Desktop_LeftSidebar_Id .main-yourLibraryX-header h1,
+#Desktop_LeftSidebar_Id .main-yourLibraryX-header h1 * {
+  font-size: 28px !important;
+  line-height: 1.2 !important;
+}
+
+/* ---------- Inicio ---------- */
+.inf-hero {
+  grid-column: 1 / -1;
+  padding: clamp(28px, 7vh, 88px) 24px clamp(28px, 7vh, 78px) var(--inf-pad, 40px);
+  pointer-events: none;
+}
+
+#main-view .inf-hero h1 {
+  margin: 0;
+  font-size: clamp(58px, 6.1vw, 124px) !important;
+  line-height: 0.94 !important;
+  white-space: pre-line;
+}
+
+.view-homeShortcutsGrid-shortcut {
+  background: rgba(9, 6, 6, 0.84) !important;
+  box-shadow: 0 0 0 1px var(--inf-line) !important;
+  transition: none !important;
+}
+
+.view-homeShortcutsGrid-shortcut:is(:hover, .inf-now) {
+  background: linear-gradient(90deg, #a30d0d, #5c0606) !important;
+  box-shadow: none !important;
+}
+
+.view-homeShortcutsGrid-shortcut.inf-now .encore-internal-color-text-bright-accent {
+  color: #fff !important;
+}
+
+.view-homeShortcutsGrid-shortcut a {
+  font-size: 18px !important;
+  line-height: 1.15 !important;
+}
+
+/* ---------- Portadas: grabado en blanco y negro, y la que tocas se enciende en sangre ----------
+   (opción del menú del perfil: html.inf-color las deja en su color. Las que ponen los vídeos Canvas no se tocan) */
+html:not(.inf-color) :is(
+  [data-encore-id="card"] .main-cardImage-imageWrapper img,
+  [data-encore-id="card"] img.main-image-image,
+  .view-homeShortcutsGrid-shortcut img,
+  #Desktop_LeftSidebar_Id [data-encore-id="listRow"] img,
+  .main-nowPlayingBar-left img,
+  .Root__right-sidebar img,
+  #main-view img.main-image-image,
+  .main-entityHeader-imageContainer img
+) {
+  filter: grayscale(1) contrast(1.15);
+}
+
+[data-encore-id="card"],
+[data-encore-id="card"]:hover {
+  background: transparent !important;
+}
+
+[data-encore-id="card"] .main-cardImage-imageWrapper {
+  position: relative;
+  isolation: isolate;
+  background: #0d0808 !important;
+  box-shadow: none !important;
+}
+
+[data-encore-id="card"] .main-cardImage-imageWrapper::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: #f01c10;
+  mix-blend-mode: multiply;
+  opacity: 0;
+}
+
+[data-encore-id="card"]:hover .main-cardImage-imageWrapper::after {
+  opacity: 1;
+}
+
+[data-encore-id="card"]:hover .main-cardImage-imageWrapper {
+  box-shadow: 0 0 11px 1px rgba(230, 24, 12, 0.6) !important;
+}
+
+[data-encore-id="card"] [data-encore-id="cardTitle"] {
+  font-size: 19px !important;
+  line-height: 1.2 !important;
+}
+
+[data-encore-id="card"]:hover [data-encore-id="cardTitle"],
+[data-encore-id="card"]:hover [data-encore-id="cardTitle"] * {
+  color: var(--inf-fire) !important;
+}
+
+[data-encore-id="cardSubtitle"],
+[data-encore-id="cardSubtitle"] * {
+  font-size: 15px !important;
+}
+
+/* ---------- Biblioteca ---------- */
+[data-encore-id="chip"] > span {
+  background: rgba(12, 8, 8, 0.7) !important;
+  color: var(--inf-text) !important;
+  border-radius: 0 !important;
+  box-shadow: inset 0 0 0 1px var(--inf-line) !important;
+  font-size: 16px !important;
+}
+
+[data-encore-id="chip"]:hover > span {
+  box-shadow: inset 0 0 0 1px var(--inf-blood) !important;
+}
+
+[data-encore-id="chip"][aria-checked="true"] > span,
+[data-encore-id="chip"][aria-selected="true"] > span {
+  background: #8f0b0b !important;
+  color: #fff !important;
+  box-shadow: none !important;
+}
+
+#Desktop_LeftSidebar_Id [data-encore-id="listRowTitle"] {
+  font-size: 18px !important;
+  line-height: 1.25 !important;
+}
+
+#Desktop_LeftSidebar_Id [data-encore-id="listRowSubtitle"],
+#Desktop_LeftSidebar_Id [data-encore-id="listRowSubtitle"] * {
+  font-size: 15px !important;
+}
+
+#Desktop_LeftSidebar_Id [data-encore-id="listRow"]:hover {
+  background: linear-gradient(90deg, rgba(150, 8, 8, 0.34), rgba(150, 8, 8, 0)) !important;
+}
+
+#Desktop_LeftSidebar_Id [data-encore-id="listRow"].inf-now {
+  background: linear-gradient(90deg, rgba(150, 8, 8, 0.68), rgba(150, 8, 8, 0)) !important;
+}
+
+/* el número romano de cada lista (theme.js lo escribe en data-inf-n). No ocupa sitio ni recibe clics */
+#Desktop_LeftSidebar_Id [data-inf-n] {
+  position: relative;
+  padding-right: 52px !important;
+}
+
+#Desktop_LeftSidebar_Id [data-inf-n]::before {
+  content: attr(data-inf-n);
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  font: 16px/1 "IM Fell English SC", Georgia, serif;
+  color: var(--inf-text);
+  opacity: 0.38;
+  pointer-events: none;
+}
+
+#Desktop_LeftSidebar_Id [data-inf-n].inf-now::before {
+  color: var(--inf-fire);
+  opacity: 1;
+}
+
+html.inf-lib-narrow #Desktop_LeftSidebar_Id [data-inf-n]::before {
+  display: none;
+}
+
+html.inf-lib-narrow #Desktop_LeftSidebar_Id [data-inf-n] {
+  padding-right: 8px !important;
+}
+
+/* ---------- Listas de canciones ---------- */
+#main-view [role="row"] > div {
+  border-radius: 0 !important;
+}
+
+#main-view [role="row"]:not([aria-rowindex="1"]) > div:hover {
+  background: linear-gradient(90deg, rgba(150, 8, 8, 0.36), rgba(150, 8, 8, 0.06)) !important;
+}
+
+#main-view [role="row"] [aria-selected="true"],
+#main-view [role="row"][aria-selected="true"] > div {
+  background: linear-gradient(90deg, rgba(150, 8, 8, 0.7), rgba(150, 8, 8, 0.16)) !important;
+}
+
+#main-view [data-testid="tracklist-row"] [data-encore-id="text"] {
+  font-size: 17px !important;
+}
+
+/* ---------- Cabeceras ---------- */
+#main-view .main-entityHeader-imageContainer {
+  box-shadow: 0 0 60px rgba(150, 0, 0, 0.45) !important;
+}
+
+/* la foto del artista se funde con el negro y pierde el degradado de Spotify, que terminaba en recto */
+#main-view [data-testid="background-image"] ~ * {
+  display: none !important;
+}
+
+#main-view [data-testid="background-image"] {
+  opacity: 0.62;
+  -webkit-mask: none;
+  mask: none;
+}
+
+html:not(.inf-color) #main-view [data-testid="background-image"] {
+  filter: grayscale(1) contrast(1.1);
+}
+
+/* ---------- Botones ---------- */
+/* sol negro con corona de fuego: todos los de reproducir (theme.js marca con .inf-sun los principales sin texto) */
+#main-view [data-encore-id="buttonPrimary"].inf-sun > span,
+[data-testid="play-button"] > span,
+[data-testid="control-button-playpause"] {
+  background: #060303 !important;
+  color: #ffe9df !important;
+  border: 0 !important;
+  border-radius: 50% !important;
+  box-shadow: 0 0 0 1px #ffb08a, 0 0 7px 2px #ff4a22, 0 0 22px 6px rgba(225, 20, 8, 0.75) !important;
+}
+
+#main-view [data-encore-id="buttonPrimary"].inf-sun:hover > span,
+[data-testid="play-button"]:hover > span,
+[data-testid="control-button-playpause"]:hover {
+  box-shadow: 0 0 0 1px #ffd9c4, 0 0 9px 3px #ff5a2c, 0 0 32px 9px rgba(240, 30, 10, 0.9) !important;
+}
+
+[data-testid="control-button-playpause"] > span {
+  background: transparent !important;
+  color: #ffe9df !important;
+  box-shadow: none !important;
+}
+
+:is([data-testid="play-button"], .inf-sun, [data-testid="control-button-playpause"]) svg {
+  fill: currentColor !important;
+}
+
+[data-encore-id="buttonPrimary"].inf-txt > span {
+  background: #8f0b0b !important;
+  color: #fff !important;
+  border-radius: 0 !important;
+}
+
+[data-encore-id="buttonPrimary"].inf-txt:hover > span {
+  background: #c01208 !important;
+}
+
+[data-encore-id="buttonSecondary"] {
+  border-radius: 0 !important;
+}
+
+#main-view :is(select, .main-dropDown-dropDown) {
+  background-color: #120b0b !important;
+  color: var(--inf-text) !important;
+  border: 1px solid var(--inf-line) !important;
+}
+
+/* ---------- Menús y ventanas ---------- */
+#context-menu [role="menu"],
+[data-tippy-root] [role="menu"],
+.main-contextMenu-menu {
+  background: #0d0707 !important;
+  border-radius: 0 !important;
+  box-shadow: 0 0 0 1px rgba(163, 13, 13, 0.6), 0 18px 50px #000 !important;
+}
+
+.main-contextMenu-menuItemButton {
+  border-radius: 0 !important;
+}
+
+.main-contextMenu-menuItemButton:is(:hover, :focus, [aria-expanded="true"]) {
+  background: #6d0808 !important;
+  color: #fff !important;
+}
+
+.GenericModal,
+.GenericModal__overlay > div > div {
+  border-radius: 0 !important;
+}
+
+.os-scrollbar .os-scrollbar-handle {
+  background: rgba(163, 13, 13, 0.7) !important;
+  border-radius: 0 !important;
+}
+
+/* ---------- Reproductor ---------- */
+[data-testid="now-playing-bar"] {
+  background: linear-gradient(transparent, var(--inf-black) 30%) !important;
+}
+
+[data-testid="now-playing-widget-v2"] [data-testid="context-item-link"],
+[data-testid="now-playing-widget-v2"] [data-testid="context-item-link"] * {
+  font-size: 18px !important;
+  line-height: 1.25 !important;
+  color: var(--inf-text) !important;
+}
+
+[data-testid="now-playing-bar"] button[aria-checked="true"]:not([data-testid="control-button-playpause"]) {
+  color: var(--inf-fire) !important;
+}
+
+[data-testid="playback-position"],
+[data-testid="playback-duration"] {
+  font-size: 15px !important;
+}
+
+/* la barra de progreso, una hoja que se afila hacia el final. Si una extensión la cambia, theme.js pone
+   .inf-yield-progress y el tema se aparta */
+html:not(.inf-yield-progress) .playback-bar .progress-bar {
+  --progress-bar-height: 6px !important;
+}
+
+html:not(.inf-yield-progress) .playback-bar .x-progressBar-progressBarBg {
+  background: transparent !important;
+}
+
+html:not(.inf-yield-progress) .playback-bar .x-progressBar-progressBarBg::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(217, 210, 198, 0.24);
+  clip-path: polygon(0 0, 100% 35%, 100% 65%, 0 100%);
+}
+
+html:not(.inf-yield-progress) .playback-bar .x-progressBar-sliderArea {
+  border-radius: 0 !important;
+  clip-path: polygon(0 0, 100% 35%, 100% 65%, 0 100%);
+}
+
+html:not(.inf-yield-progress) .playback-bar .x-progressBar-fillColor {
+  background: linear-gradient(90deg, #4d0404, #d31408 85%, #ffb27a) !important;
+  border-radius: 0 !important;
+}
+
+html:not(.inf-yield-progress) .playback-bar .progress-bar__slider {
+  background: #ffd9c4 !important;
+  box-shadow: 0 0 8px 2px #ff4a22 !important;
+}
+
+.main-nowPlayingBar-volumeBar .x-progressBar-fillColor {
+  background: var(--inf-text) !important;
+}
+
+/* ---------- Panel derecho ---------- */
+/* (el vídeo Canvas se queda como lo pone Spotify) */
+.main-nowPlayingView-headerContainerV2 [data-encore-id="text"],
+.main-nowPlayingView-headerContainerV2 a,
+.main-trackInfo-name > .main-trackInfo-overlay [data-encore-id="text"],
+.main-trackInfo-name > .main-trackInfo-overlay a {
+  font-family: var(--inf-gothic) !important;
+  font-weight: 700 !important;
+  color: var(--inf-bone) !important;
+}
+
+.main-nowPlayingView-headerContainerV2 [data-encore-id="text"],
+.main-nowPlayingView-headerContainerV2 a {
+  font-size: 23px !important;
+  line-height: 1.2 !important;
+}
+
+.Root__right-sidebar .main-nowPlayingView-section {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+/* ---------- Letras ---------- */
+#main-view,
+#main-view *,
+[data-testid="lyrics-npv-section"],
+[data-testid="lyrics-npv-section"] * {
+  --lyrics-color-background: transparent !important;
+  --lyrics-color-active: var(--inf-fire) !important;
+  --lyrics-color-inactive: rgba(217, 210, 198, 0.42) !important;
+  --lyrics-color-passed: rgba(217, 210, 198, 0.7) !important;
+  --lyrics-color-messaging: var(--inf-sub) !important;
+}
+
+.lyrics-lyrics-background,
+.lyrics-lyrics-container {
+  background: transparent !important;
+}
+
+/* ---------- Barra de abajo con muchos botones de extensiones ----------
+   1) si no caben en una fila, pasan a dos; 2) si ni así, la derecha toma sitio de la izquierda (.inf-bar-tight);
+   3) y si no, botones más compactos (.inf-bar-tighter). Lo mide theme.js */
+.main-nowPlayingBar-right {
+  min-width: 0 !important;
+}
+
+.main-nowPlayingBar-extraControls {
+  flex: 0 1 auto !important;
+  flex-wrap: wrap !important;
+  justify-content: flex-end !important;
+  align-content: center;
+  min-width: 0 !important;
+}
+
+.main-nowPlayingBar-extraControls > * {
+  flex-shrink: 0;
+}
+
+html.inf-bar-tight .main-nowPlayingBar-left {
+  flex: 0 1 auto !important;
+  width: auto !important;
+  min-width: 170px !important;
+  max-width: 30%;
+}
+
+html.inf-bar-tight .main-nowPlayingBar-right {
+  flex: 1 1 0 !important;
+  width: auto !important;
+}
+
+html.inf-bar-tighter .main-nowPlayingBar-extraControls button {
+  min-width: 26px !important;
+  width: 26px !important;
+  height: 26px !important;
+  min-height: 26px !important;
+  padding: 0 !important;
+}
+
+/* el fondo de colores de Spicy Lyrics en el panel derecho, muy tenue */
+.Root__right-sidebar canvas.spicy-dynamic-bg {
+  opacity: 0.12 !important;
+}
+
+/* la foto de "Sobre el artista" va de fondo en estas cajas */
+html:not(.inf-color) .main-nowPlayingView-aboutArtist > div > div:first-child > div:first-child {
+  filter: grayscale(1) contrast(1.15);
+}
+
+/* esquinas que quedaban redondas */
+#Desktop_LeftSidebar_Id .x-entityImage-imageContainer,
+.main-entityHeader-image,
+.main-nowPlayingView-aboutArtist > div,
+.main-nowPlayingView-coverArtContainer,
+.main-nowPlayingView-coverArtContainer *,
+#global-nav-bar .main-globalNav-link-icon > span {
+  border-radius: 0 !important;
+}
+
+/* el artista de la canción, en la letra de siempre */
+.main-nowPlayingView-contextItemInfo .main-trackInfo-artists,
+.main-nowPlayingView-contextItemInfo .main-trackInfo-artists * {
+  font-family: var(--encore-body-font-stack) !important;
+  color: var(--inf-sub) !important;
+}
+
+.main-trackInfo-name > .main-trackInfo-overlay [data-encore-id="text"] {
+  font-size: 32px !important;
+  line-height: 1.15 !important;
+}
+
+/* títulos en mayúsculas (los marca theme.js): la gótica así no se lee */
+#main-view .inf-caps:is(h1, h2, [data-testid="adaptiveEntityTitle"] > *),
+#main-view .inf-caps:is(h1, h2) *,
+.main-nowPlayingView-headerContainerV2 .inf-caps,
+.main-nowPlayingView-headerContainerV2 .inf-caps a,
+.main-nowPlayingView-contextItemInfo .inf-caps [data-encore-id="text"],
+.main-nowPlayingView-contextItemInfo .inf-caps a {
+  font-family: "IM Fell English", Georgia, serif !important;
+}
+
+/* la foto del artista está fija detrás de la página: al bajar se apaga para que no tape las canciones */
+#main-view [data-testid="background-image"] {
+  transition: opacity 0.4s ease;
+}
+
+html.inf-down #main-view [data-testid="background-image"] {
+  opacity: 0.08 !important;
+}
+
+/* los botones rojos con texto no llevan aros ni adornos de Spotify ("Mix") */
+[data-encore-id="buttonPrimary"].inf-txt > span {
+  box-shadow: none !important;
+}
+
+[data-encore-id="buttonPrimary"].inf-txt > span::after {
+  display: none !important;
+}
+
+/* el sol negro del reproductor, más grande que los demás botones */
+[data-testid="control-button-playpause"] {
+  width: 42px !important;
+  height: 42px !important;
+  min-width: 42px !important;
+  min-height: 42px !important;
+  margin: 0 8px;
+  padding: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+[data-testid="control-button-playpause"] > span {
+  width: 100% !important;
+  height: 100% !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+[data-testid="control-button-playpause"] svg {
+  width: 19px !important;
+  height: 19px !important;
+}
+
+.player-controls__buttons,
+.player-controls__left,
+.player-controls__right {
+  align-items: center !important;
+}
+
+/* la foto del artista se funde por los cuatro lados: la máscara va en su caja, que coincide con el panel */
+#main-view .before-scroll-node > div {
+  -webkit-mask: linear-gradient(180deg, transparent 0, #000 110px, #000 40%, transparent 94%), linear-gradient(90deg, transparent 0, #000 9%, #000 91%, transparent);
+  -webkit-mask-composite: source-in;
+  mask: linear-gradient(180deg, transparent 0, #000 110px, #000 40%, transparent 94%), linear-gradient(90deg, transparent 0, #000 9%, #000 91%, transparent);
+  mask-composite: intersect;
+}
+
+/* la gota de sangre: portadas en color (llena) o en blanco y negro (vacía) */
+.inf-drop {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--inf-sub);
+  cursor: pointer;
+}
+
+.inf-drop svg {
+  overflow: visible;
+}
+
+/* el iconito de lo que suena es una imagen verde de Spotify: pasa a rojo */
+.view-homeShortcutsGrid-equaliserImage {
+  filter: hue-rotate(228deg) saturate(1.6) !important;
+}
+
+.inf-drop path {
+  fill: transparent;
+  stroke: currentColor;
+  stroke-width: 1.5;
+}
+
+.inf-drop:hover {
+  color: var(--inf-bone);
+}
+
+.inf-drop[aria-pressed="true"] {
+  color: var(--inf-fire);
+}
+
+.inf-drop[aria-pressed="true"] path {
+  fill: currentColor;
+}
+
+/* ========== Siluetas góticas ========== */
+/* Botones con forma de ventana de catedral: un dibujo SVG partido en tres (extremo, centro que se estira, extremo) con
+   border-image, así vale para cualquier ancho y no cambia el tamaño del botón. theme.js marca con .inf-gate los que
+   llevan texto */
+:root:root {
+  --inf-gate-off: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='58' height='32'%3E%3Cpath d='M19 0.75H39C44.1 0.1 49.2 3.8 46.4 8.1C48 9.9 49.2 14.2 56.9 16C49.2 17.8 48 22.1 46.4 23.9C49.2 28.2 44.1 31.9 39 31.3H19C13.9 31.9 8.8 28.2 11.6 23.9C10 22.1 8.8 17.8 1.1 16C8.8 14.2 10 9.9 11.6 8.1C8.8 3.8 13.9 0.1 19 0.8Z' fill='rgba(12,8,8,.8)' stroke='rgba(217,210,198,.36)'/%3E%3C/svg%3E");
+  --inf-tile-off: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='60'%3E%3Cpath d='M0.75 0.75H20C29.8 -0.4 39.7 6.6 34.3 14.8C37.2 18.3 39.7 26.5 54.4 30C39.7 33.5 37.2 41.7 34.3 45.2C39.7 53.4 29.8 60.4 20 59.3H0.75Z' fill='rgba(12,8,8,.8)' stroke='rgba(217,210,198,.36)'/%3E%3C/svg%3E");
+  --inf-gate-hover: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='58' height='32'%3E%3Cpath d='M19 0.75H39C44.1 0.1 49.2 3.8 46.4 8.1C48 9.9 49.2 14.2 56.9 16C49.2 17.8 48 22.1 46.4 23.9C49.2 28.2 44.1 31.9 39 31.3H19C13.9 31.9 8.8 28.2 11.6 23.9C10 22.1 8.8 17.8 1.1 16C8.8 14.2 10 9.9 11.6 8.1C8.8 3.8 13.9 0.1 19 0.8Z' fill='rgba(60,8,8,.8)' stroke='%23d31408'/%3E%3C/svg%3E");
+  --inf-tile-hover: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='60'%3E%3Cpath d='M0.75 0.75H20C29.8 -0.4 39.7 6.6 34.3 14.8C37.2 18.3 39.7 26.5 54.4 30C39.7 33.5 37.2 41.7 34.3 45.2C39.7 53.4 29.8 60.4 20 59.3H0.75Z' fill='rgba(60,8,8,.8)' stroke='%23d31408'/%3E%3C/svg%3E");
+  --inf-gate-on: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='58' height='32'%3E%3ClinearGradient id='g' gradientUnits='userSpaceOnUse' x1='19' y1='0' x2='39' y2='0'%3E%3Cstop stop-color='%23a30d0d'/%3E%3Cstop offset='1' stop-color='%236a0707'/%3E%3C/linearGradient%3E%3Cpath d='M19 0.75H39C44.1 0.1 49.2 3.8 46.4 8.1C48 9.9 49.2 14.2 56.9 16C49.2 17.8 48 22.1 46.4 23.9C49.2 28.2 44.1 31.9 39 31.3H19C13.9 31.9 8.8 28.2 11.6 23.9C10 22.1 8.8 17.8 1.1 16C8.8 14.2 10 9.9 11.6 8.1C8.8 3.8 13.9 0.1 19 0.8Z' fill='url(%23g)' stroke='none'/%3E%3C/svg%3E");
+  --inf-tile-on: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='60'%3E%3ClinearGradient id='g' gradientUnits='userSpaceOnUse' x1='0' y1='0' x2='20' y2='0'%3E%3Cstop stop-color='%23a30d0d'/%3E%3Cstop offset='1' stop-color='%236a0707'/%3E%3C/linearGradient%3E%3Cpath d='M0.75 0.75H20C29.8 -0.4 39.7 6.6 34.3 14.8C37.2 18.3 39.7 26.5 54.4 30C39.7 33.5 37.2 41.7 34.3 45.2C39.7 53.4 29.8 60.4 20 59.3H0.75Z' fill='url(%23g)' stroke='none'/%3E%3C/svg%3E");
+  --inf-wing: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='23.5 -35 75 52'%3E%3Cpath d='M20 -7C30 -13 36 -27 52 -33C50 -26 54 -22 66 -20C78 -18 88 -10 96 4C86 -2 78 -1 73 6C67 0 59 1 55 10C49 3 41 4 37 13C33 8 27 7 20 9Z' fill='%238a0c0c' stroke='%23ff4a35' stroke-opacity='.8'/%3E%3Cpath d='M52 -33C50 -18 52 -5 55 10M52 -33C60 -20 68 -8 73 6M52 -33C44 -18 39 -2 37 13' fill='none' stroke='%231a0202' stroke-width='1.5'/%3E%3C/svg%3E");
+  --inf-wing-left: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-98.5 -35 75 52'%3E%3Cg transform='scale(-1,1)'%3E%3Cpath d='M20 -7C30 -13 36 -27 52 -33C50 -26 54 -22 66 -20C78 -18 88 -10 96 4C86 -2 78 -1 73 6C67 0 59 1 55 10C49 3 41 4 37 13C33 8 27 7 20 9Z' fill='%238a0c0c' stroke='%23ff4a35' stroke-opacity='.8'/%3E%3Cpath d='M52 -33C50 -18 52 -5 55 10M52 -33C60 -20 68 -8 73 6M52 -33C44 -18 39 -2 37 13' fill='none' stroke='%231a0202' stroke-width='1.5'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+[data-encore-id="chip"] > span,
+[data-encore-id="buttonPrimary"].inf-txt > span,
+.inf-gate {
+  position: relative;
+  isolation: isolate;
+  overflow: visible !important;
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+
+[data-encore-id="chip"] > span::before,
+[data-encore-id="buttonPrimary"].inf-txt > span::before,
+.inf-gate::before {
+  content: "" !important;
+  display: block !important;
+  position: absolute !important;
+  z-index: -1;
+  inset: 0 -4px !important;
+  box-sizing: border-box;
+  width: auto !important;
+  height: auto !important;
+  margin: 0 !important;
+  opacity: 1 !important;
+  transform: none !important;
+  background: none !important;
+  border: 0 solid transparent;
+  border-width: 0 19px !important;
+  border-radius: 0 !important;
+  border-image: var(--inf-gate-off) 0 19 fill stretch;
+  pointer-events: none;
+}
+
+[data-encore-id="chip"]:hover > span::before,
+.inf-gate:hover::before {
+  border-image-source: var(--inf-gate-hover);
+}
+
+[data-encore-id="chip"]:is([aria-checked="true"], [aria-selected="true"]) > span::before,
+[data-encore-id="buttonPrimary"].inf-txt > span::before {
+  border-image-source: var(--inf-gate-on);
+}
+
+[data-encore-id="buttonPrimary"].inf-txt:hover > span {
+  background: transparent !important;
+}
+
+[data-encore-id="buttonPrimary"].inf-txt:hover > span::before {
+  filter: brightness(1.3);
+}
+
+/* accesos del inicio: rectos por la portada y en punta por la derecha */
+.view-homeShortcutsGrid-shortcut,
+.view-homeShortcutsGrid-shortcut:is(:hover, .inf-now) {
+  position: relative;
+  isolation: isolate;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.view-homeShortcutsGrid-shortcut::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  box-sizing: border-box;
+  border: 0 solid transparent;
+  border-right-width: 36px;
+  border-image: var(--inf-tile-off) 0 36 0 0 fill stretch;
+  pointer-events: none;
+}
+
+.view-homeShortcutsGrid-shortcut:is(:hover, .inf-now)::before {
+  border-image-source: var(--inf-tile-on);
+}
+
+/* el elegido: sin el cuadrado rojo de debajo */
+[data-encore-id="chip"]:is([aria-checked="true"], [aria-selected="true"]):is(:hover, :not(:hover)) > span {
+  background: transparent !important;
+}
+
+/* «Mezclar» activo: sin el aro animado y en rojo */
+.inf-ring {
+  display: none !important;
+}
+
+.inf-gate-lit::before {
+  border-image-source: var(--inf-gate-on);
+}
+
+.inf-gate-lit {
+  color: #fff !important;
+}
+
+/* insignia de verificado en rojo */
+[data-encore-id="verifiedBadge"],
+[data-encore-id="verifiedBadge"] path {
+  fill: var(--inf-fire) !important;
+}
+
+#main-view .x-entityImage-xsmall:not(.x-entityImage-circle) {
+  border-radius: 0 !important;
+}
+
+.view-homeShortcutsGrid-shortcut.inf-now .view-homeShortcutsGrid-equaliserImage {
+  filter: brightness(0) invert(1) !important;
+}
+
+#Desktop_PanelContainer_Id.spicy-dynamic-bg-in-this {
+  border-radius: 0 !important;
+}
+
+/* el texto de los accesos no llega a la punta */
+.view-homeShortcutsGrid-shortcut .view-homeShortcutsGrid-main {
+  box-sizing: border-box;
+  padding-right: min(26px, 7%) !important;
+}
+
+/* alas de murciélago a los lados del botón de reproducir de abajo; baten despacio mientras suena la música */
+[data-testid="control-button-playpause"] {
+  position: relative !important;
+  overflow: visible !important;
+}
+
+@media (min-width: 1150px) {
+  html:not(.inf-bar-tight) [data-testid="control-button-playpause"] {
+    margin: 0 58px !important;
+  }
+
+  html:not(.inf-bar-tight) [data-testid="control-button-playpause"]::before,
+  html:not(.inf-bar-tight) [data-testid="control-button-playpause"]::after {
+    content: "" !important;
+    display: block !important;
+    position: absolute !important;
+    top: -9px !important;
+    bottom: auto !important;
+    left: calc(100% - 1px) !important;
+    right: auto !important;
+    width: 63px !important;
+    height: 44px !important;
+    margin: 0 !important;
+    border-radius: 0 !important;
+    opacity: 1 !important;
+    background: var(--inf-wing) center / contain no-repeat !important;
+    transform-origin: 0 60%;
+    pointer-events: none;
+    animation: inf-flap 1.5s ease-in-out infinite alternate paused;
+  }
+
+  html:not(.inf-bar-tight) [data-testid="control-button-playpause"]::before {
+    left: auto !important;
+    right: calc(100% - 1px) !important;
+    background-image: var(--inf-wing-left) !important;
+    transform-origin: 100% 60%;
+    animation-name: inf-flap-left;
+  }
+
+  html.inf-playing:not(.inf-bar-tight) [data-testid="control-button-playpause"]::before,
+  html.inf-playing:not(.inf-bar-tight) [data-testid="control-button-playpause"]::after {
+    animation-play-state: running;
+  }
+}
+
+@keyframes inf-flap {
+  from { transform: rotate(5deg) scaleY(0.88); }
+  to { transform: rotate(-8deg) scaleY(1.04); }
+}
+
+@keyframes inf-flap-left {
+  from { transform: rotate(-5deg) scaleY(0.88); }
+  to { transform: rotate(8deg) scaleY(1.04); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-testid="control-button-playpause"]::before,
+  [data-testid="control-button-playpause"]::after {
+    animation-play-state: paused !important;
+  }
+}
