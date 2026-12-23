@@ -535,7 +535,7 @@
   on(root, "mouseleave", libClose);
 
   try {
-    menuItem("Vice Sunset: biblioteca escondida (sale al pasar el ratón)", hoverLib, (it) => { hoverLib = !hoverLib; write("vicesunset:hoverlib", hoverLib ? "1" : "0"); root.classList.toggle("vs-hover-lib", hoverLib); it.setState(hoverLib); }).register();
+    menuItem((document.documentElement.lang || navigator.language || "en").startsWith("es") ? "Vice Sunset: biblioteca escondida (sale al pasar el ratón)" : "Vice Sunset: hidden library (hover the edge to open it)", hoverLib, (it) => { hoverLib = !hoverLib; write("vicesunset:hoverlib", hoverLib ? "1" : "0"); root.classList.toggle("vs-hover-lib", hoverLib); it.setState(hoverLib); }, '<path d="M1.75 2h12.5v12H1.75zM6 2v12M8.9 8h3.6M11 6.2 12.7 8 11 9.8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>').register();
   } catch {}
   window.__viceSunset = { tintSpicy, render: () => render(performance.now()), scale: (s) => { SCALE = s; resize(); paintPalms(); } };
 
@@ -622,7 +622,7 @@
       if (window.__srpictusCountMenu) return;
       if (!window.Spicetify?.Menu?.Item) { window.setTimeout(addMenu, 1000); return; }
       window.__srpictusCountMenu = true;
-      try { new Spicetify.Menu.Item("Anonymous usage stats", ls.getItem("srpictus:nocount") !== "1", (it) => { const on = ls.getItem("srpictus:nocount") === "1"; ls.setItem("srpictus:nocount", on ? "0" : "1"); it.setState(on); }).register(); } catch {}
+      try { new Spicetify.Menu.Item((document.documentElement.lang || navigator.language || "en").startsWith("es") ? "Estadísticas de uso anónimas" : "Anonymous usage stats", ls.getItem("srpictus:nocount") !== "1", (it) => { const on = ls.getItem("srpictus:nocount") === "1"; ls.setItem("srpictus:nocount", on ? "0" : "1"); it.setState(on); }, '<path d="M1 9h3.5v6H1zM6.25 1h3.5v14h-3.5zM11.5 5.5H15V15h-3.5z"/>').register(); } catch {}
     })();
     if (ls.getItem("srpictus:nocount") === "1" || ls.getItem(key) === day) return;
     let uid = ls.getItem("srpictus:uid");

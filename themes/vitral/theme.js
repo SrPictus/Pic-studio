@@ -764,7 +764,7 @@
       if (window.__srpictusCountMenu) return;
       if (!window.Spicetify?.Menu?.Item) { window.setTimeout(addMenu, 1000); return; }
       window.__srpictusCountMenu = true;
-      try { new Spicetify.Menu.Item("Anonymous usage stats", ls.getItem("srpictus:nocount") !== "1", (it) => { const on = ls.getItem("srpictus:nocount") === "1"; ls.setItem("srpictus:nocount", on ? "0" : "1"); it.setState(on); }).register(); } catch {}
+      try { new Spicetify.Menu.Item((document.documentElement.lang || navigator.language || "en").startsWith("es") ? "Estadísticas de uso anónimas" : "Anonymous usage stats", ls.getItem("srpictus:nocount") !== "1", (it) => { const on = ls.getItem("srpictus:nocount") === "1"; ls.setItem("srpictus:nocount", on ? "0" : "1"); it.setState(on); }, '<path d="M1 9h3.5v6H1zM6.25 1h3.5v14h-3.5zM11.5 5.5H15V15h-3.5z"/>').register(); } catch {}
     })();
     if (ls.getItem("srpictus:nocount") === "1" || ls.getItem(key) === day) return;
     let uid = ls.getItem("srpictus:uid");

@@ -231,7 +231,7 @@ void main(){
   }
   setMode(mode);
   try {
-    menuItem("Starry Night: cielo pintado / cuadro", false, () => setMode(mode === "cuadro" ? "pintado" : "cuadro")).register();
+    menuItem((document.documentElement.lang || navigator.language || "en").startsWith("es") ? "Starry Night: cielo pintado / cuadro" : "Starry Night: painted sky / original painting", false, () => setMode(mode === "cuadro" ? "pintado" : "cuadro"), '<path fill-rule="evenodd" d="M.75.75h14.5v14.5H.75zM2.25 2.25v11.5h11.5V2.25zM3.250 12.750 6.500 8l2.200 2.700L10.300 9l2.450 3.750zM10.600 4a1.700 1.700 0 1 0 0 3.400 1.700 1.700 0 0 0 0-3.400z"/>').register();
   } catch {}
 
   // ---------- Portada al óleo ----------
@@ -881,10 +881,10 @@ void main(){
   on(document.documentElement, "mouseleave", libClose);
   // Desde el menú del perfil se pueden apagar las luciérnagas y estrellas fugaces, o solo la estela del cursor
   try {
-    menuItem("Starry Night: luciérnagas y estrellas fugaces", fxOn, (it) => { fxOn = !fxOn; write("remolino:fx", fxOn ? "1" : "0"); it.setState(fxOn); }).register();
-    menuItem("Starry Night: estela del pincel", trailOn, (it) => { trailOn = !trailOn; write("remolino:trail", trailOn ? "1" : "0"); it.setState(trailOn); }).register();
-    menuItem("Starry Night: biblioteca escondida (sale al pasar el ratón)", hoverLib, (it) => { hoverLib = !hoverLib; write("remolino:hoverlib", hoverLib ? "1" : "0"); document.documentElement.classList.toggle("nv-hover-lib", hoverLib); it.setState(hoverLib); }).register();
-    menuItem("Starry Night: portada de las listas (fondo / al lado)", false, () => setCoverMode(coverMode === "fondo" ? "lado" : "fondo")).register();
+    menuItem((document.documentElement.lang || navigator.language || "en").startsWith("es") ? "Starry Night: luciérnagas y estrellas fugaces" : "Starry Night: fireflies and shooting stars", fxOn, (it) => { fxOn = !fxOn; write("remolino:fx", fxOn ? "1" : "0"); it.setState(fxOn); }, '<path d="M6 2.2c.7 4 1.9 5.2 5.9 5.9-4 .7-5.2 1.9-5.9 5.9C5.3 10 4.1 8.8.1 8.1 4.1 7.4 5.3 6.2 6 2.2ZM12.7.3c.3 1.9.9 2.5 2.8 2.8-1.9.3-2.5.9-2.8 2.8-.3-1.9-.9-2.5-2.8-2.8 1.9-.3 2.5-.9 2.8-2.8ZM12.9 10.5c.25 1.5.7 2 2.2 2.2-1.5.25-2 .7-2.2 2.2-.25-1.5-.7-2-2.2-2.2 1.5-.25 2-.7 2.2-2.2Z"/>').register();
+    menuItem((document.documentElement.lang || navigator.language || "en").startsWith("es") ? "Starry Night: estela del pincel" : "Starry Night: paintbrush trail", trailOn, (it) => { trailOn = !trailOn; write("remolino:trail", trailOn ? "1" : "0"); it.setState(trailOn); }, '<path d="M15.3.7c-.7-.7-1.7-.4-2.4.2L6.2 7.3l2.5 2.5 6.4-6.7c.6-.7.9-1.7.2-2.4ZM5 8.5c-1.7.1-2.7 1.3-2.9 2.9-.1 1.1-.6 1.9-1.6 2.4 2.7 1.9 7.1 1.3 7-2.8Z"/>').register();
+    menuItem((document.documentElement.lang || navigator.language || "en").startsWith("es") ? "Starry Night: biblioteca escondida (sale al pasar el ratón)" : "Starry Night: hidden library (hover the edge to open it)", hoverLib, (it) => { hoverLib = !hoverLib; write("remolino:hoverlib", hoverLib ? "1" : "0"); document.documentElement.classList.toggle("nv-hover-lib", hoverLib); it.setState(hoverLib); }, '<path d="M1.75 2h12.5v12H1.75zM6 2v12M8.9 8h3.6M11 6.2 12.7 8 11 9.8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>').register();
+    menuItem((document.documentElement.lang || navigator.language || "en").startsWith("es") ? "Starry Night: portada de las listas (fondo / al lado)" : "Starry Night: playlist cover (background / beside the title)", false, () => setCoverMode(coverMode === "fondo" ? "lado" : "fondo"), '<path d="M.75 3.250h6.500v9.500H.75zM9 3.750h6.250v1.500H9zM9 7.250h6.250v1.500H9zM9 10.750h4.250v1.500H9z"/>').register();
   } catch {}
   window.__remolino = { setMode, get mode() { return mode; }, meteor: () => launchMeteor(performance.now()), tintSpicy, setCoverMode };
 
@@ -973,7 +973,7 @@ void main(){
       if (window.__srpictusCountMenu) return;
       if (!window.Spicetify?.Menu?.Item) { window.setTimeout(addMenu, 1000); return; }
       window.__srpictusCountMenu = true;
-      try { new Spicetify.Menu.Item("Anonymous usage stats", ls.getItem("srpictus:nocount") !== "1", (it) => { const on = ls.getItem("srpictus:nocount") === "1"; ls.setItem("srpictus:nocount", on ? "0" : "1"); it.setState(on); }).register(); } catch {}
+      try { new Spicetify.Menu.Item((document.documentElement.lang || navigator.language || "en").startsWith("es") ? "Estadísticas de uso anónimas" : "Anonymous usage stats", ls.getItem("srpictus:nocount") !== "1", (it) => { const on = ls.getItem("srpictus:nocount") === "1"; ls.setItem("srpictus:nocount", on ? "0" : "1"); it.setState(on); }, '<path d="M1 9h3.5v6H1zM6.25 1h3.5v14h-3.5zM11.5 5.5H15V15h-3.5z"/>').register(); } catch {}
     })();
     if (ls.getItem("srpictus:nocount") === "1" || ls.getItem(key) === day) return;
     let uid = ls.getItem("srpictus:uid");

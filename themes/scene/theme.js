@@ -479,8 +479,8 @@
 
   try {
     menuItems.push(
-      new Spicetify.Menu.Item("Scene: pegatinas que se mueven", moving, (it) => { moving = !moving; write("scene:move", moving ? "1" : "0"); it.setState(moving); }),
-      new Spicetify.Menu.Item("Scene: biblioteca escondida (sale al pasar el ratón)", hoverLib, (it) => { hoverLib = !hoverLib; write("scene:hoverlib", hoverLib ? "1" : "0"); root.classList.toggle("sc-hover-lib", hoverLib); it.setState(hoverLib); }),
+      new Spicetify.Menu.Item((document.documentElement.lang || navigator.language || "en").startsWith("es") ? "Scene: pegatinas que se mueven" : "Scene: moving stickers", moving, (it) => { moving = !moving; write("scene:move", moving ? "1" : "0"); it.setState(moving); }, '<path d="M15.1 8.4A7.1 7.1 0 1 1 8.4.9c.3 4.3 2.7 7 6.7 7.5ZM4.8 10.3c1.3 1.7 3.5 2.1 5.3 1" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.5 5.4h1.7v2.2H4.5z"/>'),
+      new Spicetify.Menu.Item((document.documentElement.lang || navigator.language || "en").startsWith("es") ? "Scene: biblioteca escondida (sale al pasar el ratón)" : "Scene: hidden library (hover the edge to open it)", hoverLib, (it) => { hoverLib = !hoverLib; write("scene:hoverlib", hoverLib ? "1" : "0"); root.classList.toggle("sc-hover-lib", hoverLib); it.setState(hoverLib); }, '<path d="M1.75 2h12.5v12H1.75zM6 2v12M8.9 8h3.6M11 6.2 12.7 8 11 9.8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>'),
     );
     menuItems.forEach((it) => it.register());
   } catch {}
@@ -601,7 +601,7 @@
       if (window.__srpictusCountMenu) return;
       if (!window.Spicetify?.Menu?.Item) { window.setTimeout(addMenu, 1000); return; }
       window.__srpictusCountMenu = true;
-      try { new Spicetify.Menu.Item("Anonymous usage stats", ls.getItem("srpictus:nocount") !== "1", (it) => { const on = ls.getItem("srpictus:nocount") === "1"; ls.setItem("srpictus:nocount", on ? "0" : "1"); it.setState(on); }).register(); } catch {}
+      try { new Spicetify.Menu.Item((document.documentElement.lang || navigator.language || "en").startsWith("es") ? "Estadísticas de uso anónimas" : "Anonymous usage stats", ls.getItem("srpictus:nocount") !== "1", (it) => { const on = ls.getItem("srpictus:nocount") === "1"; ls.setItem("srpictus:nocount", on ? "0" : "1"); it.setState(on); }, '<path d="M1 9h3.5v6H1zM6.25 1h3.5v14h-3.5zM11.5 5.5H15V15h-3.5z"/>').register(); } catch {}
     })();
     if (ls.getItem("srpictus:nocount") === "1" || ls.getItem(key) === day) return;
     let uid = ls.getItem("srpictus:uid");
