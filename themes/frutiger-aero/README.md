@@ -1,6 +1,6 @@
 # Frutiger Aero
 
-Spotify as an old desktop full of windows, floating on a real swimming pool. Goldfish swim behind your app, a rubber duck bobs on the water, every panel is a classic window with its own title bar, and the player is a taskbar with a Start button, a clock and a glass play orb.
+Spotify as an old desktop full of windows, over a green hill and a blue sky, or floating on a real swimming pool where goldfish swim behind your app and a rubber duck bobs on the water. Every panel is a classic window with its own title bar, and the player is a taskbar with a Start button, a clock and a glass play orb.
 
 ![Frutiger Aero](https://raw.githubusercontent.com/SrPictus/Pic-studio/main/themes/frutiger-aero/home.png)
 
