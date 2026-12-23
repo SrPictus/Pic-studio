@@ -273,7 +273,7 @@
   titles(); ensureBar(); markButtons();
 
   try {
-    const it = new Spicetify.Menu.Item(`Frutiger Aero: ${T.swim.toLowerCase()}`, moving, (item) => { moving = !moving; write("frutiger-aero:move", moving ? "1" : "0"); applyMotion(); item.setState(moving); });
+    const it = new Spicetify.Menu.Item(`Frutiger Aero: ${T.swim.toLowerCase()}`, moving, (item) => { moving = !moving; write("frutiger-aero:move", moving ? "1" : "0"); applyMotion(); item.setState(moving); }, '<path fill-rule="evenodd" d="M.7 3.3c1.9.3 3.3 1.4 4.2 2.7C6 4.1 7.9 3 10 3c2.5 0 4.5 1.9 5.3 5-.8 3.1-2.8 5-5.3 5-2.1 0-4-1.1-5.1-3-.9 1.3-2.3 2.4-4.2 2.7C1.7 11.2 2.1 9.6 2.1 8S1.7 4.8.7 3.3ZM11.4 7.8a1.1 1.1 0 1 0 0-2.2 1.1 1.1 0 0 0 0 2.2Z"/>');
     it.register(); menuItems.push(it);
   } catch {}
 
@@ -371,7 +371,7 @@
       if (window.__srpictusCountMenu) return;
       if (!window.Spicetify?.Menu?.Item) { window.setTimeout(addMenu, 1000); return; }
       window.__srpictusCountMenu = true;
-      try { new Spicetify.Menu.Item("Anonymous usage stats", ls.getItem("srpictus:nocount") !== "1", (it) => { const on = ls.getItem("srpictus:nocount") === "1"; ls.setItem("srpictus:nocount", on ? "0" : "1"); it.setState(on); }).register(); } catch {}
+      try { new Spicetify.Menu.Item((document.documentElement.lang || navigator.language || "en").startsWith("es") ? "Estadísticas de uso anónimas" : "Anonymous usage stats", ls.getItem("srpictus:nocount") !== "1", (it) => { const on = ls.getItem("srpictus:nocount") === "1"; ls.setItem("srpictus:nocount", on ? "0" : "1"); it.setState(on); }, '<path d="M1 9h3.5v6H1zM6.25 1h3.5v14h-3.5zM11.5 5.5H15V15h-3.5z"/>').register(); } catch {}
     })();
     if (ls.getItem("srpictus:nocount") === "1" || ls.getItem(key) === day) return;
     let uid = ls.getItem("srpictus:uid");

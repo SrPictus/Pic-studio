@@ -172,7 +172,7 @@
   // ---------- Opciones del menú del perfil ----------
   let color = read("inferno:color", "0") === "1";
   html.classList.toggle("inf-color", color);
-  const option = (name, state, fn) => { try { const it = new Spicetify.Menu.Item(name, state, fn); it.register(); stops.push(() => it.deregister()); } catch {} };
+  const option = (name, state, fn, icon) => { try { const it = new Spicetify.Menu.Item(name, state, fn, icon); it.register(); stops.push(() => it.deregister()); } catch {} };
   // Botón de arriba: una gota de sangre. Llena, portadas en color; vacía, en blanco y negro. (También en el menú)
   const DROP = "M8 .75c2.3 3.1 5.1 5.9 5.1 9.1a5.1 5.4 0 0 1-10.2 0C2.9 6.65 5.7 3.85 8 .75Z";
   let colorItem = null, colorButton = null;
@@ -194,8 +194,8 @@
     place.prepend(colorButton);
     setColor(color);
   }
-  try { colorItem = new Spicetify.Menu.Item(ES ? "Inferno: portadas en color" : "Inferno: covers in color", color, () => setColor(!color)); colorItem.register(); stops.push(() => colorItem.deregister()); } catch {}
-  option(ES ? "Inferno: latir con la música" : "Inferno: pulse with the music", pulse, (it) => { pulse = !pulse; write("inferno:pulse", pulse ? "1" : "0"); markPlaying(); it.setState(pulse); });
+  try { colorItem = new Spicetify.Menu.Item(ES ? "Inferno: portadas en color" : "Inferno: covers in color", color, () => setColor(!color), '<path d="M8 1.2c2.2 2.9 4.9 5.6 4.9 8.7a4.9 5 0 0 1-9.8 0C3.1 6.8 5.8 4.1 8 1.2Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>'); colorItem.register(); stops.push(() => colorItem.deregister()); } catch {}
+  option(ES ? "Inferno: latir con la música" : "Inferno: pulse with the music", pulse, (it) => { pulse = !pulse; write("inferno:pulse", pulse ? "1" : "0"); markPlaying(); it.setState(pulse); }, '<path d="M.9 8.7h2.7L5.9 2l4 12 2.2-5.3h3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>');
 
   // Cada globito de ayuda del reproductor recalcula media ventana: solo sale si el ratón se queda quieto medio segundo
   const PLAYER_BUTTON = '[data-testid="now-playing-bar"] button';
@@ -289,7 +289,7 @@
       if (window.__srpictusCountMenu) return;
       if (!window.Spicetify?.Menu?.Item) { window.setTimeout(addMenu, 1000); return; }
       window.__srpictusCountMenu = true;
-      try { new Spicetify.Menu.Item("Anonymous usage stats", ls.getItem("srpictus:nocount") !== "1", (it) => { const on = ls.getItem("srpictus:nocount") === "1"; ls.setItem("srpictus:nocount", on ? "0" : "1"); it.setState(on); }).register(); } catch {}
+      try { new Spicetify.Menu.Item((document.documentElement.lang || navigator.language || "en").startsWith("es") ? "Estadísticas de uso anónimas" : "Anonymous usage stats", ls.getItem("srpictus:nocount") !== "1", (it) => { const on = ls.getItem("srpictus:nocount") === "1"; ls.setItem("srpictus:nocount", on ? "0" : "1"); it.setState(on); }, '<path d="M1 9h3.5v6H1zM6.25 1h3.5v14h-3.5zM11.5 5.5H15V15h-3.5z"/>').register(); } catch {}
     })();
     if (ls.getItem("srpictus:nocount") === "1" || ls.getItem(key) === day) return;
     let uid = ls.getItem("srpictus:uid");
