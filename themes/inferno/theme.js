@@ -139,6 +139,18 @@
       ring.classList.add("inf-ring"); b.classList.add("inf-gate-lit");
     });
   }
+  // Filas de botones que se desplazan a lo ancho (playlists): sin barra, y con sitio para que no se corten las puntas
+  function markRows() {
+    document.querySelectorAll('#main-view :is(.inf-gate, .inf-txt, [data-encore-id="chip"])').forEach((b) => {
+      for (let el = b.parentElement, i = 0; el && i < 5 && el.offsetHeight < 80; el = el.parentElement, i++) {
+        if (el.classList.contains("inf-row")) return;
+        const s = getComputedStyle(el);
+        if (!/auto|scroll/.test(s.overflowX)) continue;
+        if (parseFloat(s.paddingLeft) < 4 && !parseFloat(s.marginLeft)) el.classList.add("inf-row-pad");
+        el.classList.add("inf-row"); return;
+      }
+    });
+  }
   function markVideoSwitch() {
     document.querySelectorAll('.Root__right-sidebar button:not([data-encore-id])').forEach((b) => {
       if (!b.classList.contains("inf-gate") && b.offsetHeight === 32 && b.querySelector(":scope > svg") && b.querySelector(':scope > [data-encore-id="text"]')) b.classList.add("inf-gate");
@@ -151,7 +163,7 @@
     try {
       const main = document.getElementById("main-view");
       if (main && main !== watched) { watched = main; sizes.observe(main); }
-      ensureHero(); markLibrary(); markButtons(); markCaps(); markGates(); markRing(); markVideoSwitch(); markPlaying(); ensureColorButton(); place();
+      ensureHero(); markLibrary(); markButtons(); markCaps(); markGates(); markRing(); markRows(); markVideoSwitch(); markPlaying(); ensureColorButton(); place();
     } catch (err) { console.warn("[Inferno]", err); }
   }
   let queued = false;
@@ -266,7 +278,7 @@
     bg.remove();
     document.querySelectorAll(".inf-hero, .inf-drop").forEach((el) => el.remove());
     document.querySelectorAll("[data-inf-n]").forEach((el) => delete el.dataset.infN);
-    [html, ...document.querySelectorAll(".inf-now, .inf-sun, .inf-txt, .inf-caps, .inf-gate, .inf-ring")].forEach((el) => [...el.classList].filter((c) => c.startsWith("inf-")).forEach((c) => el.classList.remove(c)));
+    [html, ...document.querySelectorAll(".inf-now, .inf-sun, .inf-txt, .inf-caps, .inf-gate, .inf-ring, .inf-row")].forEach((el) => [...el.classList].filter((c) => c.startsWith("inf-")).forEach((c) => el.classList.remove(c)));
     delete window.__inferno;
   }
   let styled = getComputedStyle(bg).position === "fixed", unstyled = 0;

@@ -833,7 +833,7 @@ html.inf-down #main-view [data-testid="background-image"] {
   display: block !important;
   position: absolute !important;
   z-index: -1;
-  inset: 0 -4px !important;
+  inset: 0 !important;
   box-sizing: border-box;
   width: auto !important;
   height: auto !important;
@@ -844,7 +844,8 @@ html.inf-down #main-view [data-testid="background-image"] {
   border: 0 solid transparent;
   border-width: 0 19px !important;
   border-radius: 0 !important;
-  border-image: var(--inf-gate-off) 0 19 fill stretch;
+  /* las puntas salen 4 px con outset: así no cuentan como contenido y no aparece una barra de desplazamiento */
+  border-image: var(--inf-gate-off) 0 19 fill / 1 / 0 4px stretch;
   pointer-events: none;
 }
 
@@ -894,6 +895,16 @@ html.inf-down #main-view [data-testid="background-image"] {
 /* el elegido: sin el cuadrado rojo de debajo */
 [data-encore-id="chip"]:is([aria-checked="true"], [aria-selected="true"]):is(:hover, :not(:hover)) > span {
   background: transparent !important;
+}
+
+/* filas de botones que se desplazan a lo ancho: sin barra y con sitio para las puntas */
+.inf-row {
+  scrollbar-width: none !important;
+}
+
+.inf-row.inf-row-pad {
+  padding-inline: 4px !important;
+  margin-inline: -4px !important;
 }
 
 /* «Mezclar» activo: sin el aro animado y en rojo */
