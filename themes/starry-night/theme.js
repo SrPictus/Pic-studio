@@ -842,7 +842,7 @@ void main(){
   let domQueued = false;
   new MutationObserver(() => {
     if (domQueued) return; domQueued = true;
-    setTimeout(() => { domQueued = false; ensureHero(); ensureBanner(); document.documentElement.classList.toggle("nv-spicy", !!document.getElementById("SpicyLyricsPage")); }, 60);
+    setTimeout(() => { domQueued = false; ensureHero(); ensureBanner(); document.documentElement.classList.toggle("nv-spicy", !!document.getElementById("SpicyLyricsPage")); document.documentElement.classList.toggle("nv-lyr", !!document.querySelector('.Root__cinema-view [style*="--lyrics-color"]')); }, 60);
   }).observe(document.body, { childList: true, subtree: true });
   ensureHero();
   requestAnimationFrame(frame);
