@@ -1,4 +1,4 @@
-// What It Means — by SrPictus
+// Lyrics Meaning (formerly What It Means) — by SrPictus
 // Lo que significa cada verso, en la letra de Spotify y en Spicy Lyrics: los versos que tienen nota se marcan y al
 // hacer clic se abre un panel al costado de la letra (sin taparla) con todas las notas de la canción y de qué trata.
 // Las notas vienen de Genius a través de un intermediario propio (Cloudflare Worker) que guarda el token en secreto.
@@ -34,8 +34,8 @@
   style.textContent = `
 :root { --el-acc: var(--spice-rgb-button, 255, 255, 100); }
 /* el icono de la barra, centrado como los de Spotify (si no, queda en línea con el texto y sube 2-3 px) */
-button[aria-label="What It Means"] > span { display: flex !important; }
-button[aria-label="What It Means"] svg { display: block; }
+button[aria-label="Lyrics Meaning"] > span { display: flex !important; }
+button[aria-label="Lyrics Meaning"] svg { display: block; }
 .el-line { cursor: pointer; }
 .el-line > :first-child { text-decoration: underline dotted rgba(var(--el-acc), 0.8); text-decoration-thickness: 2px; text-underline-offset: 0.22em; }
 .el-line:hover > :first-child, .el-line.el-sel > :first-child { text-decoration-style: solid; }
@@ -313,7 +313,7 @@ button[aria-label="What It Means"] svg { display: block; }
         else if (el.classList.contains("el-line")) { el.classList.remove("el-line", "el-sel"); delete el.dataset.elNote; }
       }
       ui();
-    } catch (e) { console.warn("[What It Means]", e); }
+    } catch (e) { console.warn("[Lyrics Meaning]", e); }
   }
 
   // ---------- Dónde va: la página de Spicy Lyrics o la letra de Spotify ----------
@@ -354,14 +354,14 @@ button[aria-label="What It Means"] svg { display: block; }
   (function addPlaybarButton(tries = 0) {
     if (!Spicetify.Playbar?.Button) { if (tries < 30) setTimeout(() => addPlaybarButton(tries + 1), 500); return; }
     try {
-      pbtn = new Spicetify.Playbar.Button("What It Means", ICON, () => safe(() => {
+      pbtn = new Spicetify.Playbar.Button("Lyrics Meaning", ICON, () => safe(() => {
         if (panel) { wantOpen = false; active = false; select(-1); }
         else { active = true; wantOpen = true; request(); }
         ui();
       }), false, false);
       pbtn.register();
-      pbtn.element?.setAttribute("aria-label", "What It Means");
-    } catch (e) { console.warn("[What It Means]", e); }
+      pbtn.element?.setAttribute("aria-label", "Lyrics Meaning");
+    } catch (e) { console.warn("[Lyrics Meaning]", e); }
   })();
 
   // botón para abrir el panel, encima de la letra
@@ -371,7 +371,7 @@ button[aria-label="What It Means"] svg { display: block; }
     // sin pulsar aún: solo el nombre (no se ha preguntado nada); luego, cuántas notas tiene
     const n = notesOf(d).length;
     const info = !current.asked ? "" : !d ? "…" : d.error ? T.errorShort : n ? T.notes(n) : T.noNotes;
-    const label = `What It Means${info ? `<span>${info}</span>` : ""}`;
+    const label = `Lyrics Meaning${info ? `<span>${info}</span>` : ""}`;
     const placed = h.spicy ? c?.parentElement === h.el : c?.nextElementSibling === h.block;
     if (!c || !placed) {
       c?.remove();
@@ -383,7 +383,7 @@ button[aria-label="What It Means"] svg { display: block; }
   }
 
   // un fallo nuestro nunca puede romper la página: se avisa en la consola y se quita el panel
-  const safe = (fn) => { try { fn(); } catch (e) { console.warn("[What It Means]", e); try { panel?.remove(); panel = null; } catch {} } };
+  const safe = (fn) => { try { fn(); } catch (e) { console.warn("[Lyrics Meaning]", e); try { panel?.remove(); panel = null; } catch {} } };
 
   // ---------- Panel ----------
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
@@ -411,7 +411,7 @@ button[aria-label="What It Means"] svg { display: block; }
     }
     panel = document.createElement("aside");
     panel.className = "el-panel"; panel.dataset.key = key;
-    panel.innerHTML = `<div class="el-head"><b>What It Means</b>
+    panel.innerHTML = `<div class="el-head"><b>Lyrics Meaning</b>
         <select class="el-lang" title="${T.langLabel}">${Object.entries(LANGS).map(([k, v]) => `<option value="${k}"${k === lang ? " selected" : ""}>${v}</option>`).join("")}</select>
         <button class="el-x" type="button" title="${T.close}">×</button></div>
       <div class="el-scroll">${body}</div>

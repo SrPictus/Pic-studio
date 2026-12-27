@@ -1,4 +1,4 @@
-// What It Means: intermediario entre la extensión de Spotify y la API de Genius.
+// Lyrics Meaning: intermediario entre la extensión de Spotify y la API de Genius.
 // El token de Genius vive como secreto de Cloudflare (GENIUS_TOKEN): no está en este código ni en GitHub.
 //
 // Solo hace una cosa:  GET /song?title=...&artist=...

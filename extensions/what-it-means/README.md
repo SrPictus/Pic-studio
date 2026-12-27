@@ -1,16 +1,18 @@
-# What It Means
+# Lyrics Meaning
+
+*Formerly What It Means: same extension, clearer name.*
 
 A Spicetify extension that tells you what the lyrics mean. Lines that have an explanation are marked right in the lyrics; click one and a panel opens beside the lyrics with what it means, what the song is about and who made it. Works with Spotify's own lyrics and with Spicy Lyrics.
 
-⭐ If you like What It Means, a star on GitHub helps a lot: it's how other people find it.
+⭐ If you like Lyrics Meaning, a star on GitHub helps a lot: it's how other people find it.
 
-![What It Means](https://raw.githubusercontent.com/SrPictus/Pic-studio/main/extensions/what-it-means/preview.png)
+![Lyrics Meaning](https://raw.githubusercontent.com/SrPictus/Pic-studio/main/extensions/what-it-means/preview.webp)
 
 ## How it works
 
-- Open the lyrics of any song and press the **What It Means** button above them. Nothing is looked up until you do
+- Open the lyrics of any song and press the **Lyrics Meaning** button above them. Nothing is looked up until you do
 - The panel opens and the lines with an explanation get a dotted underline (in Spicy Lyrics, a small dot at the end of the line). The button shows how many notes the song has
-- You don't need the lyrics open: the **What It Means** button in the player bar (a speech bubble, next to the lyrics button) opens the panel on any page, for the song that's playing
+- You don't need the lyrics open: the **Lyrics Meaning** button in the player bar (a speech bubble, next to the lyrics button) opens the panel on any page, for the song that's playing
 - From then on it stays on: while the lyrics are open, every new song loads its notes by itself. Close the panel with the **×** and it switches off again
 - Click a marked line and the panel scrolls to its note and highlights it. The panel sits beside the lyrics, so it never covers them
 - At the top of the panel: what the song is about, the album, the producers and writers, and the songs it samples or covers
@@ -41,7 +43,7 @@ The notes are written by the [Genius](https://genius.com) community; each panel 
 
 ### Marketplace (recommended)
 
-Open the **Marketplace** in Spotify, go to the **Extensions** tab, search for **What It Means** and click **Install**. It updates on its own.
+Open the **Marketplace** in Spotify, go to the **Extensions** tab, search for **Lyrics Meaning** and click **Install**. It updates on its own.
 
 ### Manual, on Windows
 
@@ -75,7 +77,7 @@ spicetify apply
 
 ### Uninstall
 
-From the Marketplace, click **Uninstall** on What It Means. If you installed it by hand:
+From the Marketplace, click **Uninstall** on Lyrics Meaning. If you installed it by hand:
 
 ```bash
 spicetify config extensions what-it-means.js-
