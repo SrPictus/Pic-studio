@@ -529,3 +529,73 @@ html:not(.tv-side-off) .Root__right-sidebar::after {
 html.tv-side-off .Root__right-sidebar > * { opacity: 0; }
 html.tv-side-off .Root__right-sidebar:hover { background: #17171a !important; }
 html.tv-side-off .Root__right-sidebar:hover > * { opacity: 1; }
+
+/* ---------- Letra en grande ---------- */
+/* Spotify la pinta con un color sacado de la portada: aquí se quita y detrás se ve el tema. (html.tv-lyr lo pone theme.js
+   solo cuando hay letra; las demás pantallas completas siguen con su fondo opaco) */
+.Root__cinema-view,
+.Root__cinema-view * {
+  --lyrics-color-background: transparent !important;
+  --lyrics-color-active: var(--tv-text) !important;
+  --lyrics-color-inactive: rgba(255, 235, 205, 0.6) !important;
+  --lyrics-color-passed: rgba(255, 235, 205, 0.75) !important;
+  --lyrics-color-messaging: rgba(255, 235, 205, 0.6) !important;
+}
+
+html.tv-lyr .Root__cinema-view,
+html.tv-lyr .Root__cinema-view * {
+  --background-base: transparent !important;
+  --cinema-mode-bg-color-from: transparent !important;
+  --cinema-mode-bg-color-to: transparent !important;
+}
+
+html.tv-lyr :is(.Root__right-sidebar, #Desktop_LeftSidebar_Id) { visibility: hidden !important; }
+/* sin el reborde negro ni la sombra negra de arriba que pone Spotify */
+html.tv-lyr .Root__cinema-view,
+html.tv-lyr .Root__cinema-view > .main-actionBar-ActionBarContainer { outline: none !important; }
+html.tv-lyr .Root__cinema-view > :first-child::before { background: none !important; border-radius: inherit; }
+html.tv-lyr .Root__cinema-view { 
+  box-sizing: border-box;
+  border: 0 solid transparent !important;
+  border-width: calc(137px * var(--tv-s)) calc(172px * var(--tv-s)) calc(139px * var(--tv-s)) calc(144px * var(--tv-s)) !important;
+  border-radius: calc(46px * var(--tv-s)) !important;
+  overflow: visible !important;
+  isolation: isolate;
+  background: linear-gradient(var(--tv-screen), var(--tv-screen)) center / calc(100% - 100px * var(--tv-s)) calc(100% - 100px * var(--tv-s)) no-repeat border-box !important;
+  border-image: var(--tv-frame) 190 222 190 190 / calc(190px * var(--tv-s)) calc(222px * var(--tv-s)) calc(190px * var(--tv-s)) calc(190px * var(--tv-s)) stretch !important;
+ }
+html.tv-lyr .Root__cinema-view > .main-actionBar-ActionBarContainer {
+  -webkit-mask: linear-gradient(transparent 48px, #000 150px, #000 calc(100% - 110px), transparent);
+  mask: linear-gradient(transparent 48px, #000 150px, #000 calc(100% - 110px), transparent);
+}
+html.tv-lyr .Root__cinema-view .lyrics-lyricsContent-text { text-shadow: 0.035em 0 rgba(255, 60, 60, 0.45), -0.035em 0 rgba(60, 220, 255, 0.45), 0 0 0.5em rgba(255, 235, 205, 0.22); }
+html.tv-lyr :is(.tv-panel, .tv-back) { display: none !important; }
+/* dentro de la tele: la portada emitida muy apagada y las líneas de la imagen */
+html.tv-lyr .Root__cinema-view::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: calc(-34px * var(--tv-s));
+  background: var(--tv-cover, none) 50% 35% / cover;
+  opacity: 0.12;
+  pointer-events: none;
+}
+html.tv-lyr .Root__cinema-view::after {
+  content: "";
+  position: absolute;
+  z-index: 6;
+  inset: calc(-137px * var(--tv-s)) calc(-172px * var(--tv-s)) calc(-139px * var(--tv-s)) calc(-144px * var(--tv-s));
+  box-sizing: border-box;
+  border: 0 solid transparent;
+  border-width: calc(200px * var(--tv-s)) calc(232px * var(--tv-s)) calc(200px * var(--tv-s)) calc(200px * var(--tv-s));
+  border-image: var(--tv-frame) 200 232 200 200 stretch;
+  background: repeating-linear-gradient(transparent 0 3px, rgba(0, 0, 0, 0.14) 3px 4px) center / calc(100% - 200px * var(--tv-s)) calc(100% - 200px * var(--tv-s)) no-repeat border-box;
+  pointer-events: none;
+}
+html.tv-lyr.tv-calm .Root__cinema-view::after { background: none; }
+html.tv-lyr .Root__cinema-view > .main-actionBar-ActionBarContainer > .os-scrollbar-vertical {
+  top: calc(68px * var(--tv-s)) !important;
+  bottom: calc(68px * var(--tv-s)) !important;
+  right: calc(38px * var(--tv-s)) !important;
+}
+/* ---------- fin de la letra en grande ---------- */
