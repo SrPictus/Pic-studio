@@ -1,0 +1,521 @@
+/* Late Night TV: Spotify dentro de una tele vieja de verdad (foto de dominio público), con la biblioteca en otra
+   pantalla y el reproductor como una videocasetera. theme.js calcula el tamaño de la tele (--tv-s) y marca los botones */
+@import url("https://fonts.googleapis.com/css2?family=VT323&family=Permanent+Marker&display=swap");
+
+:root:root {
+  --tv-text: var(--spice-text, #f4ede0);
+  --tv-sub: var(--spice-subtext, #b9b0a2);
+  --tv-screen: var(--spice-main, #0b0a0c);
+  --tv-raised: var(--spice-main-elevated, #1b1a1d);
+  --tv-led: var(--spice-tv-led, #5dffd0);
+  --tv-led-off: var(--spice-tv-led-off, #0c3a30);
+  --tv-ink: #201a16;
+  --tv-paper: #efe7d2;
+  --tv-pixel: VT323, "Courier New", monospace;
+  --tv-marker: "Permanent Marker", "Comic Sans MS", cursive;
+  --tv-frame: url("https://cdn.jsdelivr.net/gh/SrPictus/Pic-studio@main/themes/late-night-tv/assets/frame.webp");
+  --tv-frame-open: url("https://cdn.jsdelivr.net/gh/SrPictus/Pic-studio@main/themes/late-night-tv/assets/frame-open.webp");
+  --tv-s: 0.48;
+  --encore-body-font-stack: VT323, SpotifyMixUI, SpotifyMixUI-Arab, SpotifyMixUI-Cyrl, SpotifyMixUI-Grek, SpotifyMixUI-Hebr, SpotifyMixUI-Thai, DevanagariFallback, monospace !important;
+  --encore-title-font-stack: VT323, SpotifyMixUITitle, SpotifyMixUITitle-Arab, SpotifyMixUITitle-Cyrl, SpotifyMixUITitle-Grek, SpotifyMixUITitle-Hebr, SpotifyMixUITitle-Thai, DevanagariFallback, monospace !important;
+}
+
+/* un solo grosor: sin negritas ni cursivas inventadas */
+html { font-synthesis: none; }
+html, body { background: #120b07 !important; }
+::selection { background: var(--tv-text); color: var(--tv-screen); }
+
+/* ---------- La madera y el panel de mandos (capa fija detrás de Spotify) ---------- */
+.tv-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: #1a100a center / 1100px;
+}
+
+.tv-panel, .tv-back { position: absolute; display: none; }
+html.tv-wide :is(.tv-panel, .tv-back) { display: block; }
+
+.tv-back {
+  box-sizing: border-box;
+  border: 0 solid transparent;
+  border-width: calc(190px * var(--tv-s)) calc(178px * var(--tv-s)) calc(190px * var(--tv-s)) calc(190px * var(--tv-s));
+  border-image: var(--tv-frame-open) 190 178 190 190 stretch;
+}
+
+/* arriba y abajo con su tamaño; lo que se estira es la rejilla del altavoz */
+.tv-panel-img {
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+  border: 0 solid transparent;
+  border-width: calc(740px * var(--tv-s)) 0 calc(130px * var(--tv-s));
+}
+
+.tv-panel-under { border-width: calc(730px * var(--tv-s)) 0 calc(120px * var(--tv-s)); }
+.tv-badge, .tv-knob, .tv-plate { position: absolute; }
+
+.tv-badge {
+  left: calc(147px * var(--tv-s));
+  top: calc(141px * var(--tv-s));
+  width: calc(150px * var(--tv-s));
+  height: calc(150px * var(--tv-s));
+  border-radius: 50%;
+  background: center / cover;
+  box-shadow: inset 0 3px 9px rgba(0, 0, 0, 0.6);
+}
+
+.tv-knob {
+  left: calc(164px * var(--tv-s));
+  top: calc(371px * var(--tv-s));
+  width: calc(132px * var(--tv-s));
+  height: calc(132px * var(--tv-s));
+  transition: transform 0.25s ease-out;
+}
+
+.tv-plate {
+  left: calc(110px * var(--tv-s));
+  top: calc(92px * var(--tv-s));
+  width: calc(210px * var(--tv-s));
+  height: calc(24px * var(--tv-s));
+  background: #a5a4a1;
+  color: #222;
+  white-space: nowrap;
+  overflow: hidden;
+  text-align: center;
+  font: calc(25px * var(--tv-s)) / calc(24px * var(--tv-s)) var(--tv-pixel);
+}
+
+/* ---------- Spotify encima ---------- */
+.Root { position: relative; z-index: 1; }
+
+.Root__top-container,
+.Root__top-container .encore-dark-theme,
+.Root__top-container .encore-base-set,
+.Root__top-container .encore-app-frame-set,
+#main-view,
+#main-view * {
+  --background-base: transparent !important;
+}
+
+.Root__top-container,
+#global-nav-bar,
+#Desktop_LeftSidebar_Id nav > div,
+.YourLibraryX {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.encore-dark-theme,
+.encore-dark-theme .encore-base-set,
+.encore-base-set {
+  --text-base: var(--tv-text) !important;
+  --text-subdued: var(--tv-sub) !important;
+  --text-bright-accent: var(--tv-led) !important;
+  --essential-base: var(--tv-text) !important;
+  --essential-bright-accent: var(--tv-led) !important;
+  --background-elevated-base: var(--tv-raised) !important;
+  --background-elevated-highlight: var(--spice-highlight, #26252a) !important;
+  --background-tinted-base: rgba(255, 240, 215, 0.09) !important;
+  --background-tinted-highlight: rgba(255, 240, 215, 0.17) !important;
+}
+
+.encore-internal-color-text-bright-accent { color: var(--tv-led) !important; }
+
+/* ---------- La tele: el marco es la foto, partida en nueve para que valga a cualquier tamaño ---------- */
+#main-view {
+  --tv-pw: 0px;
+  box-sizing: border-box;
+  border: 0 solid transparent;
+  border-width: calc(137px * var(--tv-s)) calc(172px * var(--tv-s)) calc(139px * var(--tv-s)) calc(144px * var(--tv-s)) !important;
+  border-radius: calc(46px * var(--tv-s)) !important;
+  overflow: visible !important;
+  isolation: isolate;
+  /* el fondo no llega al borde: la foto deja unos píxeles libres alrededor del mueble */
+  background: linear-gradient(var(--tv-screen), var(--tv-screen)) center / calc(100% - 100px * var(--tv-s)) calc(100% - 100px * var(--tv-s)) no-repeat border-box !important;
+  /* la misma foto debajo, cortada por otro sitio: tapa las rayitas que deja el navegador entre los nueve trozos */
+  border-image: var(--tv-frame) 190 222 190 190 / calc(190px * var(--tv-s)) calc(222px * var(--tv-s)) calc(190px * var(--tv-s)) calc(190px * var(--tv-s)) stretch !important;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.6) !important;
+}
+
+html.tv-wide #main-view {
+  --tv-pw: calc(400px * var(--tv-s));
+  border-right-width: calc(526px * var(--tv-s)) !important;
+  /* a la derecha se ve el panel de mandos, que está detrás */
+  background: linear-gradient(var(--tv-screen), var(--tv-screen)) calc(138px * var(--tv-s)) 50% / calc(100% - var(--tv-pw) - 256px * var(--tv-s)) calc(100% - 262px * var(--tv-s)) no-repeat border-box !important;
+  border-image: none !important;
+}
+
+#main-view > .main-view-container { overflow: hidden; }
+
+#main-view::after {
+  content: "";
+  position: absolute;
+  z-index: 6;
+  inset: calc(-137px * var(--tv-s)) calc(-172px * var(--tv-s)) calc(-139px * var(--tv-s)) calc(-144px * var(--tv-s));
+  box-sizing: border-box;
+  border: 0 solid transparent;
+  border-width: calc(200px * var(--tv-s)) calc(232px * var(--tv-s)) calc(200px * var(--tv-s)) calc(200px * var(--tv-s));
+  border-image: var(--tv-frame) 200 232 200 200 stretch;
+  pointer-events: none;
+}
+
+html.tv-wide #main-view::after {
+  right: calc(-126px * var(--tv-s));
+  border-right-width: calc(186px * var(--tv-s));
+  border-image: var(--tv-frame-open) 200 186 200 200 stretch;
+}
+
+/* la pantalla emite la portada de lo que suena, apagada y fundida hacia abajo */
+#main-view::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: calc(-34px * var(--tv-s)) calc(-34px * var(--tv-s)) auto;
+  height: 62%;
+  background: var(--tv-cover, none) 50% 35% / 114% auto;
+  opacity: 0.34;
+  -webkit-mask: linear-gradient(#000 20%, transparent);
+  mask: linear-gradient(#000 20%, transparent);
+}
+
+html.tv-down #main-view::before { opacity: 0.12; }
+
+/* líneas de la imagen y un parpadeo muy leve. Se apagan con el botón de arriba (html.tv-calm) */
+.tv-fx {
+  position: absolute;
+  z-index: 5;
+  inset: calc(-34px * var(--tv-s));
+  pointer-events: none;
+  background:
+    linear-gradient(112deg, transparent 58%, rgba(255, 255, 255, 0.045) 66%, rgba(255, 255, 255, 0.015) 78%, transparent 79%),
+    repeating-linear-gradient(transparent 0 3px, rgba(0, 0, 0, 0.12) 3px 4px);
+  box-shadow: inset 0 0 70px 8px rgba(0, 0, 0, 0.6);
+}
+
+.tv-fx::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #fff;
+  opacity: 0;
+  animation: tv-flicker 7s linear infinite;
+}
+
+html.tv-calm .tv-fx { background: none; }
+html.tv-calm .tv-fx::after, html.tv-hidden .tv-fx::after { animation: none; }
+
+@keyframes tv-flicker {
+  0%, 38%, 46%, 80%, 100% { opacity: 0; }
+  42% { opacity: 0.016; }
+  90% { opacity: 0.022; }
+}
+
+@media (prefers-reduced-motion: reduce) { .tv-fx::after { animation: none; } }
+
+#main-view :is(.main-entityHeader-backgroundColor, .main-entityHeader-overlay, .playlist-playlist-actionBarBackground-background, .main-actionBarBackground-background, .main-home-homeHeader) { display: none !important; }
+#main-view [data-testid="overscroll-background"] { background: transparent !important; }
+
+/* la barra que Spotify fija arriba al bajar: opaca */
+#main-view .main-topBar-background { background: var(--tv-screen) !important; box-shadow: inset 0 -2px var(--tv-sub) !important; }
+#main-view .main-trackList-trackListHeader { background: transparent !important; }
+html.tv-down #main-view .main-trackList-trackListHeader { background: var(--tv-screen) !important; }
+
+.Root__cinema-view, .Root__cinema-view > * { --background-base: var(--tv-screen) !important; }
+.Root__cinema-view { background: var(--tv-screen) !important; }
+
+/* todo recto, como los rótulos de un vídeo; los artistas siguen redondos */
+#main-view :is([data-encore-id="card"], [data-encore-id="chip"] > span, .view-homeShortcutsGrid-shortcut, [data-encore-id="buttonSecondary"], select, input),
+#Desktop_LeftSidebar_Id input,
+[data-encore-id="card"] :is(.main-cardImage-imageWrapper, .main-cardImage-imageWrapper > div, img):not(.main-cardImage-circular),
+.main-entityHeader-imageContainer, .main-entityHeader-imageContainer img, .main-entityHeader-image,
+.main-nowPlayingBar-left :is(img, [data-testid="cover-art-container"], [data-testid="cover-art-container"] *),
+.main-nowPlayingView-section, .main-nowPlayingView-aboutArtist > div,
+#main-view .main-trackList-rowImage,
+#main-view .x-entityImage-xsmall:not(.x-entityImage-circle),
+#main-view [role="row"] > div {
+  border-radius: 0 !important;
+}
+
+/* ---------- Barra de arriba ---------- */
+#global-nav-bar input, #global-nav-bar .main-globalNav-link-icon, #global-nav-bar .main-globalNav-link-icon > span { border-radius: 2px !important; }
+
+#global-nav-bar input, #global-nav-bar .main-globalNav-link-icon {
+  background: rgba(9, 6, 5, 0.82) !important;
+  color: var(--tv-text) !important;
+  box-shadow: inset 0 0 0 2px var(--tv-text) !important;
+}
+
+#global-nav-bar input { font-size: 21px !important; }
+
+.tv-lines {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--tv-sub);
+  cursor: pointer;
+}
+
+.tv-lines:hover { color: var(--tv-text); }
+.tv-lines[aria-pressed="true"] { color: var(--tv-led); }
+
+/* ---------- Letra ---------- */
+#main-view :is(h1, h2), #main-view h2 * {
+  color: var(--tv-text) !important;
+  font-family: var(--encore-title-font-stack) !important;
+  letter-spacing: 0.5px !important;
+}
+
+#main-view h2, #main-view h2 * { font-size: 31px !important; line-height: 1.15 !important; }
+#main-view h1 { text-shadow: 2px 0 rgba(255, 60, 90, 0.5), -2px 0 rgba(60, 220, 255, 0.5); }
+
+[data-encore-id="cardTitle"], [data-encore-id="cardTitle"] * { font-size: 21px !important; line-height: 1.1 !important; }
+[data-encore-id="cardSubtitle"], [data-encore-id="cardSubtitle"] * { font-size: 18px !important; line-height: 1.1 !important; }
+#main-view [data-testid="tracklist-row"] [data-encore-id="text"] { font-size: 20px !important; line-height: 1.15 !important; }
+
+/* esta letra se ve más chica que la de Spotify: los textos pequeños suben */
+:is(#main-view, .Root__right-sidebar, #global-nav-bar, #Desktop_LeftSidebar_Id) :is(.encore-text-body-small, .encore-text-body-small-bold) { font-size: 18px; line-height: 1.1; }
+:is(#main-view, .Root__right-sidebar, .main-nowPlayingBar-extraControls) :is(.encore-text-marginal, .encore-text-marginal-bold) { font-size: 16px; line-height: 1.1; }
+:is(#main-view, .Root__right-sidebar) :is(.encore-text-body-medium, .encore-text-body-medium-bold) { font-size: 20px; line-height: 1.15; }
+
+/* ---------- Inicio ---------- */
+.tv-hero {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 30px;
+  padding: 22px var(--tv-pad, 40px) 20px;
+  color: var(--tv-text);
+  pointer-events: none;
+}
+
+#main-view .tv-hero h1 { margin: 0; font: 400 clamp(46px, 4.2vw, 84px) / 0.95 var(--tv-pixel) !important; }
+.tv-osd { font: clamp(24px, 1.7vw, 34px) / 1 var(--tv-pixel); white-space: pre; }
+
+.view-homeShortcutsGrid-shortcut { background: rgba(0, 0, 0, 0.6) !important; transition: none !important; }
+.view-homeShortcutsGrid-shortcut a { font-size: 21px !important; line-height: 1.05 !important; }
+.view-homeShortcutsGrid-shortcut:is(:hover, .tv-now) { background: var(--tv-text) !important; }
+.view-homeShortcutsGrid-shortcut:is(:hover, .tv-now) :is(a, a *, .encore-internal-color-text-bright-accent) { color: #141014 !important; }
+.view-homeShortcutsGrid-equaliserImage { filter: brightness(0) !important; }
+
+[data-encore-id="card"], [data-encore-id="card"]:hover { background: transparent !important; }
+[data-encore-id="card"] .main-cardImage-imageWrapper { box-shadow: none !important; }
+[data-encore-id="card"]:hover .main-cardImage-imageWrapper { outline: 3px solid var(--tv-text); }
+
+/* ---------- Biblioteca: otra pantalla con el mismo marco ---------- */
+#Desktop_LeftSidebar_Id {
+  box-sizing: border-box;
+  border: 0 solid transparent;
+  border-width: 19px 22px 19px 22px !important;
+  border-image: var(--tv-frame) 70 82 70 80 stretch !important;
+  border-radius: 13px !important;
+  background: linear-gradient(#1d1d20, #131315) center / calc(100% - 26px) calc(100% - 26px) no-repeat border-box !important;
+}
+
+/* la misma foto otra vez, cortada por otro sitio: tapa las rayitas entre los trozos */
+#Desktop_LeftSidebar_Id::after {
+  content: "";
+  position: absolute;
+  z-index: 3;
+  inset: -19px -22px -19px -22px;
+  box-sizing: border-box;
+  border: 0 solid transparent;
+  border-width: 18px 21px 18px 21px;
+  border-image: var(--tv-frame) 66.3 78.3 66.3 76.4 stretch;
+  pointer-events: none;
+}
+
+/* plegada solo hay sitio para las portadas: marco más fino */
+html.tv-lib-narrow #Desktop_LeftSidebar_Id { border-width: 12px 0 12px 0 !important; border-image: none !important; background: linear-gradient(#1d1d20, #131315) !important; box-shadow: inset 0 0 0 3px #a79f80, inset 0 0 0 5px #0b0a0a !important; }
+html.tv-lib-narrow #Desktop_LeftSidebar_Id::after { display: none; }
+
+#Desktop_LeftSidebar_Id .main-yourLibraryX-header h1, #Desktop_LeftSidebar_Id .main-yourLibraryX-header h1 * { font-size: 29px !important; line-height: 1.1 !important; }
+#Desktop_LeftSidebar_Id [role="row"] [data-encore-id="listRow"] { border-radius: 0 !important; }
+#Desktop_LeftSidebar_Id [role="row"] :is([data-encore-id="listRowTitle"], [data-encore-id="listRowTitle"] *) { font-size: 21px !important; line-height: 1.1 !important; color: var(--tv-text) !important; }
+#Desktop_LeftSidebar_Id [role="row"] :is([data-encore-id="listRowSubtitle"], [data-encore-id="listRowSubtitle"] *) { font-size: 17px !important; line-height: 1.05 !important; }
+#Desktop_LeftSidebar_Id [role="row"] [data-encore-id="listRow"]:hover { background: rgba(255, 240, 215, 0.1) !important; }
+#Desktop_LeftSidebar_Id [role="row"] [data-encore-id="listRow"].tv-now { background: rgba(255, 240, 215, 0.17) !important; box-shadow: inset 4px 0 var(--tv-led) !important; }
+#Desktop_LeftSidebar_Id [role="row"] .tv-now :is([data-encore-id="listRowTitle"], [data-encore-id="listRowTitle"] *) { color: var(--tv-led) !important; }
+#Desktop_LeftSidebar_Id .x-entityImage-imageContainer:not(.x-entityImage-circle) { border-radius: 2px !important; }
+/* ---------- Botones ---------- */
+[data-encore-id="chip"] > span { background: rgba(0, 0, 0, 0.6) !important; color: var(--tv-text) !important; border-radius: 2px !important; font-size: 19px !important; }
+[data-encore-id="chip"]:hover > span { background: rgba(60, 52, 44, 0.9) !important; }
+[data-encore-id="chip"]:is([aria-checked="true"], [aria-selected="true"]) > span { background: var(--tv-text) !important; color: #141014 !important; }
+
+#main-view [data-encore-id="buttonPrimary"] > span, [data-testid="play-button"] > span { background: var(--tv-text) !important; color: #141014 !important; border-radius: 3px !important; box-shadow: none !important; }
+:is([data-testid="play-button"], .tv-play) svg { fill: currentColor !important; }
+[data-encore-id="buttonPrimary"].tv-txt { font-size: 19px !important; }
+#main-view [data-carousel-item] .tv-txt:not([aria-pressed="true"]) > span { background: rgba(0, 0, 0, 0.6) !important; color: var(--tv-text) !important; box-shadow: inset 0 0 0 1.5px var(--tv-sub) !important; }
+#main-view [data-carousel-item] .tv-txt:not([aria-pressed="true"]):hover > span { background: var(--tv-text) !important; color: #141014 !important; }
+/* «Mezclar» activo son dos botones superpuestos y un aro: queda uno solo, encendido */
+.tv-ring { display: none !important; }
+.tv-under { opacity: 0 !important; }
+.tv-lit { background: var(--tv-text) !important; color: #141014 !important; font-size: 19px !important; }
+#Desktop_LeftSidebar_Id .main-yourLibraryX-headerContent button { border-radius: 2px !important; }
+[data-encore-id="buttonSecondary"] { border-radius: 2px !important; }
+
+#main-view :is(select, .main-dropDown-dropDown) { background-color: var(--tv-raised) !important; color: var(--tv-text) !important; }
+
+/* ---------- Listas ---------- */
+#main-view [role="row"]:not([aria-rowindex="1"]) > div:hover { background: rgba(255, 240, 215, 0.13) !important; }
+#main-view [role="row"][aria-selected="true"] > div { background: rgba(255, 240, 215, 0.24) !important; }
+
+/* la foto del artista, fundida por los cuatro lados y apagada al bajar */
+#main-view [data-testid="background-image"] ~ * { display: none !important; }
+#main-view [data-testid="background-image"] { opacity: 0.6; transition: opacity 0.4s ease; -webkit-mask: none; mask: none; }
+html.tv-down #main-view [data-testid="background-image"] { opacity: 0.08 !important; }
+#main-view .before-scroll-node > div { -webkit-mask: linear-gradient(#000 40%, transparent 94%); mask: linear-gradient(#000 40%, transparent 94%); }
+
+/* ---------- Menús ---------- */
+#context-menu [role="menu"], [data-tippy-root] [role="menu"], .main-contextMenu-menu { background: var(--tv-raised) !important; border-radius: 2px !important; box-shadow: 0 0 0 2px var(--tv-text), 0 16px 40px #000 !important; }
+.main-contextMenu-menuItemButton { border-radius: 0 !important; font-size: 19px !important; }
+.main-contextMenu-menuItemButton:is(:hover, :focus, [aria-expanded="true"]) { background: var(--tv-text) !important; color: #141014 !important; }
+.main-contextMenu-menuItemButton:is(:hover, :focus, [aria-expanded="true"]) * { color: #141014 !important; }
+.os-scrollbar .os-scrollbar-handle { background: var(--tv-sub) !important; border-radius: 0 !important; }
+
+/* ---------- Panel derecho: otro mueble con el mismo borde de la tele ---------- */
+.Root__right-sidebar {
+  box-sizing: border-box;
+  border: 0 solid transparent;
+  border-width: 19px 22px 19px 22px !important;
+  border-image: var(--tv-frame) 70 82 70 80 stretch !important;
+  border-radius: 13px !important;
+  background: linear-gradient(#1d1d20, #131315) center / calc(100% - 26px) calc(100% - 26px) no-repeat border-box !important;
+  box-shadow: none !important;
+}
+
+html.tv-side-off .Root__right-sidebar { border: 0 !important; background: none !important; }
+.Root__right-sidebar .main-nowPlayingView-section { background: rgba(0, 0, 0, 0.4) !important; box-shadow: none !important; }
+.main-trackInfo-name > .main-trackInfo-overlay [data-encore-id="text"] { font-size: 30px !important; line-height: 1.05 !important; }
+.main-nowPlayingView-headerContainerV2 [data-encore-id="text"] { font-size: 22px !important; }
+
+/* ---------- Letras ---------- */
+#main-view, #main-view *, [data-testid="lyrics-npv-section"], [data-testid="lyrics-npv-section"] * {
+  --lyrics-color-background: transparent !important;
+  --lyrics-color-active: var(--tv-text) !important;
+  --lyrics-color-inactive: rgba(255, 235, 205, 0.36) !important;
+  --lyrics-color-passed: rgba(255, 235, 205, 0.62) !important;
+  --lyrics-color-messaging: var(--tv-sub) !important;
+}
+
+.lyrics-lyrics-background, .lyrics-lyrics-container { background: transparent !important; }
+
+/* ---------- La videocasetera ---------- */
+[data-testid="now-playing-bar"] {
+  background: linear-gradient(#5a5a5f 1px, #2a2a2e 5px, #1c1c1f 45%, #141416 94%, #000) !important;
+  box-shadow: 0 -5px 16px rgba(0, 0, 0, 0.55) !important;
+}
+
+.main-nowPlayingWidget-trackInfo {
+  box-sizing: border-box;
+  height: 56px;
+  margin-left: -8px !important;
+  padding: 5px 14px 4px 18px !important;
+  background: linear-gradient(90deg, #d5372f 5px, transparent 5px), linear-gradient(rgba(255, 255, 255, 0.14), transparent 30%, rgba(60, 40, 10, 0.12)), var(--tv-paper) !important;
+}
+
+.main-nowPlayingWidget-trackInfo :is([data-testid="context-item-link"], [data-testid="context-item-link"] *) { font-family: var(--tv-marker), var(--encore-body-font-stack) !important; font-size: 17px !important; line-height: 1.4 !important; color: var(--tv-ink) !important; }
+.main-nowPlayingWidget-trackInfo :is(.main-trackInfo-artists, .main-trackInfo-artists *) { font-size: 18px !important; line-height: 1.05 !important; color: #574b40 !important; }
+
+.player-controls__buttons, .player-controls__left, .player-controls__right { align-items: center !important; }
+.player-controls__buttons { gap: 8px !important; }
+
+.player-controls__buttons button {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 46px !important;
+  min-width: 0 !important;
+  height: 28px !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+  border-radius: 3px !important;
+  background: linear-gradient(#5a5a5f, #2e2e32) !important;
+  box-shadow: 0 2px 0 #000, inset 0 1px rgba(255, 255, 255, 0.25) !important;
+  transform: none !important;
+}
+
+.player-controls__buttons button:not([data-testid="control-button-playpause"]) { color: #e9e4da !important; }
+.player-controls__buttons button:hover { filter: brightness(1.15); }
+.player-controls__buttons button:active { translate: 0 2px; box-shadow: inset 0 1px rgba(255, 255, 255, 0.2) !important; }
+.player-controls__buttons [data-testid="control-button-playpause"] { width: 72px !important; background: linear-gradient(#f7f3ea, #c9c2b3) !important; color: #111 !important; }
+[data-testid="control-button-playpause"] > span { background: transparent !important; color: #111 !important; box-shadow: none !important; min-width: 0 !important; min-height: 0 !important; padding: 0 !important; }
+[data-testid="control-button-playpause"] svg { fill: currentColor !important; }
+[data-testid="now-playing-bar"] button[aria-checked="true"]:not([data-testid="control-button-playpause"]) { color: var(--tv-led) !important; }
+
+/* el visor: segmentos encendidos. Si una extensión cambia la barra, el tema se aparta (.tv-yield-progress) */
+html:not(.tv-yield-progress) .playback-bar {
+  box-sizing: border-box;
+  height: 27px;
+  margin-top: 3px;
+  padding: 0 10px;
+  align-items: center;
+  border-radius: 3px;
+  background: #020403;
+  box-shadow: inset 0 2px 6px #000, 0 1px rgba(255, 255, 255, 0.16);
+}
+
+:is([data-testid="playback-position"], [data-testid="playback-duration"]) { font-size: 22px !important; line-height: 1 !important; color: var(--tv-led) !important; }
+html:not(.tv-yield-progress) .playback-bar .progress-bar { --progress-bar-height: 11px !important; }
+
+html:not(.tv-yield-progress) .playback-bar .x-progressBar-progressBarBg {
+  background: var(--tv-led-off) !important;
+  border-radius: 0 !important;
+  -webkit-mask: repeating-linear-gradient(90deg, #000 0 7px, transparent 7px 10px);
+  mask: repeating-linear-gradient(90deg, #000 0 7px, transparent 7px 10px);
+}
+
+html:not(.tv-yield-progress) .playback-bar .x-progressBar-sliderArea { border-radius: 0 !important; }
+html:not(.tv-yield-progress) .playback-bar .x-progressBar-fillColor { background: var(--tv-led) !important; border-radius: 0 !important; }
+html:not(.tv-yield-progress) .playback-bar .progress-bar__slider { display: none !important; }
+
+.main-nowPlayingBar-volumeBar .x-progressBar-fillColor { background: #ddd !important; }
+.main-nowPlayingBar-volumeBar .progress-bar__slider { display: block !important; width: 10px !important; height: 20px !important; border-radius: 2px !important; background: linear-gradient(#f2efe8, #9c978d) !important; }
+
+/* ---------- Muchos botones de extensiones ---------- */
+.main-nowPlayingBar-right { min-width: 0 !important; }
+.main-nowPlayingBar-extraControls { flex: 0 1 auto !important; flex-wrap: wrap !important; justify-content: flex-end !important; align-content: center; min-width: 0 !important; }
+.main-nowPlayingBar-extraControls > * { flex-shrink: 0; }
+html.tv-bar-tight .main-nowPlayingBar-left { flex: 0 1 auto !important; width: auto !important; min-width: 170px !important; max-width: 30%; }
+html.tv-bar-tight .main-nowPlayingBar-right { flex: 1 1 0 !important; width: auto !important; }
+html.tv-bar-tighter .main-nowPlayingBar-extraControls button { min-width: 26px !important; width: 26px !important; height: 26px !important; min-height: 26px !important; padding: 0 !important; }
+/* el mismo truco de las dos fotos, para el panel derecho */
+html:not(.tv-side-off) .Root__right-sidebar::after {
+  content: "";
+  position: absolute;
+  z-index: 3;
+  inset: -19px -22px -19px -22px;
+  box-sizing: border-box;
+  border: 0 solid transparent;
+  border-width: 18px 21px 18px 21px;
+  border-image: var(--tv-frame) 66.3 78.3 66.3 76.4 stretch;
+  pointer-events: none;
+}
+
+.Root__right-sidebar :is([data-testid="lyrics-npv-section"], .main-nowPlayingView-coverArtContainer) { border-radius: 0 !important; }
+
+/* «Reproduciendo en otro aparato»: Spotify la pone blanca */
+.main-connectBar-connectBar { background: #020403 !important; border-radius: 2px !important; }
+.main-connectBar-connectBar, .main-connectBar-connectBar * { color: var(--tv-led) !important; }
+
+.Root__right-sidebar [data-encore-id="buttonPrimary"] > span { background: var(--tv-text) !important; color: #141014 !important; border-radius: 3px !important; }
+.main-connectBar-connectBar svg { fill: currentColor !important; }
+
+/* menús: letra más grande, como el resto */
+[data-encore-id="menu"], [data-encore-id="menu"] [data-encore-id="text"] { font-size: 18px !important; }
+[data-encore-id="menu"] { border-radius: 2px !important; }
+
+/* panel derecho cerrado: Spotify deja una tira que lo abre, con el texto cortado. Solo se ve al pasar el ratón */
+html.tv-side-off .Root__right-sidebar > * { opacity: 0; }
+html.tv-side-off .Root__right-sidebar:hover { background: #17171a !important; }
+html.tv-side-off .Root__right-sidebar:hover > * { opacity: 1; }
