@@ -584,6 +584,12 @@
       ], { duration: 320, easing: "cubic-bezier(.22,1,.36,1)" });
     });
 
+  // Letra en grande: marca en <html> si está abierta, para que el CSS deje ver el tema detrás
+  let lyrQueued = false;
+  const markLyrics = () => { lyrQueued = false; if (!alive) return; const open = !!document.querySelector('.Root__cinema-view [style*="--lyrics-color"]'); if (root.classList.contains("vt-lyr") !== open) root.classList.toggle("vt-lyr", open); };
+  new MutationObserver(() => { if (!lyrQueued) { lyrQueued = true; setTimeout(markLyrics, 60); } }).observe(document.body, { childList: true, subtree: true });
+  markLyrics();
+
     const syncRoute = () => {
       root.classList.toggle("vt-home", isHomeRoute());
       syncHome();

@@ -1202,3 +1202,36 @@ html.vt-bar-tighter .main-nowPlayingBar-extraControls button {
   min-height: 26px !important;
   padding: 0 !important;
 }
+
+/* ---------- Letra en grande ---------- */
+/* Spotify la pinta con un color sacado de la portada: aquí se quita y detrás se ve el tema. (html.vt-lyr lo pone theme.js
+   solo cuando hay letra; las demás pantallas completas siguen con su fondo opaco) */
+.Root__cinema-view,
+.Root__cinema-view * {
+  --lyrics-color-background: transparent !important;
+  --lyrics-color-active: var(--spice-text, #e6f0ff) !important;
+  --lyrics-color-inactive: rgba(var(--vt-accent-rgb), 0.55) !important;
+  --lyrics-color-passed: rgba(var(--vt-accent-rgb), 0.78) !important;
+  --lyrics-color-messaging: rgba(var(--vt-accent-rgb), 0.55) !important;
+}
+
+html.vt-lyr .Root__cinema-view,
+html.vt-lyr .Root__cinema-view * {
+  --background-base: transparent !important;
+  --cinema-mode-bg-color-from: transparent !important;
+  --cinema-mode-bg-color-to: transparent !important;
+}
+
+html.vt-lyr :is(.Root__right-sidebar, #Desktop_LeftSidebar_Id) { visibility: hidden !important; }
+/* sin el reborde negro ni la sombra negra de arriba que pone Spotify */
+html.vt-lyr .Root__cinema-view,
+html.vt-lyr .Root__cinema-view > .main-actionBar-ActionBarContainer { outline: none !important; }
+html.vt-lyr .Root__cinema-view > :first-child::before { background: none !important; border-radius: inherit; }
+html.vt-lyr .Root__cinema-view { background: rgba(var(--vt-main-rgb), 0.3) !important; }
+html.vt-lyr .Root__cinema-view > .main-actionBar-ActionBarContainer {
+  -webkit-mask: linear-gradient(transparent 48px, #000 150px, #000 calc(100% - 110px), transparent);
+  mask: linear-gradient(transparent 48px, #000 150px, #000 calc(100% - 110px), transparent);
+}
+html.vt-lyr .Root__cinema-view .lyrics-lyricsContent-text { text-shadow: 0 0 0.5em rgba(var(--vt-primary-rgb), 0.45); }
+html.vt-lyr.vt-light .Root__cinema-view > :first-child { --header-text-color: var(--spice-text) !important; --text-base: var(--spice-text) !important; --essential-base: var(--spice-text) !important; }
+/* ---------- fin de la letra en grande ---------- */
