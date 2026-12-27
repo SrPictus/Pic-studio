@@ -77,6 +77,15 @@
     "tags": ["blue", "pink", "purple", "red", "cyan", "lime", "black", "white", "glass", "animated"]
   },
   {
+    "name": "Animated Covers",
+    "description": "Album covers that move. When an album has an animated cover, it plays in place of the normal one: on the album page and in the Now Playing panel. Fits your theme, and you can see the cover bigger from the player bar.",
+    "preview": "extensions/animated-covers/preview.webp",
+    "main": "extensions/animated-covers/animated-covers.js",
+    "readme": "extensions/animated-covers/README.md",
+    "authors": [{ "name": "SrPictus", "url": "https://github.com/SrPictus" }],
+    "tags": ["animated covers", "animated", "covers", "album art", "album cover", "artwork", "motion", "video", "apple music"]
+  },
+  {
     "name": "Lyrics Meaning",
     "description": "What the lyrics mean: lines with a Genius explanation are marked in the lyrics, and clicking one opens a panel beside them with its meaning, what the song is about and its credits. Translated to your language, with the lines too. Works with Spotify's lyrics and with Spicy Lyrics. Formerly What It Means.",
     "preview": "extensions/what-it-means/preview.webp",
