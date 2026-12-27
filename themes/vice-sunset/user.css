@@ -750,3 +750,35 @@ html.vs-bar-tighter .main-nowPlayingBar-extraControls button {
   min-height: 26px !important;
   padding: 0 !important;
 }
+
+/* ---------- Letra en grande ---------- */
+/* Spotify la pinta con un color sacado de la portada: aquí se quita y detrás se ve el tema. (html.vs-lyr lo pone theme.js
+   solo cuando hay letra; las demás pantallas completas siguen con su fondo opaco) */
+.Root__cinema-view,
+.Root__cinema-view * {
+  --lyrics-color-background: transparent !important;
+  --lyrics-color-active: #ff9fd0 !important;
+  --lyrics-color-inactive: rgba(var(--vs-cyan-rgb), 0.9) !important;
+  --lyrics-color-passed: rgba(255, 255, 255, 0.62) !important;
+  --lyrics-color-messaging: rgba(var(--vs-cyan-rgb), 0.9) !important;
+}
+
+html.vs-lyr .Root__cinema-view,
+html.vs-lyr .Root__cinema-view * {
+  --background-base: transparent !important;
+  --cinema-mode-bg-color-from: transparent !important;
+  --cinema-mode-bg-color-to: transparent !important;
+}
+
+html.vs-lyr :is(.Root__right-sidebar, #Desktop_LeftSidebar_Id) { visibility: hidden !important; }
+/* sin el reborde negro ni la sombra negra de arriba que pone Spotify */
+html.vs-lyr .Root__cinema-view,
+html.vs-lyr .Root__cinema-view > .main-actionBar-ActionBarContainer { outline: none !important; }
+html.vs-lyr .Root__cinema-view > :first-child::before { background: linear-gradient(rgba(var(--vs-main-rgb), 0.8), transparent) !important; border-radius: inherit; }
+html.vs-lyr .Root__cinema-view { background: linear-gradient(180deg, rgba(var(--vs-main-rgb), 0.66), rgba(20, 10, 36, 0.76)) !important; }
+html.vs-lyr .Root__cinema-view > .main-actionBar-ActionBarContainer {
+  -webkit-mask: linear-gradient(transparent 48px, #000 150px, #000 calc(100% - 110px), transparent);
+  mask: linear-gradient(transparent 48px, #000 150px, #000 calc(100% - 110px), transparent);
+}
+html.vs-lyr .Root__cinema-view .lyrics-lyricsContent-text { text-shadow: 0 0 0.4em rgba(var(--vs-pink-rgb), 0.55), 0 2px 10px rgba(20, 10, 36, 0.8); font-family: "Yellowtail", var(--encore-title-font-stack) !important; font-size: 1.12em; line-height: 1.1; }
+/* ---------- fin de la letra en grande ---------- */

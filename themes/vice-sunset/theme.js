@@ -505,7 +505,7 @@
     if (domQueued) return; domQueued = true;
     setTimeout(() => {
       domQueued = false;
-      try { ensureHero(); ensureBanner(); root.classList.toggle("vs-spicy", !!document.getElementById("SpicyLyricsPage")); } catch (err) { console.warn("[Vice Sunset]", err); }
+      try { ensureHero(); ensureBanner(); root.classList.toggle("vs-spicy", !!document.getElementById("SpicyLyricsPage")); root.classList.toggle("vs-lyr", !!document.querySelector('.Root__cinema-view [style*="--lyrics-color"]')); } catch (err) { console.warn("[Vice Sunset]", err); }
     }, 60);
   }).observe(document.body, { childList: true, subtree: true });
   ensureHero();
