@@ -179,6 +179,11 @@
     setTitle(main, name.length > 60 ? name.slice(0, 57) + "…" : name);
   }
 
+  // Letra en grande: marca en <html> si está abierta, para que el CSS deje ver el tema detrás
+  let lyrQueued = false;
+  const markLyrics = () => { lyrQueued = false; if (!alive) return; const open = !!document.querySelector('.Root__cinema-view [style*="--lyrics-color"]'); if (root.classList.contains("w98-lyr") !== open) root.classList.toggle("w98-lyr", open); if (open) setTitle(document.querySelector(".Root__cinema-view"), T.lyrics); };
+  { const lo = new MutationObserver(() => { if (alive && !lyrQueued) { lyrQueued = true; setTimeout(markLyrics, 60); } }); lo.observe(document.body, { childList: true, subtree: true }); observers.push(lo); markLyrics(); }
+
   // ---------- La barra de tareas: botón de inicio, su menú y el reloj ----------
   const startBtn = document.createElement("button");
   startBtn.className = "w98-start"; startBtn.type = "button"; startBtn.setAttribute("aria-haspopup", "menu"); startBtn.setAttribute("aria-expanded", "false");

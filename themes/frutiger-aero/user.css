@@ -1142,3 +1142,65 @@ html.w98-bar-tighter .main-nowPlayingBar-extraControls button {
   min-height: 26px !important;
   padding: 0 !important;
 }
+
+/* ---------- Letra en grande ---------- */
+/* Spotify la pinta con un color sacado de la portada: aquí se quita y detrás se ve el tema. (html.w98-lyr lo pone theme.js
+   solo cuando hay letra; las demás pantallas completas siguen con su fondo opaco) */
+.Root__cinema-view,
+.Root__cinema-view * {
+  --lyrics-color-background: transparent !important;
+  --lyrics-color-active: #fff36b !important;
+  --lyrics-color-inactive: rgba(255, 255, 255, 0.86) !important;
+  --lyrics-color-passed: #ffffff !important;
+  --lyrics-color-messaging: rgba(255, 255, 255, 0.86) !important;
+}
+
+html.w98-lyr .Root__cinema-view,
+html.w98-lyr .Root__cinema-view * {
+  --background-base: transparent !important;
+  --cinema-mode-bg-color-from: transparent !important;
+  --cinema-mode-bg-color-to: transparent !important;
+}
+
+html.w98-lyr :is(.Root__right-sidebar, #Desktop_LeftSidebar_Id) { visibility: hidden !important; }
+/* sin el reborde negro ni la sombra negra de arriba que pone Spotify */
+html.w98-lyr .Root__cinema-view,
+html.w98-lyr .Root__cinema-view > .main-actionBar-ActionBarContainer { outline: none !important; }
+html.w98-lyr .Root__cinema-view > :first-child::before { background: none !important; border-radius: inherit; }
+html.w98-lyr .Root__cinema-view { background: rgba(0, 32, 84, 0.4) !important; overflow: hidden; border-radius: 0 !important; padding: 45px 5px 5px !important; box-sizing: border-box; box-shadow: var(--w-window), inset 0 0 0 5px var(--w-face) !important; }
+html.w98-lyr .Root__cinema-view > .main-actionBar-ActionBarContainer {
+  -webkit-mask: linear-gradient(transparent 48px, #000 150px, #000 calc(100% - 110px), transparent);
+  mask: linear-gradient(transparent 48px, #000 150px, #000 calc(100% - 110px), transparent);
+}
+html.w98-lyr .Root__cinema-view .lyrics-lyricsContent-text { text-shadow: 0 2px 3px rgba(0, 24, 70, 0.85), 0 0 14px rgba(0, 24, 70, 0.55); }
+/* una ventana más, con su barra de título y su menú (los botones de Spotify, justo debajo) */
+html.w98-lyr .Root__cinema-view > :first-child { top: 43px !important; }
+html.w98-lyr .Root__cinema-view > :first-child,
+html.w98-lyr .Root__cinema-view > :first-child * { --text-base: #fff !important; --essential-base: #fff !important; --text-subdued: rgba(255, 255, 255, 0.85) !important; --essential-subdued: rgba(255, 255, 255, 0.85) !important; }
+html.w98-lyr .Root__cinema-view::before {
+  content: attr(data-w98-title);
+  position: absolute;
+  z-index: 30;
+  inset: 3px 3px auto;
+  height: 40px;
+  padding: 0 64px 0 24px;
+  box-sizing: border-box;
+  font: bold 12px/20px var(--w-font);
+  color: #fff;
+  pointer-events: none;
+  background:
+    var(--w-caps) right 2px top 3px / 52px 14px no-repeat,
+    var(--w-ico-main) 4px 2px / 16px 16px no-repeat,
+    var(--w-menu) 0 21px / 160px 18px no-repeat,
+    linear-gradient(90deg, var(--w-t1), var(--w-t2)) 0 0 / 100% 20px no-repeat,
+    var(--w-face);
+}
+html.w98-lyr .Root__cinema-view::after {
+  content: "";
+  position: absolute;
+  z-index: 30;
+  inset: 43px 3px 3px;
+  box-shadow: var(--w-field);
+  pointer-events: none;
+}
+/* ---------- fin de la letra en grande ---------- */
