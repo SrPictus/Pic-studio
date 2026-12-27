@@ -23,7 +23,7 @@ It keeps the last 30 covers you saw on your computer (about 150 MB at most). To 
 
 ## Credits
 
-The covers are the ones on Apple Music's public album pages and belong to their artists and labels. Your computer gets them straight from Apple; none are included here. Not affiliated with Apple or Spotify. If you own a cover and want it left out, [open an issue](https://github.com/SrPictus/Pic-studio/issues).
+The covers are the ones on Apple Music's public album pages and belong to their artists and labels. Your computer gets them straight from Apple; the extension itself includes none. Not affiliated with Apple or Spotify. If you own a cover and want it left out, [open an issue](https://github.com/SrPictus/Pic-studio/issues).
 
 ## License
 
