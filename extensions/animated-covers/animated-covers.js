@@ -247,18 +247,21 @@
       const { r: list } = await r.json(); fails = 0;
       albums.forEach((a, i) => { if (list[i] !== null) remember(a.id, list[i]); });
       return list;
-    } catch (e) { if (!ahead) restUntil = Date.now() + Math.min(15000 * 4 ** fails++, 1800000); throw e; }
+    } catch (e) { if (!ahead) restUntil = Date.now() + Math.min(15000 * 4 ** fails++, 1800000); e.quiet = true; throw e; }
   }
   // Qué disco es en Apple. Lo busca cada PC, con el buscador público de Apple
   const plain = (s) => s.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().replace(/\s*-\s*(single|ep)$/, "").replace(/&/g, "and").replace(/[^\p{L}\p{N}]+/gu, " ").trim();
   const short = (s) => plain(s.replace(/\s*[([][^)\]]*[)\]]/g, "")) || plain(s);
-  let appleRest = 0;
-  async function appleIds({ name, artist }) {
-    if (Date.now() < appleRest) throw Object.assign(new Error("search is resting"), { quiet: true });
+  let appleRest = 0, appleFails = 0;
+  async function appleIds({ name, artist, later }) {
+    // Mientras Apple no responde bien, solo se busca lo que se está viendo
+    if (Date.now() < appleRest + (later && appleFails ? 120000 : 0)) throw Object.assign(new Error("search is resting"), { quiet: true });
     const url = "https://itunes.apple.com/search?entity=album&limit=12&country=US&term=" + encodeURIComponent(artist + " " + name);
     const once = async () => { const r = await fetch(url, { credentials: "omit", signal: AbortSignal.timeout(6000) }); if (!r.ok) throw new Error(r.status + " search"); return r; };
-    // Cuando Apple frena, pide esperar 2 segundos: se espera, se prueba una vez más y, si no, se descansa un minuto
-    const r = await once().catch(() => new Promise((ok) => setTimeout(ok, 2500)).then(once)).catch((e) => { appleRest = Date.now() + 60000; throw e; });
+    // Cuando Apple frena, pide esperar 2 segundos: se espera, se prueba una vez más y, si no, se descansa: 15 segundos, 30, 60 y como mucho 120.
+    // El fallo es del buscador, no del álbum: por eso no cuenta como un intento fallido de esa portada
+    const r = await once().catch(() => new Promise((ok) => setTimeout(ok, 2500)).then(once)).catch((e) => { appleRest = Date.now() + Math.min(15000 * 2 ** appleFails++, 120000); e.quiet = true; throw e; });
+    appleFails = 0;
     const a = plain(artist), own = ((await r.json()).results || []).filter((x) => { const b = plain(x.artistName || ""); return a && b && (a === b || a.startsWith(b + " ") || b.startsWith(a + " ")); });
     // Primero el título idéntico; si no, el mismo álbum en otra edición. Nunca otro disco
     return [...new Set([...own.filter((x) => plain(x.collectionName) === plain(name)), ...own.filter((x) => short(x.collectionName) === short(name))].map((x) => x.collectionId))].slice(0, 3);
@@ -349,7 +352,7 @@
       media.set(a.id, m); running++;
       build(m).then((url) => { m.url = url; m.done = true; m.subs.forEach((f) => f()); },
         // Sin red o con un fallo: se queda la portada normal y se reintenta más tarde
-        (e) => { media.delete(a.id); const n = tries.get(a.id) || 0; if (!e.quiet) tries.set(a.id, n + 1); failed.set(a.id, Date.now() + (e.quiet ? 5000 : Math.min(20000 * 4 ** n, 3600000))); if (!e.quiet) console.warn("[Animated Covers]", e.message); })
+        (e) => { media.delete(a.id); const n = tries.get(a.id) || 0; if (!e.quiet && !e.net) tries.set(a.id, n + 1); failed.set(a.id, Date.now() + (e.quiet ? 5000 : Math.min(20000 * 4 ** n, 3600000))); if (!e.quiet) console.warn("[Animated Covers]", e.message); })
         .finally(() => { running--; sync(); });
     }
   }
@@ -502,9 +505,12 @@
   Spicetify.Player.addEventListener("songchange", soonSync);
   document.addEventListener("pointerover", onHover, { passive: true }); document.addEventListener("pointerdown", onHover, { passive: true });
   document.addEventListener("visibilitychange", sync);
+  // Al volver internet se reintenta todo ya
+  const onOnline = () => { fails = restUntil = appleRest = appleFails = lastGroup = 0; failed.clear(); sync(); };
+  addEventListener("online", onOnline);
   addEventListener("resize", sync);
   const timer = setInterval(sync, 1000);
-  function quitar() { dead = true; clearInterval(timer); clearTimeout(hoverTimer); clearTimeout(keepTimer); document.removeEventListener("pointerover", onHover); document.removeEventListener("pointerdown", onHover); views.forEach(drop); big.remove(); grow.remove(); style.remove(); button.deregister?.(); try { wipeItem?.deregister(); } catch {} button.element?.remove(); delete window.__animatedCovers; }
+  function quitar() { dead = true; removeEventListener("online", onOnline); clearInterval(timer); clearTimeout(hoverTimer); clearTimeout(keepTimer); document.removeEventListener("pointerover", onHover); document.removeEventListener("pointerdown", onHover); views.forEach(drop); big.remove(); grow.remove(); style.remove(); button.deregister?.(); try { wipeItem?.deregister(); } catch {} button.element?.remove(); delete window.__animatedCovers; }
   sync();
   tidy().catch(() => {});
 })();
