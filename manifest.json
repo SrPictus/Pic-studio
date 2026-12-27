@@ -95,15 +95,6 @@
     "tags": ["lyrics", "mix", "spicy lyrics"]
   },
   {
-    "name": "Canvas Everywhere",
-    "description": "Shows the Canvas of the song you're playing on your home page and at the top of its album or playlist. Works with any theme and fits in fully with Vitral.",
-    "preview": "extensions/canvas-everywhere/preview.png",
-    "main": "extensions/canvas-everywhere/canvas-everywhere.js",
-    "readme": "extensions/canvas-everywhere/README.md",
-    "authors": [{ "name": "SrPictus", "url": "https://github.com/SrPictus" }],
-    "tags": ["canvas", "video", "home", "vitral"]
-  },
-  {
     "name": "Output Switcher",
     "description": "Switch Spotify between your speakers, headphones and monitor from a button in the player bar, without opening Settings.",
     "preview": "extensions/output-switcher/preview.png",

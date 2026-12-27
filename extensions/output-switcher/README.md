@@ -22,7 +22,7 @@ A Spicetify extension that puts Spotify's audio output picker in the player bar.
 - [Spicetify](https://spicetify.app)
 - A Spotify version with the **Output** option under Settings → Playback (Spotify 1.3.9 or newer). On older versions the extension simply does nothing
 
-It works with any theme and pairs with [Vitral](https://github.com/SrPictus/Pic-studio/tree/main/themes/vitral), [Mix Lyrics](https://github.com/SrPictus/Pic-studio/tree/main/extensions/mix-lyrics), [Mix Booth](https://github.com/SrPictus/Pic-studio/tree/main/extensions/mix-clips) and [Canvas Everywhere](https://github.com/SrPictus/Pic-studio/tree/main/extensions/canvas-everywhere). None of them are required.
+It works with any theme and pairs with [Vitral](https://github.com/SrPictus/Pic-studio/tree/main/themes/vitral), [Mix Lyrics](https://github.com/SrPictus/Pic-studio/tree/main/extensions/mix-lyrics) and [Mix Booth](https://github.com/SrPictus/Pic-studio/tree/main/extensions/mix-clips). None of them are required.
 
 ## Install
 

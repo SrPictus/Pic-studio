@@ -20,7 +20,7 @@ Fan-made, inspired by the Frutiger Aero aesthetic and Windows 98 style windows. 
 
 - **Room for every button.** With lots of extensions, their buttons in the taskbar move to a second row instead of piling up over the playback controls, and make room for each other when the window is small.
 - **Steps aside when an extension takes over.** If an extension replaces the progress bar (like Waveform Playback Bar), the theme leaves that bar to it. Remove the extension and the theme's bar comes back.
-- **[Canvas Everywhere](https://github.com/SrPictus/Pic-studio/tree/main/extensions/canvas-everywhere)** works with it, and the right panel's Canvas video keeps its text readable.
+- The right panel's Canvas video keeps its text readable.
 - **Clean uninstall.** Remove Frutiger Aero from the Marketplace and Spotify goes back to normal right away, no restart needed.
 
 ## Install
