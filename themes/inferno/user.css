@@ -1005,3 +1005,39 @@ html.inf-down #main-view [data-testid="background-image"] {
     animation-play-state: paused !important;
   }
 }
+
+/* ---------- Letra en grande ---------- */
+/* Spotify la pinta con un color sacado de la portada: aquí se quita y detrás se ve el tema. (html.inf-lyr lo pone theme.js
+   solo cuando hay letra; las demás pantallas completas siguen con su fondo opaco) */
+.Root__cinema-view,
+.Root__cinema-view * {
+  --lyrics-color-background: transparent !important;
+  --lyrics-color-active: var(--inf-fire) !important;
+  --lyrics-color-inactive: rgba(217, 210, 198, 0.62) !important;
+  --lyrics-color-passed: rgba(217, 210, 198, 0.8) !important;
+  --lyrics-color-messaging: rgba(217, 210, 198, 0.62) !important;
+}
+
+html.inf-lyr .Root__cinema-view,
+html.inf-lyr .Root__cinema-view * {
+  --background-base: transparent !important;
+  --cinema-mode-bg-color-from: transparent !important;
+  --cinema-mode-bg-color-to: transparent !important;
+}
+
+html.inf-lyr :is(.Root__right-sidebar, #Desktop_LeftSidebar_Id) { visibility: hidden !important; }
+/* sin el reborde negro ni la sombra negra de arriba que pone Spotify */
+html.inf-lyr .Root__cinema-view,
+html.inf-lyr .Root__cinema-view > .main-actionBar-ActionBarContainer { outline: none !important; }
+html.inf-lyr .Root__cinema-view > :first-child::before { background: none !important; border-radius: inherit; }
+html.inf-lyr .Root__cinema-view { background: linear-gradient(rgba(5, 4, 4, 0.45), rgba(5, 4, 4, 0.7)) !important; }
+html.inf-lyr .Root__cinema-view > .main-actionBar-ActionBarContainer {
+  -webkit-mask: linear-gradient(transparent 48px, #000 150px, #000 calc(100% - 110px), transparent);
+  mask: linear-gradient(transparent 48px, #000 150px, #000 calc(100% - 110px), transparent);
+}
+html.inf-lyr .Root__cinema-view .lyrics-lyricsContent-text { text-shadow: 0 2px 12px #050404; }
+html.inf-lyr .inf-bg { --inf-cx: 50vw !important; }
+html.inf-lyr .inf-bg.inf-on .inf-satan { opacity: 0.85 !important; }
+html.inf-lyr .inf-bg.inf-on .inf-army { opacity: 0.45 !important; }
+html.inf-lyr .inf-veil { background: none; }
+/* ---------- fin de la letra en grande ---------- */

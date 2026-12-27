@@ -166,6 +166,12 @@
       ensureHero(); markLibrary(); markButtons(); markCaps(); markGates(); markRing(); markRows(); markVideoSwitch(); markPlaying(); ensureColorButton(); place();
     } catch (err) { console.warn("[Inferno]", err); }
   }
+  // Letra en grande: marca en <html> si está abierta, para que el CSS deje ver el tema detrás
+  let lyrQueued = false;
+  const markLyrics = () => { lyrQueued = false; if (!alive) return; const open = !!document.querySelector('.Root__cinema-view [style*="--lyrics-color"]'); if (html.classList.contains("inf-lyr") !== open) html.classList.toggle("inf-lyr", open); };
+  new MutationObserver(() => { if (!lyrQueued) { lyrQueued = true; setTimeout(markLyrics, 60); } }).observe(document.body, { childList: true, subtree: true });
+  markLyrics();
+
   let queued = false;
   const refreshSoon = () => { if (queued) return; queued = true; setTimeout(() => { queued = false; refresh(); }, 80); };
   new MutationObserver(refreshSoon).observe(document.body, { childList: true, subtree: true });
