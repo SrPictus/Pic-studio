@@ -443,7 +443,7 @@
     setTimeout(() => {
       domQueued = false;
       if (!alive) return;
-      try { ensureHero(); ensureBanner(); root.classList.toggle("sc-spicy", !!document.getElementById("SpicyLyricsPage")); } catch (err) { console.warn("[Scene]", err); }
+      try { ensureHero(); ensureBanner(); root.classList.toggle("sc-spicy", !!document.getElementById("SpicyLyricsPage")); root.classList.toggle("sc-lyr", !!document.querySelector('.Root__cinema-view [style*="--lyrics-color"]')); } catch (err) { console.warn("[Scene]", err); }
     }, 60);
   });
 

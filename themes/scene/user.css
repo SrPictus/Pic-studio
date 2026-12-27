@@ -793,3 +793,35 @@ html.sc-bar-tighter .main-nowPlayingBar-extraControls button {
   min-height: 26px !important;
   padding: 0 !important;
 }
+
+/* ---------- Letra en grande ---------- */
+/* Spotify la pinta con un color sacado de la portada: aquí se quita y detrás se ve el tema. (html.sc-lyr lo pone theme.js
+   solo cuando hay letra; las demás pantallas completas siguen con su fondo opaco) */
+.Root__cinema-view,
+.Root__cinema-view * {
+  --lyrics-color-background: transparent !important;
+  --lyrics-color-active: var(--sc-a) !important;
+  --lyrics-color-inactive: rgba(var(--sc-b-rgb), 0.78) !important;
+  --lyrics-color-passed: rgba(255, 255, 255, 0.66) !important;
+  --lyrics-color-messaging: rgba(var(--sc-b-rgb), 0.78) !important;
+}
+
+html.sc-lyr .Root__cinema-view,
+html.sc-lyr .Root__cinema-view * {
+  --background-base: transparent !important;
+  --cinema-mode-bg-color-from: transparent !important;
+  --cinema-mode-bg-color-to: transparent !important;
+}
+
+html.sc-lyr :is(.Root__right-sidebar, #Desktop_LeftSidebar_Id) { visibility: hidden !important; }
+/* sin el reborde negro ni la sombra negra de arriba que pone Spotify */
+html.sc-lyr .Root__cinema-view,
+html.sc-lyr .Root__cinema-view > .main-actionBar-ActionBarContainer { outline: none !important; }
+html.sc-lyr .Root__cinema-view > :first-child::before { background: linear-gradient(rgba(var(--sc-deep-rgb), 0.95), transparent) !important; border-radius: inherit; }
+html.sc-lyr .Root__cinema-view { background: radial-gradient(ellipse at 50% 50%, rgba(var(--sc-deep-rgb), 0.92) 35%, rgba(var(--sc-deep-rgb), 0.66)) !important; }
+html.sc-lyr .Root__cinema-view > .main-actionBar-ActionBarContainer {
+  -webkit-mask: linear-gradient(transparent 48px, #000 150px, #000 calc(100% - 110px), transparent);
+  mask: linear-gradient(transparent 48px, #000 150px, #000 calc(100% - 110px), transparent);
+}
+html.sc-lyr .Root__cinema-view .lyrics-lyricsContent-text { text-shadow: 0 2px 10px rgba(var(--sc-deep-rgb), 0.9); font-family: "Bungee", var(--encore-title-font-stack) !important; font-size: 0.8em; line-height: 1.25; }
+/* ---------- fin de la letra en grande ---------- */
