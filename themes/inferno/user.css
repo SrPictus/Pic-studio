@@ -244,15 +244,8 @@ html.inf-down #main-view .main-trackList-trackListHeader {
 /* ---------- Inicio ---------- */
 .inf-hero {
   grid-column: 1 / -1;
-  padding: clamp(28px, 7vh, 88px) 24px clamp(28px, 7vh, 78px) var(--inf-pad, 40px);
+  height: clamp(90px, 24vh, 280px);
   pointer-events: none;
-}
-
-#main-view .inf-hero h1 {
-  margin: 0;
-  font-size: clamp(58px, 6.1vw, 124px) !important;
-  line-height: 0.94 !important;
-  white-space: pre-line;
 }
 
 .view-homeShortcutsGrid-shortcut {

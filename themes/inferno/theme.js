@@ -1,4 +1,4 @@
-// Inferno: el Satanás de Gustave Doré detrás de Spotify, el saludo del inicio y los números romanos de la biblioteca
+// Inferno: el Satanás de Gustave Doré detrás de Spotify, el hueco del inicio y los números romanos de la biblioteca
 (function inferno() {
   if (!window.Spicetify?.Player?.addEventListener || !document.body) { window.setTimeout(inferno, 300); return; }
   window.__inferno?.teardown();
@@ -37,9 +37,6 @@
   function place() {
     const r = document.getElementById("main-view")?.getBoundingClientRect();
     if (r?.width) bg.style.setProperty("--inf-cx", Math.round(r.left + r.width * 0.665) + "px");
-    // el saludo se alinea con los accesos de debajo, sea cual sea el margen que use Spotify
-    const hero = document.querySelector(".inf-hero"), tile = document.querySelector(".view-homeShortcutsGrid-shortcut");
-    if (hero && tile) { const pad = Math.round(tile.getBoundingClientRect().left - hero.getBoundingClientRect().left); if (pad > 0 && pad < 120) hero.style.setProperty("--inf-pad", pad + "px"); }
     const lib = document.getElementById("Desktop_LeftSidebar_Id");
     html.classList.toggle("inf-lib-narrow", !!lib && lib.offsetWidth < 160);
   }
@@ -87,7 +84,7 @@
   requestAnimationFrame(frame);
 
   // ---------- Inicio, biblioteca y botones ----------
-  const greeting = ES ? "Perded toda\nesperanza" : "Abandon\nall hope";
+  // Un hueco arriba del todo para que se vea el grabado
   function ensureHero() {
     const page = document.querySelector('[data-testid="home-page"]');
     home = !!page;
@@ -95,9 +92,7 @@
     if (!page || page.querySelector(".inf-hero")) return;
     const hero = document.createElement("div");
     hero.className = "inf-hero";
-    const h1 = document.createElement("h1");
-    h1.textContent = greeting;
-    hero.append(h1);
+    hero.setAttribute("aria-hidden", "true");
     page.prepend(hero);
   }
   // Números romanos: el puesto real de cada fila (la lista solo pinta las que se ven, un contador de CSS se saltaría)
