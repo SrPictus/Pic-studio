@@ -631,3 +631,79 @@
       .then((r) => { if (r.ok) ls.setItem(key, day); }).catch(() => {});
   } catch {}
 })("vice-sunset", true);
+
+// ---------- Aviso de la estrella ----------
+// Tras 3 días de uso pide, UNA sola vez, una estrella en GitHub y se quita solo. Es el mismo para todos mis temas y
+// extensiones: comparten la cuenta de días, así que quien use varios lo ve una vez en total. No envía nada.
+(function srpictusStar(item, name, color, isTheme) {
+  try {
+    const ls = window.localStorage, DONE = "srpictus:star", DAYS = "srpictus:days";
+    if (ls.getItem(DONE)) return;
+    // Si hay varios instalados, el aviso habla del tema
+    const shared = window.__srpictusStar, me = { item, name, color, isTheme };
+    if (shared) { if (isTheme && !shared.who.isTheme) shared.who = me; return; }
+    const state = window.__srpictusStar = { who: me }, born = Date.now();
+    const timer = window.setInterval(() => {
+      try {
+        if (ls.getItem(DONE)) return window.clearInterval(timer);
+        const today = new Date().toISOString().slice(0, 10), [n, last] = (ls.getItem(DAYS) || "0:").split(":");
+        const days = (+n || 0) + (last === today ? 0 : 1);
+        if (last !== today) ls.setItem(DAYS, days + ":" + today);
+        // Nunca al arrancar, ni con Spotify tapado, ni encima de la pantalla completa o de una ventana abierta
+        if (days <= 3 || Date.now() - born < 60000 || document.hidden || !document.hasFocus() || document.fullscreenElement) return;
+        // (Spotify guarda ventanas escondidas en la página: solo cuentan las que se ven)
+        if ([...document.querySelectorAll(".Root__cinema-view > *, #SpicyLyricsPage.Fullscreen, [role=dialog], .GenericModal")].some((e) => e.offsetWidth && e.checkVisibility({ visibilityProperty: true, opacityProperty: true }))) return;
+        window.clearInterval(timer);
+        ls.setItem(DONE, today);
+        show(state.who);
+      } catch {}
+    }, 5000);
+  } catch {}
+
+  function show(w) {
+    const es = (document.documentElement.lang || navigator.language || "en").toLowerCase().startsWith("es");
+    const T = es
+      ? { t: `¿Te gusta ${w.name}?`, p: "Dale una estrella en GitHub: es gratis y me ayuda muchísimo.", b: "Dar estrella", x: "Cerrar" }
+      : { t: `Enjoying ${w.name}?`, p: "Give it a star on GitHub: it's free and it helps me a lot.", b: "Give it a star", x: "Close" };
+    const STAR = '<path d="M8 .7l2.25 4.7 5.05.7-3.68 3.6.9 5.2L8 12.4l-4.52 2.5.9-5.2L.7 6.1l5.05-.7z"/>';
+    const host = document.createElement("div");
+    host.id = "srpictus-star";
+    // Va aislado: ni el tema le cambia el estilo ni él cambia nada del tema
+    const bar = document.querySelector(".Root__now-playing-bar")?.getBoundingClientRect();
+    const bottom = bar && bar.height && bar.top > innerHeight / 2 ? innerHeight - bar.top + 20 : 110;
+    host.style.cssText = `all:initial;position:fixed;z-index:9990;left:50%;bottom:${Math.round(bottom)}px;transform:translateX(-50%)`;
+    const root = host.attachShadow({ mode: "open" });
+    root.innerHTML = `<style>
+      .card{position:relative;display:flex;align-items:center;gap:26px;box-sizing:border-box;width:min(680px,calc(100vw - 32px));padding:18px 30px 18px 18px;border-radius:18px;color:#fff;background:${w.color};box-shadow:0 18px 60px rgba(0,0,0,.5);font-family:var(--encore-body-font-stack,sans-serif);font-synthesis:none;animation:in .55s cubic-bezier(.2,1.2,.3,1) both}
+      .card.out{animation:out .3s ease-in forwards}
+      img{flex:none;width:168px;height:168px;border-radius:10px;object-fit:cover}
+      .t{margin:0 28px 8px 0;font:700 34px/1.12 var(--encore-title-font-stack,var(--encore-body-font-stack,sans-serif));text-wrap:balance}
+      p{margin:0 0 18px;font-size:17px;line-height:1.4;text-wrap:pretty}
+      a{display:inline-flex;align-items:center;gap:10px;padding:12px 24px 12px 18px;border-radius:99px;background:#ffd23f;color:#1c1500;font-size:18px;font-weight:700;line-height:1.2;text-decoration:none}
+      a:hover{background:#ffdf70}
+      a svg{width:24px;height:24px;fill:currentColor;animation:star .8s .5s cubic-bezier(.2,1.4,.4,1) both}
+      button{position:absolute;top:10px;right:10px;width:36px;height:36px;padding:10px;border:0;border-radius:50%;background:none;color:inherit;cursor:pointer}
+      button:hover{background:rgba(255,255,255,.16)}
+      button svg{display:block;width:16px;height:16px;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+      a:focus-visible,button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+      @media (max-width:560px){img{width:96px;height:96px}.card{gap:16px}.t{font-size:25px}p{font-size:15px}}
+      @keyframes in{from{opacity:0;transform:translateY(60px)}}
+      @keyframes out{to{opacity:0;transform:translateY(40px)}}
+      @keyframes star{from{transform:rotate(-216deg) scale(.2)}}
+      @media (prefers-reduced-motion:reduce){.card,.card.out,a svg{animation-duration:.01s}}
+    </style>
+    <div class="card" role="region"><img alt=""><div><div class="t"></div><p></p><a target="_blank" rel="noopener noreferrer" href="https://github.com/SrPictus/Pic-studio"><svg viewBox="0 0 16 16" aria-hidden="true">${STAR}</svg><span></span></a></div><button type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2l12 12M14 2L2 14"/></svg></button></div>`;
+    const $ = (q) => root.querySelector(q), card = $(".card"), img = $("img");
+    card.setAttribute("aria-label", T.t); $(".t").textContent = T.t; $("p").textContent = T.p; $("a span").textContent = T.b; $("button").setAttribute("aria-label", T.x);
+    let left = 30, closed = false;
+    const close = () => { if (closed) return; closed = true; window.clearInterval(tick); card.classList.add("out"); window.setTimeout(() => host.remove(), 320); };
+    // 30 segundos a la vista (con el ratón encima no cuentan) y se va
+    const tick = window.setInterval(() => { if (document.fullscreenElement) close(); else if (!document.hidden && !card.matches(":hover") && --left <= 0) close(); }, 1000);
+    $("button").onclick = close; $("a").addEventListener("click", () => window.setTimeout(close, 200));
+    let put = false;
+    const go = () => { if (!put) { put = true; document.body.append(host); } };
+    img.onload = go; img.onerror = () => { img.remove(); go(); };
+    img.src = "https://cdn.jsdelivr.net/gh/SrPictus/Pic-studio@main/star/" + w.item + ".webp";
+    window.setTimeout(go, 6000);
+  }
+})("vice-sunset", "Vice Sunset", "#7a2a78", true);
