@@ -78,7 +78,7 @@
   },
   {
     "name": "Animated Covers",
-    "description": "Album covers that move. When an album has an animated cover, it plays in place of the normal one: on the album page and in the Now Playing panel. Fits your theme, and you can see the cover bigger from the player bar.",
+    "description": "Album covers that move. When an album has an animated cover, it plays in place of the normal one: on the album page, in the Now Playing panel and in full screen. Fits your theme, and you can see the cover bigger from the player bar.",
     "preview": "extensions/animated-covers/preview.webp",
     "main": "extensions/animated-covers/animated-covers.js",
     "readme": "extensions/animated-covers/README.md",

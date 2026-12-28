@@ -2,7 +2,7 @@
 
 > **Not every album has an animated cover.** Most don't, and those keep their normal one.
 
-Makes album covers move: on the album's page, in the Now Playing panel and in the player bar.
+Makes album covers move: on the album's page, in the Now Playing panel, in the player bar and in full screen.
 
 ⭐ Like it? A star on GitHub helps other people find it.
 
