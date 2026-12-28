@@ -161,18 +161,25 @@ html.hvn-down .hvn-bg.hvn-on.hvn-home img { opacity: 0.2; }
   background: transparent !important;
 }
 
-/* la barra que Spotify fija arriba al bajar: opaca, para que las canciones no pasen por detrás del nombre */
+/* La barra que Spotify fija arriba al bajar: sin caja. En listas y artistas son las canciones las que se desvanecen al
+   llegar a ella (.hvn-list y .hvn-down los pone theme.js) */
 #main-view .main-topBar-background {
-  background: #f8f0df !important;
-  box-shadow: inset 0 -1px var(--hvn-line) !important;
+  background: none !important;
+  box-shadow: none !important;
+}
+
+html.hvn-list.hvn-down #main-view .main-view-container__scroll-node {
+  -webkit-mask: linear-gradient(transparent 62px, #000 96px);
+  mask: linear-gradient(transparent 62px, #000 96px);
 }
 
 #main-view .main-trackList-trackListHeader {
   background: transparent !important;
 }
 
-html.hvn-down #main-view .main-trackList-trackListHeader {
-  background: #f8f0df !important;
+/* los nombres de las columnas solo se ven arriba del todo: fijos necesitarían una caja detrás */
+html.hvn-list.hvn-down #main-view .main-trackList-trackListHeader {
+  visibility: hidden !important;
 }
 
 /* pantallas completas (cola ampliada, editor de mixes): con fondo propio */
@@ -270,7 +277,20 @@ html.hvn-ad .hvn-hero { height: 24px; }
 
 /* la franja de los filtros, que se queda arriba al bajar */
 .main-home-filterChipsSection::after {
-  background: #f8f0df !important;
+  background: linear-gradient(#f8f0e1 45%, transparent) !important;
+  -webkit-mask: linear-gradient(90deg, transparent, #000 60px, #000 calc(100% - 60px), transparent);
+  mask: linear-gradient(90deg, transparent, #000 60px, #000 calc(100% - 60px), transparent);
+}
+
+/* los filtros de Buscar, igual: un velo que se funde por los lados y por abajo */
+html.hvn-down .WLAk85ZDVJOveF8S8x2S::before {
+  content: "" !important;
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 -14px;
+  background: linear-gradient(#f8f0e1 60%, transparent) !important;
+  -webkit-mask: linear-gradient(90deg, transparent, #000 60px, #000 calc(100% - 60px), transparent);
+  mask: linear-gradient(90deg, transparent, #000 60px, #000 calc(100% - 60px), transparent);
 }
 
 /* Los accesos: un altar. El primero, grande y en el centro; los demás se hacen pequeños hacia los lados. Cada uno mide
@@ -607,6 +627,16 @@ html:not(.hvn-color) #main-view [role="listitem"] > a:is([href^="/genre/"], [hre
   background: linear-gradient(90deg, rgba(201, 154, 69, 0.4), transparent) !important;
 }
 
+/* al bajar, Spotify pone una sombra negra bajo la cabecera: en su lugar, la lista se desvanece (.hvn-lib-down, theme.js) */
+#Desktop_LeftSidebar_Id .main-yourLibraryX-libraryContainer > * {
+  box-shadow: none !important;
+}
+
+html.hvn-lib-down .main-yourLibraryX-libraryItemContainer {
+  -webkit-mask: linear-gradient(transparent, #000 36px);
+  mask: linear-gradient(transparent, #000 36px);
+}
+
 /* carpetas y listas sin portada (las marca theme.js) */
 .hvn-blank,
 .hvn-blank * {
@@ -853,7 +883,7 @@ html.hvn-playing [data-testid="control-button-playpause"]::before {
 /* ---------- Panel derecho ---------- */
 /* (el vídeo Canvas se queda como lo pone Spotify) */
 .Root__right-sidebar .main-nowPlayingView-section {
-  background: rgba(255, 253, 247, 0.5) !important;
+  background: none !important;
   box-shadow: none !important;
 }
 
@@ -869,15 +899,25 @@ html.hvn-playing [data-testid="control-button-playpause"]::before {
   opacity: 0 !important;
 }
 
-/* el nombre fijo de arriba: con fondo, para que lo de abajo no se le encime, y sin la raya negra */
+/* el nombre fijo de arriba: sin caja ni raya negra. Lo que pasa por debajo se desvanece antes de llegar */
 .main-nowPlayingView-headerContainerV2 {
-  background: linear-gradient(90deg, transparent, #fbf5ea 34px) !important;
+  background: none !important;
   box-shadow: none !important;
 }
 
-/* el fondo de colores de Spicy Lyrics en el panel derecho, muy tenue */
+.main-nowPlayingView-mainContainerV2 {
+  -webkit-mask: linear-gradient(transparent 40px, #000 64px);
+  mask: linear-gradient(transparent 40px, #000 64px);
+}
+
+/* la letra de Spicy Lyrics es blanca: su tarjeta va en el azul del cuadro para que se lea */
+.Root__right-sidebar #SpicyLyricsNPVCard {
+  background: linear-gradient(#7484bb, #56649c) !important;
+}
+
+/* el fondo de colores de Spicy Lyrics teñía de gris todo el panel */
 .Root__right-sidebar canvas.spicy-dynamic-bg {
-  opacity: 0.12 !important;
+  display: none !important;
 }
 
 /* ---------- Letras ---------- */

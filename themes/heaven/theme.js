@@ -88,6 +88,7 @@
   function ensureHero() {
     const page = document.querySelector('[data-testid="home-page"]');
     home = !!page;
+    html.classList.toggle("hvn-list", /^\/(playlist|album|artist|collection|show|episode)\b/.test(Spicetify.Platform?.History?.location?.pathname || ""));
     bg.classList.toggle("hvn-home", home);
     html.classList.toggle("hvn-ad", home && (document.querySelector('[data-testid="home-ads-container"]')?.offsetHeight || 0) > 100);
     if (!page || page.querySelector(".hvn-hero")) return;
@@ -142,6 +143,7 @@
   // Al bajar, el cuadro y la foto del artista se aclaran y las cabeceras fijas se vuelven opacas
   on(document, "scroll", (e) => {
     const t = e.target;
+    if (t?.closest?.(".main-yourLibraryX-libraryItemContainer")) { html.classList.toggle("hvn-lib-down", t.scrollTop > 6); return; }
     if (!t?.closest?.("#main-view") || t.scrollHeight <= t.clientHeight + 50) return;
     const down = t.scrollTop > innerHeight * 0.25;
     if (down !== html.classList.contains("hvn-down")) html.classList.toggle("hvn-down", down);
