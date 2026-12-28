@@ -318,7 +318,7 @@
 })("inferno", true);
 
 // ---------- Aviso de la estrella ----------
-// Tras 3 días de uso pide, UNA sola vez, una estrella en GitHub y se quita solo. Es el mismo para todos mis temas y
+// Tras 3 días de uso pide, UNA sola vez, una estrella en GitHub. Se queda hasta que se cierra. Es el mismo para todos mis temas y
 // extensiones: comparten la cuenta de días, así que quien use varios lo ve una vez en total. No envía nada.
 (function srpictusStar(item, name, color, isTheme) {
   try {
@@ -380,13 +380,14 @@
     <div class="card" role="region"><img alt=""><div><div class="t"></div><p></p><a target="_blank" rel="noopener noreferrer" href="https://github.com/SrPictus/Pic-studio"><svg viewBox="0 0 16 16" aria-hidden="true">${STAR}</svg><span></span></a></div><button type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2l12 12M14 2L2 14"/></svg></button></div>`;
     const $ = (q) => root.querySelector(q), card = $(".card"), img = $("img");
     card.setAttribute("aria-label", T.t); $(".t").textContent = T.t; $("p").textContent = T.p; $("a span").textContent = T.b; $("button").setAttribute("aria-label", T.x);
-    let left = 30, closed = false;
-    const close = () => { if (closed) return; closed = true; window.clearInterval(tick); card.classList.add("out"); window.setTimeout(() => host.remove(), 320); };
-    // 30 segundos a la vista (con el ratón encima no cuentan) y se va
-    const tick = window.setInterval(() => { if (document.fullscreenElement) close(); else if (!document.hidden && !card.matches(":hover") && --left <= 0) close(); }, 1000);
+    let closed = false;
+    const close = () => { if (closed) return; closed = true; document.removeEventListener("fullscreenchange", full); card.classList.add("out"); window.setTimeout(() => host.remove(), 320); };
+    // Solo se quita con la X (o al dar la estrella). En pantalla completa se esconde y luego vuelve
+    const full = () => { host.style.display = document.fullscreenElement ? "none" : "block"; };
+    document.addEventListener("fullscreenchange", full);
     $("button").onclick = close; $("a").addEventListener("click", () => window.setTimeout(close, 200));
     let put = false;
-    const go = () => { if (!put) { put = true; document.body.append(host); } };
+    const go = () => { if (!put) { put = true; full(); document.body.append(host); } };
     img.onload = go; img.onerror = () => { img.remove(); go(); };
     img.src = "https://cdn.jsdelivr.net/gh/SrPictus/Pic-studio@main/star/" + w.item + ".webp";
     window.setTimeout(go, 6000);
