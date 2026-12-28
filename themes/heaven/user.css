@@ -1,0 +1,965 @@
+/* Heaven: Spotify dentro del cielo que François Lemoyne pintó en el techo de Versalles. Un solo cuadro en toda la ventana,
+   sin cajas ni marcos: los lados y lo de abajo se funden en marfil para que se lea. Letra romana en dorado */
+@import url("https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=EB+Garamond:ital,wght@0,500;0,600;1,500&display=swap");
+
+/* los tamaños del altar: declarados como medida para que se calculen una vez y no en cada hijo */
+@property --hvn-s {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+
+:root:root {
+  --hvn-ink: var(--spice-text, #2c2a38);
+  --hvn-sub: var(--spice-subtext, #5a5363);
+  --hvn-ivory: var(--spice-main, #fbf5e9);
+  --hvn-cream: #fffaf0;
+  --hvn-gold: var(--spice-hvn-gold, #855a14);
+  --hvn-shine: var(--spice-hvn-shine, #c99a45);
+  --hvn-line: rgba(133, 90, 20, 0.3);
+  --hvn-soft: rgba(255, 251, 242, 0.82);
+  --hvn-wash: rgba(201, 154, 69, 0.22);
+  --hvn-roman: "Cinzel", "Trajan Pro", Georgia, serif;
+  /* toda la letra de Spotify; detrás van las suyas para otros alfabetos */
+  --encore-body-font-stack: "EB Garamond", SpotifyMixUI, SpotifyMixUI-Arab, SpotifyMixUI-Cyrl, SpotifyMixUI-Grek, SpotifyMixUI-Hebr, SpotifyMixUI-Thai, DevanagariFallback, serif !important;
+  --encore-title-font-stack: "EB Garamond", SpotifyMixUITitle, SpotifyMixUITitle-Arab, SpotifyMixUITitle-Cyrl, SpotifyMixUITitle-Grek, SpotifyMixUITitle-Hebr, SpotifyMixUITitle-Thai, DevanagariFallback, serif !important;
+}
+
+html,
+body {
+  background: var(--hvn-ivory) !important;
+  color-scheme: light;
+}
+
+::selection {
+  background: var(--hvn-shine);
+  color: #fff;
+}
+
+/* ---------- El cuadro ---------- */
+/* theme.js da el centro del panel principal (--hvn-cx) y lo que ocupan los paneles de los lados (--hvn-l, --hvn-r) */
+.hvn-bg {
+  --hvn-w: max(112vw, 1300px);
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: var(--hvn-ivory);
+}
+
+.hvn-bg img {
+  position: absolute;
+  display: block;
+  top: calc(96px - var(--hvn-w) * 0.262);
+  left: clamp(100vw - var(--hvn-w), var(--hvn-cx, 50vw) - var(--hvn-w) / 2, 0px);
+  width: var(--hvn-w);
+  height: auto;
+  opacity: 0;
+  transition: opacity 0.9s ease;
+}
+
+.hvn-bg.hvn-on img { opacity: 0.2; }
+.hvn-bg.hvn-on.hvn-home img { opacity: 1; }
+html.hvn-down .hvn-bg.hvn-on.hvn-home img { opacity: 0.2; }
+
+/* un rayo de luz que late con la música, solo en el inicio (theme.js mueve su opacidad) */
+.hvn-glow {
+  position: absolute;
+  top: -30vh;
+  left: var(--hvn-cx, 50vw);
+  width: 120vh;
+  height: 110vh;
+  margin-left: -60vh;
+  opacity: 0;
+  background: radial-gradient(closest-side, rgba(255, 236, 170, 0.75), transparent);
+}
+
+.hvn-veil {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(251, 245, 233, 0.95), rgba(251, 245, 233, 0.88) calc(var(--hvn-l, 25vw) - 150px), rgba(251, 245, 233, 0.5) calc(var(--hvn-l, 25vw) - 10px), transparent calc(var(--hvn-l, 25vw) + 120px)),
+    linear-gradient(270deg, rgba(251, 245, 233, 0.95), rgba(251, 245, 233, 0.88) calc(var(--hvn-r, 25vw) - 150px), rgba(251, 245, 233, 0.5) calc(var(--hvn-r, 25vw) - 10px), transparent calc(var(--hvn-r, 25vw) + 120px)),
+    linear-gradient(transparent 44%, rgba(251, 245, 233, 0.82) 66%, rgba(251, 245, 233, 0.96) 80%, var(--hvn-ivory));
+}
+
+/* ---------- Spotify encima, sin paneles ---------- */
+.Root {
+  position: relative;
+  z-index: 1;
+}
+
+.Root__top-container,
+.Root__top-container .encore-dark-theme,
+.Root__top-container .encore-base-set,
+.Root__top-container .encore-app-frame-set,
+#main-view,
+#main-view *,
+#Desktop_LeftSidebar_Id *,
+.Root__right-sidebar,
+.Root__right-sidebar * {
+  --background-base: transparent !important;
+}
+
+.Root__top-container,
+#global-nav-bar,
+.Root__now-playing-bar,
+#Desktop_LeftSidebar_Id,
+#main-view,
+.Root__right-sidebar,
+.Root__right-sidebar > *,
+#Desktop_LeftSidebar_Id nav > div,
+.YourLibraryX,
+[data-testid="now-playing-bar"] {
+  background: transparent !important;
+  box-shadow: none !important;
+  outline: none !important;
+}
+
+#main-view,
+#Desktop_LeftSidebar_Id,
+.Root__right-sidebar {
+  border-radius: 0 !important;
+}
+
+/* las esquinas negras que Spotify pinta alrededor del panel derecho */
+.Root__right-sidebar *::after {
+  box-shadow: none !important;
+}
+
+.encore-dark-theme,
+.encore-dark-theme .encore-base-set,
+.encore-base-set {
+  --text-base: var(--hvn-ink) !important;
+  --text-subdued: var(--hvn-sub) !important;
+  --text-bright-accent: var(--hvn-gold) !important;
+  --essential-base: var(--hvn-ink) !important;
+  --essential-subdued: #857b86 !important;
+  --essential-bright-accent: var(--hvn-gold) !important;
+  --background-highlight: #f3e9d4 !important;
+  --background-press: #ecdfc4 !important;
+  --background-elevated-base: #fffaf0 !important;
+  --background-elevated-highlight: #f3e9d4 !important;
+  --background-elevated-press: #ecdfc4 !important;
+  --background-tinted-base: rgba(133, 90, 20, 0.1) !important;
+  --background-tinted-highlight: rgba(133, 90, 20, 0.18) !important;
+  --background-tinted-press: rgba(133, 90, 20, 0.24) !important;
+  --decorative-base: var(--hvn-ink) !important;
+  --decorative-subdued: rgba(133, 90, 20, 0.22) !important;
+}
+
+.encore-internal-color-text-bright-accent {
+  color: var(--hvn-gold) !important;
+}
+
+#main-view :is(.main-entityHeader-backgroundColor, .main-entityHeader-overlay, .playlist-playlist-actionBarBackground-background, .main-actionBarBackground-background, .main-home-homeHeader) {
+  display: none !important;
+}
+
+#main-view [data-testid="overscroll-background"] {
+  background: transparent !important;
+}
+
+/* la barra que Spotify fija arriba al bajar: opaca, para que las canciones no pasen por detrás del nombre */
+#main-view .main-topBar-background {
+  background: #f8f0df !important;
+  box-shadow: inset 0 -1px var(--hvn-line) !important;
+}
+
+#main-view .main-trackList-trackListHeader {
+  background: transparent !important;
+}
+
+html.hvn-down #main-view .main-trackList-trackListHeader {
+  background: #f8f0df !important;
+}
+
+/* pantallas completas (cola ampliada, editor de mixes): con fondo propio */
+.Root__cinema-view,
+.Root__cinema-view > * {
+  --background-base: var(--hvn-ivory) !important;
+}
+
+.Root__cinema-view {
+  background: var(--hvn-ivory) !important;
+}
+
+/* ---------- Barra de arriba ---------- */
+#global-nav-bar input,
+#global-nav-bar .main-globalNav-link-icon {
+  background: var(--hvn-soft) !important;
+  box-shadow: none !important;
+  color: var(--hvn-ink) !important;
+}
+
+#global-nav-bar input {
+  font-size: 18px !important;
+}
+
+#global-nav-bar input::placeholder {
+  color: var(--hvn-sub) !important;
+}
+
+#global-nav-bar input:focus,
+#global-nav-bar .main-globalNav-link-icon:hover {
+  background: var(--hvn-cream) !important;
+  box-shadow: 0 2px 14px rgba(133, 90, 20, 0.3) !important;
+}
+
+/* ---------- Títulos ---------- */
+#main-view h1,
+#main-view h2,
+#main-view h2 *,
+#main-view [data-testid="adaptiveEntityTitle"] > *,
+#Desktop_LeftSidebar_Id .main-yourLibraryX-header h1,
+#Desktop_LeftSidebar_Id .main-yourLibraryX-header h1 *,
+.main-nowPlayingView-headerContainerV2 [data-encore-id="text"],
+.main-nowPlayingView-headerContainerV2 a,
+.main-trackInfo-name > .main-trackInfo-overlay [data-encore-id="text"],
+.main-trackInfo-name > .main-trackInfo-overlay a {
+  font-family: var(--hvn-roman), SpotifyMixUITitle, SpotifyMixUITitle-Arab, SpotifyMixUITitle-Cyrl, SpotifyMixUITitle-Grek, SpotifyMixUITitle-Hebr, SpotifyMixUITitle-Thai, DevanagariFallback !important;
+  font-weight: 600 !important;
+  letter-spacing: 0 !important;
+  color: var(--hvn-gold) !important;
+}
+
+#main-view h2,
+#main-view h2 * {
+  font-size: 26px !important;
+  line-height: 1.25 !important;
+}
+
+#Desktop_LeftSidebar_Id .main-yourLibraryX-header h1,
+#Desktop_LeftSidebar_Id .main-yourLibraryX-header h1 * {
+  font-size: 19px !important;
+  line-height: 1.3 !important;
+}
+
+.main-nowPlayingView-headerContainerV2 [data-encore-id="text"],
+.main-nowPlayingView-headerContainerV2 a {
+  font-size: 17px !important;
+}
+
+.main-trackInfo-name > .main-trackInfo-overlay [data-encore-id="text"] {
+  font-size: 25px !important;
+  line-height: 1.25 !important;
+}
+
+/* el artista de la canción, en la letra de siempre */
+.main-nowPlayingView-contextItemInfo .main-trackInfo-artists,
+.main-nowPlayingView-contextItemInfo .main-trackInfo-artists * {
+  font-family: var(--encore-body-font-stack) !important;
+  font-weight: 500 !important;
+  color: var(--hvn-sub) !important;
+}
+
+/* ---------- Inicio ---------- */
+.hvn-hero {
+  grid-column: 1 / -1;
+  height: clamp(110px, 29vh, 380px);
+  pointer-events: none;
+}
+
+/* con un anuncio de Spotify arriba, el hueco se encoge para que los accesos no se vayan de la vista */
+html.hvn-ad .hvn-hero { height: 24px; }
+
+[data-testid="home-ad-card"] > * {
+  background: var(--hvn-soft) !important;
+}
+
+/* la franja de los filtros, que se queda arriba al bajar */
+.main-home-filterChipsSection::after {
+  background: #f8f0df !important;
+}
+
+/* Los accesos: un altar. El primero, grande y en el centro; los demás se hacen pequeños hacia los lados. Cada uno mide
+   --hvn-s de lado, y caben cinco o siete según el ancho del panel */
+.view-homeShortcutsGrid-shortcuts {
+  container-type: inline-size;
+  height: auto !important;
+  max-height: none !important;
+  margin-bottom: 34px !important;
+  overflow: visible !important;
+}
+
+.view-homeShortcutsGrid-grid {
+  --a: 30cqw;
+  --b: 20.4cqw;
+  --c: 13cqw;
+  --d: 0px;
+  display: flex !important;
+  justify-content: center !important;
+  align-items: flex-end !important;
+  gap: 2.8cqw !important;
+  height: calc(var(--a) + 60px) !important;
+  max-height: none !important;
+  overflow: visible !important;
+}
+
+@container (min-width: 900px) {
+  .view-homeShortcutsGrid-grid {
+    --a: 20cqw;
+    --b: 15cqw;
+    --c: 11cqw;
+    --d: 8cqw;
+    gap: 1.9cqw !important;
+  }
+}
+
+@container (min-width: 1400px) {
+  .view-homeShortcutsGrid-grid {
+    --a: 280px;
+    --b: 210px;
+    --c: 154px;
+    --d: 112px;
+    gap: 26px !important;
+  }
+}
+
+.view-homeShortcutsGrid-shortcut {
+  --hvn-s: var(--a);
+  position: relative;
+  display: block !important;
+  flex: none !important;
+  order: 4;
+  width: var(--hvn-s) !important;
+  height: calc(var(--hvn-s) + 54px) !important;
+  background: none !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  overflow: visible !important;
+}
+
+.view-homeShortcutsGrid-shortcut:nth-child(2) { order: 3; }
+.view-homeShortcutsGrid-shortcut:nth-child(3) { order: 5; }
+.view-homeShortcutsGrid-shortcut:nth-child(4) { order: 2; }
+.view-homeShortcutsGrid-shortcut:nth-child(5) { order: 6; }
+.view-homeShortcutsGrid-shortcut:nth-child(6) { order: 1; }
+.view-homeShortcutsGrid-shortcut:nth-child(7) { order: 7; }
+.view-homeShortcutsGrid-shortcut:is(:nth-child(2), :nth-child(3)) { --hvn-s: var(--b); }
+.view-homeShortcutsGrid-shortcut:is(:nth-child(4), :nth-child(5)) { --hvn-s: var(--c); }
+.view-homeShortcutsGrid-shortcut:is(:nth-child(6), :nth-child(7)) { --hvn-s: var(--d); }
+.view-homeShortcutsGrid-shortcut:nth-child(n + 8) { display: none !important; }
+
+@container (max-width: 899px) {
+  .view-homeShortcutsGrid-shortcut:nth-child(n + 6) { display: none !important; }
+}
+
+.view-homeShortcutsGrid-draggable {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.view-homeShortcutsGrid-imageHolder,
+.view-homeShortcutsGrid-imageContainer,
+.view-homeShortcutsGrid-imageWrapper {
+  display: block !important;
+  width: var(--hvn-s) !important;
+  height: var(--hvn-s) !important;
+  min-width: 0 !important;
+  border-radius: clamp(8px, 1.6cqw, 14px) !important;
+  overflow: hidden !important;
+  box-shadow: none !important;
+}
+
+.view-homeShortcutsGrid-imageHolder {
+  box-shadow: 0 14px 30px rgba(70, 50, 30, 0.36) !important;
+  transition: transform 0.25s ease;
+}
+
+.view-homeShortcutsGrid-shortcut:hover .view-homeShortcutsGrid-imageHolder {
+  transform: translateY(-5px);
+}
+
+.view-homeShortcutsGrid-imageWrapper :is(img, svg, div) {
+  border-radius: 0 !important;
+}
+
+.view-homeShortcutsGrid-imageWrapper img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+}
+
+.view-homeShortcutsGrid-main,
+.view-homeShortcutsGrid-content,
+.view-homeShortcutsGrid-nameWrapper {
+  display: block !important;
+  width: 100% !important;
+  max-width: none !important;
+  height: auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.view-homeShortcutsGrid-main {
+  position: static !important;
+  padding-top: 13px !important;
+}
+
+.view-homeShortcutsGrid-name {
+  display: -webkit-box !important;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden !important;
+  white-space: normal !important;
+  text-align: center !important;
+  text-wrap: balance;
+  font-size: 16px !important;
+  font-weight: 600 !important;
+  line-height: 1.15 !important;
+  color: var(--hvn-ink) !important;
+  text-shadow: 0 0 8px var(--hvn-ivory), 0 0 8px var(--hvn-ivory), 0 0 16px var(--hvn-ivory);
+}
+
+.view-homeShortcutsGrid-shortcut:nth-child(1) .view-homeShortcutsGrid-name {
+  font-size: 20px !important;
+}
+
+.view-homeShortcutsGrid-shortcut:is(.hvn-now, :hover) .view-homeShortcutsGrid-name {
+  color: var(--hvn-gold) !important;
+}
+
+/* el botón de reproducir de cada acceso, en la esquina de su portada; en los más pequeños no cabe */
+.view-homeShortcutsGrid-trailingOverlay {
+  position: absolute !important;
+  z-index: 2;
+  inset: auto !important;
+  top: calc(var(--hvn-s) - 46px) !important;
+  right: 8px !important;
+  width: auto !important;
+  height: auto !important;
+  padding: 0 !important;
+  background: none !important;
+}
+
+.view-homeShortcutsGrid-shortcut:nth-child(n + 6) .view-homeShortcutsGrid-trailingOverlay {
+  display: none !important;
+}
+
+/* lo que suena ya se marca en dorado: las barritas verdes sobran aquí */
+.view-homeShortcutsGrid-equaliser,
+.view-homeShortcutsGrid-equaliserImage {
+  display: none !important;
+}
+
+/* ---------- Portadas: algo apagadas, como el cuadro, y la que tocas recupera su color ----------
+   (opción del menú del perfil: html.hvn-color las deja siempre en su color) */
+html:not(.hvn-color) :is(
+  [data-encore-id="card"] .main-cardImage-imageWrapper img,
+  [data-encore-id="card"] img.main-image-image,
+  .view-homeShortcutsGrid-shortcut img,
+  #Desktop_LeftSidebar_Id [data-encore-id="listRow"] img
+) {
+  filter: sepia(0.36) saturate(0.78) brightness(1.04);
+}
+
+html:not(.hvn-color) :is([data-encore-id="card"], .view-homeShortcutsGrid-shortcut, #Desktop_LeftSidebar_Id [data-encore-id="listRow"]):hover img {
+  filter: none;
+}
+
+[data-encore-id="card"],
+[data-encore-id="card"]:hover {
+  background: transparent !important;
+}
+
+[data-encore-id="card"] .main-cardImage-imageWrapper {
+  background: transparent !important;
+  box-shadow: 0 8px 20px rgba(70, 50, 30, 0.22) !important;
+}
+
+[data-encore-id="card"]:hover .main-cardImage-imageWrapper {
+  box-shadow: 0 12px 28px rgba(133, 90, 20, 0.42) !important;
+}
+
+[data-encore-id="card"] [data-encore-id="cardTitle"] {
+  font-size: 18px !important;
+  font-weight: 600 !important;
+  line-height: 1.2 !important;
+}
+
+[data-encore-id="card"]:hover [data-encore-id="cardTitle"],
+[data-encore-id="card"]:hover [data-encore-id="cardTitle"] * {
+  color: var(--hvn-gold) !important;
+}
+
+[data-encore-id="cardSubtitle"],
+[data-encore-id="cardSubtitle"] * {
+  font-size: 15px !important;
+}
+
+/* los carruseles terminan en una sombra negra a cada lado */
+.search-searchCategory-contentArea::before,
+.search-searchCategory-contentArea::after {
+  background: none !important;
+}
+
+/* Explorar: el nombre va sobre un color fuerte, así que en blanco; y el color, algo apagado como las portadas */
+#main-view [role="listitem"] > a:is([href^="/genre/"], [href="/concerts"]) [data-encore-id="text"],
+#main-view [role="listitem"] > a:is([href^="/genre/"], [href="/concerts"]) [data-encore-id="text"] * {
+  color: #fff !important;
+  text-shadow: 0 1px 6px rgba(40, 20, 0, 0.45);
+}
+
+html:not(.hvn-color) #main-view [role="listitem"] > a:is([href^="/genre/"], [href="/concerts"]) > div {
+  filter: sepia(0.36) saturate(0.78);
+}
+
+/* ---------- Filtros y botones ---------- */
+[data-encore-id="chip"] > span {
+  background: var(--hvn-soft) !important;
+  color: var(--hvn-ink) !important;
+  font-size: 16px !important;
+}
+
+[data-encore-id="chip"]:hover > span {
+  background: var(--hvn-cream) !important;
+}
+
+[data-encore-id="chip"]:is([aria-checked="true"], [aria-selected="true"]) > span {
+  background: linear-gradient(#a9782a, #855a14) !important;
+  color: #fff !important;
+}
+
+/* oro: todos los de reproducir (theme.js marca con .hvn-sun los principales sin texto) */
+#main-view [data-encore-id="buttonPrimary"].hvn-sun > span,
+[data-testid="play-button"] > span,
+[data-testid="control-button-playpause"] > span {
+  background: radial-gradient(circle at 35% 28%, #fff3cf, #e3b95f 45%, #a87a28) !important;
+  color: #3a2608 !important;
+  border: 0 !important;
+  border-radius: 50% !important;
+  box-shadow: 0 4px 14px rgba(110, 75, 20, 0.4) !important;
+}
+
+#main-view [data-encore-id="buttonPrimary"].hvn-sun:hover > span,
+[data-testid="play-button"]:hover > span,
+[data-testid="control-button-playpause"]:hover > span {
+  box-shadow: 0 0 24px 4px rgba(255, 208, 105, 0.95), 0 4px 14px rgba(110, 75, 20, 0.4) !important;
+}
+
+[data-testid="control-button-playpause"] {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+:is([data-testid="play-button"], .hvn-sun, [data-testid="control-button-playpause"]) svg {
+  fill: #3a2608 !important;
+}
+
+[data-encore-id="buttonPrimary"].hvn-txt > span {
+  background: linear-gradient(#a9782a, #855a14) !important;
+  color: #fff !important;
+  box-shadow: none !important;
+}
+
+[data-encore-id="buttonPrimary"].hvn-txt:hover > span {
+  background: linear-gradient(#b98634, #93651a) !important;
+}
+
+[data-encore-id="buttonSecondary"] {
+  color: var(--hvn-ink) !important;
+  border-color: var(--hvn-line) !important;
+}
+
+[data-encore-id="buttonSecondary"]:hover {
+  border-color: var(--hvn-gold) !important;
+}
+
+#main-view :is(select, .main-dropDown-dropDown) {
+  background-color: #fffaf0 !important;
+  color: var(--hvn-ink) !important;
+  border: 1px solid var(--hvn-line) !important;
+}
+
+#main-view :is(input, textarea) {
+  color: var(--hvn-ink) !important;
+}
+
+/* insignia de verificado en dorado */
+[data-encore-id="verifiedBadge"],
+[data-encore-id="verifiedBadge"] path {
+  fill: var(--hvn-gold) !important;
+}
+
+/* ---------- Biblioteca ---------- */
+#Desktop_LeftSidebar_Id [data-encore-id="listRowTitle"] {
+  font-size: 18px !important;
+  line-height: 1.25 !important;
+}
+
+#Desktop_LeftSidebar_Id [data-encore-id="listRowSubtitle"],
+#Desktop_LeftSidebar_Id [data-encore-id="listRowSubtitle"] * {
+  font-size: 15px !important;
+}
+
+#Desktop_LeftSidebar_Id [data-encore-id="listRow"] {
+  box-shadow: none !important;
+}
+
+#Desktop_LeftSidebar_Id [data-encore-id="listRow"]:hover {
+  background: linear-gradient(90deg, var(--hvn-wash), transparent) !important;
+}
+
+#Desktop_LeftSidebar_Id [data-encore-id="listRow"].hvn-now {
+  background: linear-gradient(90deg, rgba(201, 154, 69, 0.4), transparent) !important;
+}
+
+/* carpetas y listas sin portada (las marca theme.js) */
+.hvn-blank,
+.hvn-blank * {
+  background-color: #eddfc2 !important;
+  color: var(--hvn-gold) !important;
+  box-shadow: none !important;
+}
+
+.hvn-blank svg {
+  fill: var(--hvn-gold) !important;
+}
+
+/* ---------- Listas de canciones ---------- */
+#main-view [role="row"]:not([aria-rowindex="1"]) > div:hover {
+  background: var(--hvn-wash) !important;
+}
+
+#main-view [role="row"] [aria-selected="true"],
+#main-view [role="row"][aria-selected="true"] > div {
+  background: rgba(201, 154, 69, 0.4) !important;
+}
+
+#main-view [data-testid="tracklist-row"] [data-encore-id="text"] {
+  font-size: 17px !important;
+}
+
+/* ---------- Cabeceras ---------- */
+/* las portadas pequeñas y la de la cabecera llevan una sombra negra enorme */
+.x-entityImage-imageContainer {
+  box-shadow: 0 3px 10px rgba(70, 50, 30, 0.2) !important;
+}
+
+.main-entityHeader-shadow {
+  box-shadow: none !important;
+}
+
+/* el punto que separa los datos sale dos veces */
+.main-entityHeader-divider::before {
+  content: none !important;
+}
+
+/* Spotify saca este texto de la portada, y en claro no se lee */
+.main-entityHeader-metaData,
+.main-entityHeader-metaData *,
+.playlist-playlist-playlistDescription,
+.playlist-playlist-playlistDescription * {
+  color: var(--hvn-sub) !important;
+}
+
+.main-entityHeader-metaData a,
+.playlist-playlist-playlistDescription a {
+  color: var(--hvn-ink) !important;
+}
+
+#main-view .main-entityHeader-imageContainer {
+  box-shadow: 0 18px 50px rgba(70, 50, 30, 0.35) !important;
+}
+
+/* la foto del artista está fija detrás de la página: se funde por los cuatro lados y al bajar se apaga */
+#main-view [data-testid="background-image"] ~ * {
+  display: none !important;
+}
+
+#main-view [data-testid="background-image"] {
+  opacity: 0.55;
+  -webkit-mask: none;
+  mask: none;
+  transition: opacity 0.4s ease;
+}
+
+html:not(.hvn-color) #main-view [data-testid="background-image"] {
+  filter: sepia(0.36) saturate(0.78) brightness(1.1);
+}
+
+html.hvn-down #main-view [data-testid="background-image"] {
+  opacity: 0.06 !important;
+}
+
+#main-view .before-scroll-node > div {
+  -webkit-mask: linear-gradient(180deg, transparent 0, #000 110px, #000 40%, transparent 94%), linear-gradient(90deg, transparent 0, #000 9%, #000 91%, transparent);
+  -webkit-mask-composite: source-in;
+  mask: linear-gradient(180deg, transparent 0, #000 110px, #000 40%, transparent 94%), linear-gradient(90deg, transparent 0, #000 9%, #000 91%, transparent);
+  mask-composite: intersect;
+}
+
+/* ---------- Menús y ventanas ---------- */
+#context-menu [role="menu"],
+[data-tippy-root] [role="menu"],
+.main-contextMenu-menu {
+  background: #fffaf0 !important;
+  box-shadow: 0 0 0 1px var(--hvn-line), 0 18px 50px rgba(70, 50, 30, 0.35) !important;
+}
+
+.main-contextMenu-menuItemButton {
+  color: var(--hvn-ink) !important;
+}
+
+.main-contextMenu-menuItemButton:is(:hover, :focus, [aria-expanded="true"]) {
+  background: #f1e4c8 !important;
+  color: var(--hvn-ink) !important;
+}
+
+.os-scrollbar .os-scrollbar-handle {
+  background: rgba(133, 90, 20, 0.45) !important;
+}
+
+/* ---------- Reproductor ---------- */
+[data-testid="now-playing-widget-v2"] [data-testid="context-item-link"],
+[data-testid="now-playing-widget-v2"] [data-testid="context-item-link"] * {
+  font-size: 18px !important;
+  line-height: 1.25 !important;
+  color: var(--hvn-ink) !important;
+}
+
+[data-testid="now-playing-bar"] button[aria-checked="true"]:not([data-testid="control-button-playpause"]) {
+  color: var(--hvn-gold) !important;
+}
+
+[data-testid="playback-position"],
+[data-testid="playback-duration"] {
+  font-size: 15px !important;
+}
+
+/* si una extensión cambia la barra de progreso, theme.js pone .hvn-yield-progress y el tema se aparta */
+html:not(.hvn-yield-progress) .playback-bar .x-progressBar-progressBarBg,
+.main-nowPlayingBar-volumeBar .x-progressBar-progressBarBg {
+  background: rgba(133, 90, 20, 0.24) !important;
+}
+
+html:not(.hvn-yield-progress) .playback-bar .x-progressBar-progressBarTrack,
+.main-nowPlayingBar-volumeBar .x-progressBar-progressBarTrack {
+  background: transparent !important;
+}
+
+html:not(.hvn-yield-progress) .playback-bar .x-progressBar-fillColor {
+  background: linear-gradient(90deg, #855a14, #e3b95f) !important;
+}
+
+html:not(.hvn-yield-progress) .playback-bar .progress-bar__slider {
+  background: #fff3cf !important;
+  box-shadow: 0 0 0 2px #a87a28, 0 0 10px 3px rgba(255, 208, 105, 0.9) !important;
+}
+
+.main-nowPlayingBar-volumeBar .x-progressBar-fillColor {
+  background: var(--hvn-gold) !important;
+}
+
+[data-testid="control-button-playpause"] {
+  position: relative !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  /* un poco más abajo que los de al lado, para que la aureola quepa en la barra */
+  top: 4px !important;
+  width: 36px !important;
+  height: 36px !important;
+  min-width: 36px !important;
+  min-height: 36px !important;
+  margin: 0 8px;
+  padding: 0 !important;
+  overflow: visible !important;
+}
+
+[data-testid="control-button-playpause"] > span {
+  position: relative;
+  z-index: 1;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+}
+
+[data-testid="control-button-playpause"] svg {
+  width: 17px !important;
+  height: 17px !important;
+}
+
+.player-controls__buttons,
+.player-controls__left,
+.player-controls__right {
+  align-items: center !important;
+}
+
+/* blanco con una aureola encima, que flota despacio mientras suena la música */
+[data-testid="control-button-playpause"] > span {
+  background: #fffdf6 !important;
+  color: var(--hvn-gold) !important;
+  box-shadow: 0 3px 12px rgba(110, 75, 20, 0.3) !important;
+}
+
+[data-testid="control-button-playpause"]:hover > span {
+  box-shadow: 0 0 22px 5px rgba(255, 208, 105, 0.85), 0 3px 12px rgba(110, 75, 20, 0.3) !important;
+}
+
+[data-testid="control-button-playpause"] svg {
+  fill: var(--hvn-gold) !important;
+}
+
+[data-testid="control-button-playpause"]::after {
+  display: none !important;
+}
+
+[data-testid="control-button-playpause"]::before {
+  content: "" !important;
+  display: block !important;
+  position: absolute !important;
+  inset: auto !important;
+  top: -10px !important;
+  left: calc(50% - 14px) !important;
+  z-index: 2;
+  box-sizing: border-box !important;
+  width: 28px !important;
+  height: 8px !important;
+  margin: 0 !important;
+  border: 2px solid #d9a441 !important;
+  border-radius: 50% !important;
+  background: none !important;
+  box-shadow: 0 0 8px rgba(255, 200, 80, 0.9) !important;
+  opacity: 1 !important;
+  transform: none;
+  pointer-events: none;
+  animation: hvn-halo 1.8s ease-in-out infinite alternate paused;
+}
+
+html.hvn-playing [data-testid="control-button-playpause"]::before {
+  animation-play-state: running;
+}
+
+@keyframes hvn-halo {
+  from { transform: translateY(1px); }
+  to { transform: translateY(-1.5px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-testid="control-button-playpause"]::before {
+    animation-play-state: paused !important;
+  }
+}
+
+/* ---------- Panel derecho ---------- */
+/* (el vídeo Canvas se queda como lo pone Spotify) */
+.Root__right-sidebar .main-nowPlayingView-section {
+  background: rgba(255, 253, 247, 0.5) !important;
+  box-shadow: none !important;
+}
+
+/* el título va encima de la foto del artista */
+.main-nowPlayingView-aboutArtist .main-nowPlayingView-sectionHeader,
+.main-nowPlayingView-aboutArtist .main-nowPlayingView-sectionHeader * {
+  color: #fff !important;
+  text-shadow: 0 1px 8px rgba(40, 20, 0, 0.6);
+}
+
+/* cerrado, Spotify deja una tira que lo abre, con el texto cortado: solo se ve al pasar el ratón */
+.Root__right-sidebar-collapsed:not(:hover) {
+  opacity: 0 !important;
+}
+
+/* el nombre fijo de arriba: con fondo, para que lo de abajo no se le encime, y sin la raya negra */
+.main-nowPlayingView-headerContainerV2 {
+  background: linear-gradient(90deg, transparent, #fbf5ea 34px) !important;
+  box-shadow: none !important;
+}
+
+/* el fondo de colores de Spicy Lyrics en el panel derecho, muy tenue */
+.Root__right-sidebar canvas.spicy-dynamic-bg {
+  opacity: 0.12 !important;
+}
+
+/* ---------- Letras ---------- */
+#main-view,
+#main-view *,
+[data-testid="lyrics-npv-section"],
+[data-testid="lyrics-npv-section"] *,
+.Root__cinema-view,
+.Root__cinema-view * {
+  --lyrics-color-background: transparent !important;
+  --lyrics-color-active: var(--hvn-gold) !important;
+  --lyrics-color-inactive: rgba(44, 42, 56, 0.55) !important;
+  --lyrics-color-passed: rgba(44, 42, 56, 0.78) !important;
+  --lyrics-color-messaging: var(--hvn-sub) !important;
+}
+
+.lyrics-lyrics-background,
+.lyrics-lyrics-container {
+  background: transparent !important;
+}
+
+/* ---------- Letra en grande ---------- */
+/* Spotify la pinta con un color sacado de la portada: aquí se quita y detrás se ve el cuadro. (html.hvn-lyr lo pone
+   theme.js solo cuando hay letra; las demás pantallas completas siguen con su fondo opaco) */
+html.hvn-lyr .Root__cinema-view,
+html.hvn-lyr .Root__cinema-view * {
+  --background-base: transparent !important;
+  --cinema-mode-bg-color-from: transparent !important;
+  --cinema-mode-bg-color-to: transparent !important;
+}
+
+html.hvn-lyr :is(.Root__right-sidebar, #Desktop_LeftSidebar_Id) { visibility: hidden !important; }
+/* sin el reborde negro ni la sombra negra de arriba que pone Spotify */
+html.hvn-lyr .Root__cinema-view,
+html.hvn-lyr .Root__cinema-view > .main-actionBar-ActionBarContainer { outline: none !important; }
+html.hvn-lyr .Root__cinema-view > :first-child::before { background: none !important; border-radius: inherit; }
+html.hvn-lyr .Root__cinema-view { background: transparent !important; }
+html.hvn-lyr .Root__cinema-view :is([data-encore-id="buttonTertiary"], button, a, h1, h2) { color: var(--hvn-ink) !important; }
+html.hvn-lyr .Root__cinema-view > .main-actionBar-ActionBarContainer {
+  -webkit-mask: linear-gradient(transparent 48px, #000 150px, #000 calc(100% - 110px), transparent);
+  mask: linear-gradient(transparent 48px, #000 150px, #000 calc(100% - 110px), transparent);
+}
+html.hvn-lyr .hvn-bg { --hvn-cx: 50vw !important; }
+html.hvn-lyr .hvn-bg.hvn-on img { opacity: 1 !important; }
+/* un velo igual en toda la ventana, sin caja, para que se lean la letra y el reproductor */
+html.hvn-lyr .hvn-veil { background: linear-gradient(rgba(251, 245, 233, 0.72), rgba(251, 245, 233, 0.8) 70%, rgba(251, 245, 233, 0.95) 88%); }
+
+/* ---------- Barra de abajo con muchos botones de extensiones ----------
+   1) si no caben en una fila, pasan a dos; 2) si ni así, la derecha toma sitio de la izquierda (.hvn-bar-tight);
+   3) y si no, botones más compactos (.hvn-bar-tighter). Lo mide theme.js */
+.main-nowPlayingBar-right {
+  min-width: 0 !important;
+}
+
+.main-nowPlayingBar-extraControls {
+  flex: 0 1 auto !important;
+  flex-wrap: wrap !important;
+  justify-content: flex-end !important;
+  align-content: center;
+  min-width: 0 !important;
+}
+
+.main-nowPlayingBar-extraControls > * {
+  flex-shrink: 0;
+}
+
+html.hvn-bar-tight .main-nowPlayingBar-left {
+  flex: 0 1 auto !important;
+  width: auto !important;
+  min-width: 170px !important;
+  max-width: 30%;
+}
+
+html.hvn-bar-tight .main-nowPlayingBar-right {
+  flex: 1 1 0 !important;
+  width: auto !important;
+}
+
+html.hvn-bar-tighter .main-nowPlayingBar-extraControls button {
+  min-width: 26px !important;
+  width: 26px !important;
+  height: 26px !important;
+  min-height: 26px !important;
+  padding: 0 !important;
+}

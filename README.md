@@ -6,6 +6,7 @@ Themes and extensions for [Spicetify](https://spicetify.app). Install them from 
 
 | | |
 |---|---|
+| **[Heaven](themes/heaven)** | A painted sky from Versailles in ivory and gold, with a halo on the play button. |
 | **[Late Night TV](themes/late-night-tv)** | Spotify inside a real old television, with a VCR as the player. |
 | **[Inferno](themes/inferno)** | Gustave Doré's hell in blood red, with bat wings on the play button. |
 | **[Frutiger Aero](themes/frutiger-aero)** | An old desktop full of windows, over a green hill or a pool with goldfish. |

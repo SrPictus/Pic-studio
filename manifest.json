@@ -1,5 +1,16 @@
 [
   {
+    "name": "Heaven",
+    "description": "Spotify inside a painted ceiling in Versailles: a real 18th-century sky full of clouds and angels behind your home page, ivory and gold all around, Roman titles, your shortcuts set out like an altar and a play button with a floating halo. The bright side of Inferno.",
+    "preview": "themes/heaven/cover.png",
+    "readme": "themes/heaven/README.md",
+    "usercss": "themes/heaven/user.css",
+    "schemes": "themes/heaven/color.ini",
+    "include": ["https://cdn.jsdelivr.net/gh/SrPictus/Pic-studio@main/themes/heaven/theme.js"],
+    "authors": [{ "name": "SrPictus", "url": "https://github.com/SrPictus" }],
+    "tags": ["heaven", "angel", "halo", "clouds", "light", "beige", "cream", "gold", "painting", "baroque", "renaissance", "art", "animated"]
+  },
+  {
     "name": "Late Night TV",
     "description": "Spotify inside a real old television: your home page plays on the screen with the cover glowing behind it, the knob turns with your volume and the player is a VCR with a handwritten tape label. Two color schemes, plus scanlines and flicker you can turn off.",
     "preview": "themes/late-night-tv/cover.png",
