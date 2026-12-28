@@ -10,7 +10,7 @@
 
   const RELAY = "https://srpictus-portadas.davsevb19.workers.dev/portadas";
   const CACHE = "animated-covers-v1", KEY = "animated-covers:";
-  const MAX_SAVED = 30, SAVED_DAYS = 30, NONE_DAYS = 7, KNOWN_DAYS = 30, MAX_KNOWN = 1000, DAILY = 150;
+  const MAX_SAVED = 30, SAVED_DAYS = 30, NONE_DAYS = 7, KNOWN_DAYS = 30, MAX_KNOWN = 1000, DAILY_AHEAD = 150, DAILY_SEEN = 400;
   // Tras borrarlo todo no se vuelve a guardar nada hasta reiniciar Spotify: así se puede desinstalar sin dejar restos
   let wiped = false;
   const store = {
@@ -295,12 +295,15 @@
     while (known.size > MAX_KNOWN) known.delete(known.keys().next().value);
     clearTimeout(keepTimer); keepTimer = setTimeout(() => store.set("known", Object.fromEntries(known)), 500);
   }
-  // Si el buscador no responde se espera cada vez más. Y hay un tope de preguntas al día por persona
+  // Si el buscador no responde se espera cada vez más. Y hay un tope de preguntas al día por persona,
+  // con dos cupos: lo que se adelanta (la cola, el ratón encima) nunca le quita sitio a lo que se está viendo
   let fails = 0, restUntil = 0;
+  // ¿Queda cupo para adelantar? Las preguntas de un solo álbum paran antes, y dejan sitio a las de grupo, que valen por 20
+  const canAhead = (keep = 0) => { const u = store.get("used", null); return u?.[0] !== new Date().toISOString().slice(0, 10) || (u[1] || 0) < DAILY_AHEAD - keep; };
   async function ask(albums, ids, exact, ahead) {
-    const day = new Date().toISOString().slice(0, 10), used = store.get("used", null), n = used?.[0] === day ? used[1] : 0;
-    if (Date.now() < restUntil || n >= DAILY) throw Object.assign(new Error("no more lookups for now"), { quiet: true });
-    store.set("used", [day, n + 1]);
+    const day = new Date().toISOString().slice(0, 10), early = ahead || albums.every((a) => a.later), k = early ? 1 : 2, was = store.get("used", null), used = was?.[0] === day ? [day, was[1] || 0, was[2] || 0] : [day, 0, 0];
+    if (Date.now() < restUntil || used[k] >= (early ? DAILY_AHEAD : DAILY_SEEN)) throw Object.assign(new Error("no more lookups for now"), { quiet: true });
+    used[k]++; store.set("used", used);
     try {
       // Texto simple: así el navegador no manda una petición de permiso antes de cada pregunta
       const once = () => fetch(RELAY, { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify({ a: albums.map((a) => [a.artist.slice(0, 250), a.name.slice(0, 250)]), ids: ids || undefined, x: exact ? 1 : undefined }), signal: AbortSignal.timeout(ids ? 25000 : 7000) });
@@ -330,7 +333,7 @@
     return [...new Set([...own.filter((x) => plain(x.collectionName) === plain(name)), ...own.filter((x) => short(x.collectionName) === short(name))].map((x) => x.collectionId))].slice(0, 3);
   }
   // Cada álbum se pregunta una vez, aunque se adelante la pregunta al pasar el ratón
-  const asked = new Map(), missing = new Map();
+  const asked = new Map(), missing = new Map(), waits = new Map();
   async function look(album) {
     // ¿Lo ha buscado ya alguien? Si no, se busca el disco y se le dice al buscador cuál es
     const [mp4] = Date.now() < missing.get(album.id) ? [null] : await ask([album]); if (mp4 !== null) return mp4;
@@ -348,8 +351,8 @@
   function askQueue() {
     if (asking || gaveUp) return;
     const list = new Map(), next = nextAlbum(), unknown = (a) => a && !saved.has(a.id) && recall(a.id) === undefined && !asked.has(a.id);
-    if (unknown(next) && Date.now() < missing.get(next.id) && !(failed.get(next.id) > Date.now())) findVideo(next).catch(() => failed.set(next.id, Date.now() + 60000));
-    if (Date.now() - lastGroup < 20000) return;
+    if (unknown(next) && Date.now() < missing.get(next.id) && !(waits.get(next.id) > Date.now()) && canAhead(40)) findVideo(next).catch((e) => waits.set(next.id, Date.now() + (e.quiet ? 60000 : 3600000)));
+    if (Date.now() - lastGroup < 20000 || !canAhead()) return;
     for (let n = 0; n < 40 && list.size < 20; n++) {
       const a = nextAlbum(n); if (!unknown(a) || Date.now() < missing.get(a.id)) continue;
       if (!list.size && n > 3) return;
@@ -357,7 +360,7 @@
     }
     if (!list.size) return;
     const all = [...list.values()]; asking = true; lastGroup = Date.now();
-    ask(all, null, false, true).then((r) => all.forEach((a, i) => { if (r[i] === null) missing.set(a.id, Date.now() + 900000); }), () => { lastGroup = Date.now() + 60000; }).finally(() => { asking = false; });
+    ask(all, null, false, true).then((r) => all.forEach((a, i) => { if (r[i] === null) missing.set(a.id, Date.now() + 6 * 3600000); }), () => { lastGroup = Date.now() + 60000; }).finally(() => { asking = false; });
   }
 
   /* ---------- Un vídeo por álbum: guardado, o convertido una sola vez ---------- */
@@ -475,8 +478,8 @@
   function onHover(e) {
     if (!on || gaveUp || e.pointerType === "touch") return;
     const album = albumAt(e.target); if (album?.id === hovered && e.type !== "pointerdown") return;
-    clearTimeout(hoverTimer); hovered = album?.id || null; if (!album) return;
-    hoverTimer = setTimeout(() => findVideo(album).then((mp4) => { if (mp4 && hovered === album.id) { soon = album; sync(); } }).catch(() => {}), e.type === "pointerdown" ? 0 : 120);
+    clearTimeout(hoverTimer); hovered = album?.id || null; if (!album || (recall(album.id) === undefined && (waits.get(album.id) > Date.now() || !canAhead(40)))) return;
+    hoverTimer = setTimeout(() => findVideo(album).then((mp4) => { if (mp4 && hovered === album.id) { soon = album; sync(); } }).catch((x) => { if (!x.quiet) waits.set(album.id, Date.now() + 3600000); }), e.type === "pointerdown" ? 0 : 220);
   }
   // ¿Hay un Canvas a la vista? En el panel de Spotify (es vertical) o el que pone Canvas Everywhere en la página
   function canvasPlaying() {
