@@ -92,8 +92,12 @@
 
   async function refresh() {
     try {
-      devices = (await outputs.getDevices()) ?? [];
+      const list = (await outputs.getDevices()) ?? [];
       selected = (await exclusive.getSelectedAudioOutputDevice()) ?? SYSTEM_DEFAULT;
+      // Spotify vuelve a añadir un aparato cada vez que se conecta y no quita el anterior: se deja uno de cada,
+      // y se esconden los que ya no están conectados (si no se puede saber, se quedan)
+      const gone = new Set(((await exclusive.fetchDeviceList?.().catch(() => null)) ?? []).filter((d) => d.present === false).map((d) => d.id));
+      devices = [...new Map(list.map((d) => [d.id, d])).values()].filter((d) => d.id === selected || !gone.has(d.id));
     } catch {
       return;
     }
