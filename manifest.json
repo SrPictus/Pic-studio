@@ -19,7 +19,7 @@
     "schemes": "themes/late-night-tv/color.ini",
     "include": ["https://cdn.jsdelivr.net/gh/SrPictus/Pic-studio@main/themes/late-night-tv/theme.js"],
     "authors": [{ "name": "SrPictus", "url": "https://github.com/SrPictus" }],
-    "tags": ["retro", "vintage", "tv", "television", "crt", "vhs", "vcr", "80s", "90s", "analog", "amber", "animated"]
+    "tags": ["retro", "vintage", "tv", "television", "crt", "vhs", "vcr", "80s", "90s", "analog", "amber", "animated", "nostalgia", "old tv", "scanlines"]
   },
   {
     "name": "Inferno",
@@ -41,7 +41,7 @@
     "schemes": "themes/frutiger-aero/color.ini",
     "include": ["https://cdn.jsdelivr.net/gh/SrPictus/Pic-studio@main/themes/frutiger-aero/theme.js"],
     "authors": [{ "name": "SrPictus", "url": "https://github.com/SrPictus" }],
-    "tags": ["frutiger aero", "windows 98", "win98", "windows xp", "bliss", "retro", "y2k", "aero", "water", "animated"]
+    "tags": ["frutiger aero", "windows 98", "win98", "windows xp", "bliss", "retro", "y2k", "aero", "water", "animated", "2000s", "desktop", "nostalgia", "blue"]
   },
   {
     "name": "Scene",
@@ -52,7 +52,7 @@
     "schemes": "themes/scene/color.ini",
     "include": ["https://cdn.jsdelivr.net/gh/SrPictus/Pic-studio@main/themes/scene/theme.js"],
     "authors": [{ "name": "SrPictus", "url": "https://github.com/SrPictus" }],
-    "tags": ["scene", "emo", "y2k", "myspace", "stickers", "glitter", "memes", "animated"]
+    "tags": ["scene", "emo", "y2k", "myspace", "stickers", "glitter", "memes", "animated", "2000s", "pink", "leopard", "nostalgia"]
   },
   {
     "name": "Vice Sunset",
@@ -63,7 +63,7 @@
     "schemes": "themes/vice-sunset/color.ini",
     "include": ["https://cdn.jsdelivr.net/gh/SrPictus/Pic-studio@main/themes/vice-sunset/theme.js"],
     "authors": [{ "name": "SrPictus", "url": "https://github.com/SrPictus" }],
-    "tags": ["gta vi inspired", "sunset", "pastel", "neon", "synthwave", "80s", "miami", "animated"]
+    "tags": ["gta vi inspired", "sunset", "pastel", "neon", "synthwave", "80s", "miami", "animated", "gta 6", "vice city", "pink", "purple", "beach", "palm trees"]
   },
   {
     "name": "Starry Night",
@@ -74,7 +74,7 @@
     "schemes": "themes/starry-night/color.ini",
     "include": ["https://cdn.jsdelivr.net/gh/SrPictus/Pic-studio@main/themes/starry-night/theme.js"],
     "authors": [{ "name": "SrPictus", "url": "https://github.com/SrPictus" }],
-    "tags": ["van gogh", "starry night", "painting", "art", "animated"]
+    "tags": ["van gogh", "starry night", "painting", "art", "animated", "vincent van gogh", "blue", "night", "stars", "impressionism"]
   },
   {
     "name": "Vitral",
@@ -85,7 +85,7 @@
     "schemes": "themes/vitral/color.ini",
     "include": ["https://cdn.jsdelivr.net/gh/SrPictus/Pic-studio@main/themes/vitral/theme.js"],
     "authors": [{ "name": "SrPictus", "url": "https://github.com/SrPictus" }],
-    "tags": ["blue", "pink", "purple", "red", "cyan", "lime", "black", "white", "glass", "animated"]
+    "tags": ["blue", "pink", "purple", "red", "cyan", "lime", "black", "white", "glass", "animated", "glassmorphism", "colorful", "floating player", "stained glass"]
   },
   {
     "name": "Animated Covers",
@@ -112,7 +112,7 @@
     "main": "extensions/mix-lyrics/mix-lyrics.js",
     "readme": "extensions/mix-lyrics/README.md",
     "authors": [{ "name": "SrPictus", "url": "https://github.com/SrPictus" }],
-    "tags": ["lyrics", "mix", "spicy lyrics"]
+    "tags": ["lyrics", "mix", "spicy lyrics", "synced lyrics", "transitions", "dj", "automix"]
   },
   {
     "name": "Output Switcher",
@@ -121,7 +121,7 @@
     "main": "extensions/output-switcher/output-switcher.js",
     "readme": "extensions/output-switcher/README.md",
     "authors": [{ "name": "SrPictus", "url": "https://github.com/SrPictus" }],
-    "tags": ["audio", "output", "device", "headphones", "playbar"]
+    "tags": ["audio", "output", "device", "headphones", "playbar", "speakers", "audio output", "switch device"]
   },
   {
     "name": "Mix Clips",
